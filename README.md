@@ -61,7 +61,7 @@ Code, de-identified human annotations, prompt templates, evaluation outputs, fig
 ### Evaluated Classifiers
 | Short name | Model | Revision / SHA | License | Source |
 |---|---|---|---|---|
-| **BD** | `bias-detector` (RoBERTa-base, 124.6M) | `ff09404d60f2` | Apache-2.0 | Public Hugging Face Hub checkpoint (see Ghosh et al., 2025 in manuscript bibliography; `[bias-detector](https://huggingface.co/himel7/bias-detector)`) |
+| **BD** | `bias-detector` (RoBERTa-base, 124.6M) | `ff09404d60f2` | Apache-2.0 |`[bias-detector](https://huggingface.co/himel7/bias-detector)` (Ghosh et al., 2025) |
 | **DR** | `DA-RoBERTa-BABE-FT` (RoBERTa-base, 124.6M) | `a1e1b9e2ac97` | CC-BY-NC-4.0 | `https://huggingface.co/mediabiasgroup/DA-RoBERTa-BABE-FT` (Krieger et al., 2022) |
 | **Deb** | `DeBERTa-base` BABE fine-tune (139.2M) | Weight SHA-256: `03a7899c...` | AGPL-3.0 | Trained via `scripts/finetune_deberta_babe.py` (see `models/deberta-base-babe-ft/README.md`) |
 
