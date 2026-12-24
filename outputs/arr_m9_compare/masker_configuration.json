@@ -1,0 +1,23 @@
+{
+  "biasdetector": {
+    "mask_token": "<mask>",
+    "collapse_mask_token": false,
+    "tokenizer_class": "RobertaTokenizerFast",
+    "explainer": "Partition",
+    "word_output": "Whitespace source positions after token attribution aggregation"
+  },
+  "daroberta": {
+    "mask_token": "<mask>",
+    "collapse_mask_token": false,
+    "tokenizer_class": "RobertaTokenizerFast",
+    "explainer": "Partition",
+    "word_output": "Whitespace source positions after token attribution aggregation"
+  },
+  "deberta": {
+    "mask_token": "[MASK]",
+    "collapse_mask_token": false,
+    "tokenizer_class": "DebertaTokenizerFast",
+    "explainer": "Partition",
+    "word_output": "Whitespace source positions after token attribution aggregation"
+  }
+}

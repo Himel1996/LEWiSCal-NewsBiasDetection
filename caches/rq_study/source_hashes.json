@@ -1,0 +1,10 @@
+{
+  "basil_sentences.csv": "7155427b95fb4a107cfae82f1599f167163fcc212a4663928fe7cea6adae4c1c",
+  "outputs/arr_m2b/faithfulness_results.csv": "d7d719e62c1c7738c7832f46bf9547da821128c1f347b4e1ff34c05e765a6321",
+  "outputs/arr_m2c/gold_span_alignment.csv": "a9838a286a2fa37ac4f234006e39920706fc7f5707dbf0f4d598203b338e2019",
+  "outputs/arr_m4e9a/paired_similarity_validation/basil_sentence_topk_null_detail.csv": "3c9d41e48c28216e53961944ebbc9ea9af90ccd1dd18be8fc7156f7de88993a9",
+  "outputs/arr_m4e9a/paired_similarity_validation/basil_topk_sensitivity_null.csv": "8a95af4c7d7a88cf86a81e9753788c240e425f312c6e296ee4a7a3ec84d5ab1b",
+  "outputs/basil/predictions_biasdetector.csv": "8ba6de8603cdd459414cad80f90f478801a758c62242e25d6c531d4310a5084f",
+  "outputs/basil/predictions_daroberta.csv": "e0b1dae675c108810f59149217c67aa6b135a6d90d2568e9cbe948082378f667",
+  "outputs/basil/predictions_deberta.csv": "0daaf392e12fc768645a7d20e48eb8718c522a7490d76c25c3420eef463745f0"
+}

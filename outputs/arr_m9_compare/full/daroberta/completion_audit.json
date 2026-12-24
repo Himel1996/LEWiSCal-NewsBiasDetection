@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE",
+  "model": "daroberta",
+  "source": "mediabiasgroup/DA-RoBERTa-BABE-FT",
+  "revision": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+  "config_commit": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+  "file_sha256": {
+    "model.safetensors": "5308e517a6cbc2155cba2512273c761f2f228e59cd0219ac879e40f852bbb745",
+    "config.json": "a850fbf8e58a77dce12cb6ceeaba08bcbaf1cd6662041d0d448ce61294c73242",
+    "tokenizer_config.json": "6735f2f38dc5399eb76a2c20dcba3ef27a9b2fbba0d05b6e2966038f28aefcf9",
+    "tokenizer.json": "2227507b165054fe711fb716f65ad7f033d3ed8f5de57c975199213d53e7b23f"
+  },
+  "parameters": 124647170,
+  "n_cases": 300,
+  "original_parity_max": 2.1063957214573215e-06,
+  "original_label_flips": 0,
+  "source_preserving_reconstructions": 300,
+  "standard_masker_mismatch_count": 123,
+  "max_standard_masker_probability_difference": 0.17500591278076172,
+  "runtime_seconds": 1849.517963886261,
+  "requested_predictions": 413959,
+  "evaluated_predictions": 300459,
+  "max_tokens": 82,
+  "device": "mps",
+  "protocol_sha256": "9b4142513869ee48926c41c748c35254984b8fa76b4aef5b709307266608ce46",
+  "protected_files_unchanged": true,
+  "outputs": {
+    "explanations.jsonl": "7dd34665ce20a0e59027447c179f5150fe75b7d967e4e3b3a833676d670c6c71",
+    "intervention_predictions.csv": "294ba9e8eae9d19fae9df09f7f577426f0d081e134da7bc81c69edf676c8576a"
+  }
+}

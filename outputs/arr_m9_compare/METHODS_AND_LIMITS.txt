@@ -1,0 +1,35 @@
+MATCHED ATTRIBUTION FOLLOW-UP: METHODS AND SCOPE
+
+Purpose
+This experiment tests how three frozen news-bias classifiers respond to removing words selected by SHAP, LIME, individual-word occlusion, and two controls. It adds a substantially larger true-negative sample and a second erasure intervention to the earlier masking experiment.
+
+Samples and targets
+The original 200 BASIL sentences, spanning 78 events, are retained. Their historical BD/DR sampling strata comprise 85 true positives, 60 false positives, 52 false negatives, and three true negatives. Each model's own outcomes are recorded separately. This cohort targets the biased-class probability, with words ranked by their signed contribution to that class.
+
+A separate sample of 100 sentences is drawn uniformly without replacement from 5,460 eligible sentences that all three models correctly classified as non-biased at threshold 0.5. Eligibility also requires 5–62 source words, at most 256 tokens for every model, and exclusion of the original 200 sentence IDs. This sample spans 64 events. Its target is the original predicted non-biased class; word rankings therefore reverse the sign of biased-class contributions. No intervention response was used in eligibility or sampling.
+
+Both samples are conditional subsets of BASIL. The new sample supports conclusions about shared true negatives. The two samples have different primary targets and are reported separately. Their events can overlap, so they do not constitute independent external replication.
+
+Models and explanations
+The same three checkpoints are used throughout: bias-detector, DA-RoBERTa-BABE-FT, and the project's BABE-fine-tuned DeBERTa. Exact checkpoint identities, model/tokenizer file hashes, package versions, and input hashes are retained. There is no fine-tuning or threshold optimization in this experiment.
+
+Fresh Partition SHAP explanations use a maximum of 500 evaluations per source. A source-preserving Text Masker keeps the fully unmasked string identical to the input and handles overlapping or empty tokenizer offsets. Token contributions are summed onto whitespace-delimited source-word positions. Repeated words retain distinct positions.
+
+LIME uses its official text implementation with positional words, 500 neighborhood samples, the model's mask token, kernel width 25, cosine distance, all word features, and default weighted ridge regression. Individual-word occlusion ranks the change in target probability after masking each source word once. Additional controls select words uniformly at random or by lowest absolute SHAP value. Ten seeded random permutations are shared across models and interventions and averaged within each source.
+
+SHAP's tokenizer-based coalitions, LIME's positional-word neighborhoods, and individual-word occlusion differ internally. Comparisons concern these declared configurations. The nominal explanation budgets do not establish equal computational cost. LIME fit quality and seed variation are retained as descriptive diagnostics.
+
+Interventions and endpoints
+Each ranking is fixed from the original sentence. We then replace selected source-word spans with the model's mask token or delete those word characters while retaining all other characters. Budgets are one, two, or three words, and the ceiling of 10%, 20%, or 30% of source words. No explanation is recomputed after an intervention.
+
+The primary endpoint is the mean signed target-probability drop across the three percentage budgets, computed within each source. SHAP is compared with random selection, LIME, and occlusion using paired source-level differences. AOPC denotes this three-budget average; it is not an integral over a complete removal trajectory. A negative value means that the intervention increased target probability. Low-absolute SHAP, fixed-word budgets, outcome subgroups, intervention differences, and seed stability are exploratory.
+
+Inference
+Confidence intervals use 10,000 bootstrap resamples of news events, preserving all sampled sentences within each selected event. Point estimates remain sentence-weighted. Tests use an intercept-only event-cluster CR1 standard error and a t reference with number-of-events minus one degrees of freedom. Holm correction covers 18 primary comparisons within each cohort (three models, two interventions, three comparators). A correction across all 36 comparisons is also provided as a conservative sensitivity analysis. Displayed 95% confidence intervals are unadjusted paired event-bootstrap intervals. Random repetitions and explanation seeds are never counted as independent source observations.
+
+A fixed 32-source subset is explained under three seeds. Stability is summarized across sources after averaging the three seed-pair comparisons within each source. These diagnostics describe this subset.
+
+Limits of interpretation
+Both mask replacement and deletion can produce unnatural text. Agreement across these two erasure operators strengthens robustness to the choice of operator, while semantic validity still requires separate evaluation. Occlusion optimizes the one-word masking objective by construction, so its one-word masking response is a consistency check. Removing a word can affect syntax, context, or unrelated cues. A large probability change establishes model sensitivity under the stated intervention; interpreting the highlighted words as valid evidence of bias requires the complementary annotation and rewrite studies.
+
+These comparisons do not isolate architecture from training differences, explain calibration, or recover an unknown historical software version. The retained historical provenance bundle documents the later environment; the earliest BABE SHAP version and exact historical revisions remain unavailable. The evidence review is complete, with those fields explicitly unresolved. The manuscript and original explanation caches remain unchanged.

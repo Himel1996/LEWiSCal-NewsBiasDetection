@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/mediabiasgroup/BABE/resolve/749f72c1b90f9ed6a9fb9dc7169db18f82dd8754/data/test-00000-of-00001.parquet",
+  "revision": "749f72c1b90f9ed6a9fb9dc7169db18f82dd8754",
+  "sha256": "00962b11dd4bee573c5207735fdef0ab988d70428561491974ae746bc7a6fd36",
+  "rows": 1000,
+  "pyarrow": "24.0.0",
+  "dependency_scope": "Parquet reading only,isolated target;core model environment unchanged"
+}

@@ -1,0 +1,7 @@
+{
+  "model": "daroberta",
+  "n": 109,
+  "seed": 20261202,
+  "elapsed_seconds": 1018.4309749603271,
+  "max_tokens": 87
+}

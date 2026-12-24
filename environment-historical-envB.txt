@@ -1,0 +1,21 @@
+# Historical Environment B — May 2026 (author lockfile excerpt)
+# Source: research-repo Historical-Provenance/requirements-lock.txt
+# Used for: all BASIL SHAP caches; BABE DeBERTa SHAP; BABE BD/DR false-negative appends.
+#
+# Python 3.13.2
+shap==0.51.0
+transformers==5.9.0
+tokenizers==0.22.2
+torch==2.12.0
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.8.0
+# Full pip freeze is retained privately with the authors; this excerpt is the
+# scientifically relevant pin set for SHAP regeneration claims.
+#
+# M4E-13b reproduction-tested (standalone CPython 3.13.2, subset only):
+#   shap==0.51.0, torch==2.12.0, transformers==5.9.0, tokenizers==0.22.2
+#   (transitive pins may differ slightly from the full freeze).
+#
+# Historical Environment A (Dec 2025) is NOT covered by this file:
+#   Python 3.8.8; exact shap version not recorded (inferred 0.36–0.44.1 only).

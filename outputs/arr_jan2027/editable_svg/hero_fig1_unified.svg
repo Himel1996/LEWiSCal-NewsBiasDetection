@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="248" viewBox="0 0 476 248">
+  <!-- Pure white canvas, zero enclosing borders -->
+  <rect x="0" y="0" width="476" height="248" fill="#FFFFFF"/>
+
+  <!-- 1. Centered opening question (matches user's Figma edit) -->
+  <text x="82.53" y="14.50" font-family="Georgia" font-size="11.40" font-style="italic" fill="#1E2328">Do news-bias classifiers judge biased evidence or surface wording?</text>
+
+  <!-- 2. Spotlighted real NYT sentence + Ground-truth pill on right -->
+  <g id="badge-ground-truth">
+    <rect x="367.52" y="22.50" width="100.48" height="17.0" rx="8.5" fill="#F9ECE7" stroke="#B3472A" stroke-width="0.95"/>
+    <text x="374.52" y="34.00" font-family="Arial" font-size="8.60" font-weight="700" fill="#96381E">Ground truth: Biased</text>
+  </g>
+
+    <g id="icon-newspaper">
+    <rect x="43.03" y="46.50" width="15" height="19" rx="1.8" fill="#FFFFFF" stroke="#1E2328" stroke-width="1.45"/>
+    <path d="M 58.03 50.50 L 61.53 50.50 L 61.53 63.50 C 61.53 64.70 60.63 65.50 59.43 65.50 L 58.03 65.50" fill="#EDE9E0" stroke="#1E2328" stroke-width="1.35" stroke-linejoin="round"/>
+    <rect x="45.83" y="49.40" width="9.4" height="2.8" rx="0.5" fill="#1E2328"/>
+    <rect x="45.83" y="54.40" width="4.4" height="4.4" rx="0.5" fill="#F1D2C7" stroke="#1E2328" stroke-width="0.95"/>
+    <line x1="51.83" y1="55.00" x2="55.43" y2="55.00" stroke="#1E2328" stroke-width="1.15" stroke-linecap="round"/>
+    <line x1="51.83" y1="58.00" x2="55.43" y2="58.00" stroke="#1E2328" stroke-width="1.15" stroke-linecap="round"/>
+    <line x1="45.83" y1="61.80" x2="55.43" y2="61.80" stroke="#1E2328" stroke-width="1.15" stroke-linecap="round"/>
+  </g>
+
+  <g id="annotation-top-cues">
+    <text x="175.16" y="34.50" font-family="Arial" font-size="8.60" font-weight="700" fill="#96381E">top cues, all 3 models (“barbed” #1)</text>
+    <line x1="232.61" y1="38.5" x2="272.87" y2="38.5" stroke="#96381E" stroke-width="1.05"/>
+    <line x1="232.61" y1="38.5" x2="232.61" y2="44.5" stroke="#96381E" stroke-width="1.05"/>
+    <line x1="272.87" y1="38.5" x2="272.87" y2="44.5" stroke="#96381E" stroke-width="1.05"/>
+  </g>
+
+  <!-- Two-tone warm terracotta highlighter wash -->
+  <rect x="214.26" y="45.5" width="36.70" height="16.5" rx="2.5" fill="#F1D2C7"/>
+  <rect x="251.16" y="45.5" width="43.43" height="16.5" rx="2.5" fill="#F9ECE7"/>
+
+  <!-- Real NYT sentence as 4 independent left-aligned text nodes -->
+  <g id="nyt-sentence">
+    <text x="70.03" y="58.00" font-family="Georgia" font-size="10.70" fill="#1E2328">“The Republican demand and the</text>
+    <text x="216.26" y="58.00" font-family="Georgia" font-size="10.70" font-weight="700" fill="#96381E">barbed</text>
+    <text x="252.96" y="58.00" font-family="Georgia" font-size="10.70" font-weight="700" fill="#96381E">response</text>
+    <text x="295.79" y="58.00" font-family="Georgia" font-size="10.70" fill="#1E2328">of the committee’s chairman…”</text>
+  </g>
+
+  <!-- Crisp deep editorial navy open-top bracket under "barbed" -->
+  <g id="annotation-human-span">
+    <line x1="216.26" y1="63.5" x2="216.26" y2="68.0" stroke="#1F5A8A" stroke-width="1.4" stroke-linecap="square"/>
+    <line x1="216.26" y1="68.0" x2="248.96" y2="68.0" stroke="#1F5A8A" stroke-width="1.4" stroke-linecap="square"/>
+    <line x1="248.96" y1="63.5" x2="248.96" y2="68.0" stroke="#1F5A8A" stroke-width="1.4" stroke-linecap="square"/>
+    <line x1="232.61" y1="68.0" x2="232.61" y2="72.4" stroke="#1F5A8A" stroke-width="1.25"/>
+    <text x="166.41" y="82.00" font-family="Arial" font-size="8.60" font-weight="700" fill="#1A4B73">human-marked lexical bias span</text>
+  </g>
+
+  <!-- Warm editorial branching connectors -->
+  <g id="branch-arrows">
+    <line x1="238.00" y1="86.5" x2="238.00" y2="93.0" stroke="#DCD7CB" stroke-width="1.3"/>
+    <line x1="118.00" y1="93.0" x2="358.00" y2="93.0" stroke="#DCD7CB" stroke-width="1.3"/>
+    <line x1="118.00" y1="93.0" x2="118.00" y2="100.5" stroke="#DCD7CB" stroke-width="1.3"/>
+    <line x1="358.00" y1="93.0" x2="358.00" y2="100.5" stroke="#DCD7CB" stroke-width="1.3"/>
+    <polygon points="118.00,104.50 114.60,99.30 121.40,99.30" fill="#9B968B"/>
+    <polygon points="358.00,104.50 354.60,99.30 361.40,99.30" fill="#9B968B"/>
+    <line x1="238.00" y1="107.0" x2="238.00" y2="243.0" stroke="#DCD7CB" stroke-width="1.0"/>
+  </g>
+
+  <!-- ================= LEFT COLUMN: Original wording ================= -->
+  <g id="column-original">
+    <text x="77.08" y="112.50" font-family="Arial" font-size="10.30" font-weight="700" fill="#1E2328">Original wording</text>
+    <text x="43.54" y="124.50" font-family="Arial" font-size="8.70" fill="#5A636C">All 3 models key on “barbed response”</text>
+
+  <g>
+    <text x="8.00" y="142.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">bias-detector</text>
+    <text x="67.01" y="142.50" font-family="Arial" font-size="8.00" fill="#5A636C">(RoBERTa)</text>
+    <text x="160.82" y="142.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#96381E">Biased</text>
+    <polyline points="192.55,139.70 194.75,142.00 198.35,136.90" fill="none" stroke="#96381E" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="203.05" y="142.50" font-family="Arial" font-size="8.80" font-weight="700" fill="#1E2328">88.1%</text>
+    <rect x="8.00" y="147.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="8.00" y="147.00" width="193.82" height="10.50" rx="2.8" fill="#B3472A"/>
+  </g>
+  <g>
+    <text x="8.00" y="170.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">DA-RoBERTa</text>
+    <text x="160.82" y="170.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#96381E">Biased</text>
+    <polyline points="192.55,167.70 194.75,170.00 198.35,164.90" fill="none" stroke="#96381E" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="203.05" y="170.50" font-family="Arial" font-size="8.80" font-weight="700" fill="#1E2328">61.6%</text>
+    <rect x="8.00" y="175.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="8.00" y="175.00" width="135.52" height="10.50" rx="2.8" fill="#B3472A"/>
+  </g>
+  <g>
+    <text x="8.00" y="198.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">DeBERTa</text>
+    <text x="160.82" y="198.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#96381E">Biased</text>
+    <polyline points="192.55,195.70 194.75,198.00 198.35,192.90" fill="none" stroke="#96381E" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="203.05" y="198.50" font-family="Arial" font-size="8.80" font-weight="700" fill="#1E2328">72.9%</text>
+    <rect x="8.00" y="203.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="8.00" y="203.00" width="160.38" height="10.50" rx="2.8" fill="#B3472A"/>
+  </g>
+
+    <line x1="118.00" y1="144.00" x2="118.00" y2="147.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="149.80" x2="118.00" y2="153.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="155.60" x2="118.00" y2="158.80" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="161.40" x2="118.00" y2="164.60" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="167.20" x2="118.00" y2="170.40" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="173.00" x2="118.00" y2="176.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="178.80" x2="118.00" y2="182.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="184.60" x2="118.00" y2="187.80" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="190.40" x2="118.00" y2="193.60" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="196.20" x2="118.00" y2="199.40" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="202.00" x2="118.00" y2="205.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="207.80" x2="118.00" y2="211.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="118.00" y1="213.60" x2="118.00" y2="216.80" stroke="#888D92" stroke-width="1.1"/>
+    <text x="91.47" y="227.00" font-family="Arial" font-size="8.30" fill="#5A636C">50% threshold</text>
+    <text x="34.05" y="241.50" font-family="Arial" font-size="9.10" font-weight="700" fill="#434B54">All 3 correct (27 pp confidence spread)</text>
+  </g>
+
+  <!-- ================= RIGHT COLUMN: Same bias, 2-word paraphrase ================= -->
+  <g id="column-paraphrase">
+    <text x="277.58" y="112.50" font-family="Arial" font-size="10.30" font-weight="700" fill="#1E2328">Same bias, 2-word paraphrase</text>
+      <g id="icon-pencil">
+    <polygon points="437.06,103.52 444.86,110.54 441.92,113.81 434.11,106.79" fill="#F1D2C7" stroke="#1E2328" stroke-width="1.15" stroke-linejoin="round"/>
+    <polygon points="435.20,101.84 437.06,103.52 434.11,106.79 432.26,105.11" fill="#D9E6F1" stroke="#1E2328" stroke-width="1.05" stroke-linejoin="round"/>
+    <polygon points="444.86,110.54 446.51,114.99 441.92,113.81" fill="#FFFFFF" stroke="#1E2328" stroke-width="1.1" stroke-linejoin="round"/>
+    <polygon points="445.86,113.32 446.51,114.99 444.79,114.51" fill="#B3472A"/>
+  </g>
+    <text x="286.45" y="124.50" font-family="Arial" font-size="8.70" fill="#5A636C">“barbed response”</text>
+    <line x1="361.53" y1="121.70" x2="368.03" y2="121.70" stroke="#5A636C" stroke-width="1.1" stroke-linecap="round"/>
+    <polygon points="371.03,121.70 367.43,119.50 367.43,123.90" fill="#5A636C"/>
+    <text x="375.03" y="124.50" font-family="Georgia" font-size="8.80" font-style="italic" fill="#1E2328">“cutting reply”</text>
+
+  <g>
+    <text x="248.00" y="142.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">bias-detector</text>
+    <text x="307.01" y="142.50" font-family="Arial" font-size="8.00" fill="#5A636C">(RoBERTa)</text>
+    <text x="362.03" y="142.50" font-family="Arial" font-size="8.60" font-weight="700" fill="#1A4B73">Not biased</text>
+    <line x1="409.19" y1="137.20" x2="413.99" y2="142.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="413.99" y1="137.20" x2="409.19" y2="142.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="418.99" y="142.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#1E2328">30.0%</text>
+    <text x="448.16" y="142.50" font-family="Arial" font-size="8.40" font-weight="700" fill="#1A4B73">(−58)</text>
+    <rect x="248.00" y="147.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="248.00" y="147.00" width="66.00" height="10.50" rx="2.8" fill="#8FB8D8" stroke="#1F5A8A" stroke-width="1.1"/>
+  </g>
+  <g>
+    <text x="248.00" y="170.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">DA-RoBERTa</text>
+    <text x="362.03" y="170.50" font-family="Arial" font-size="8.60" font-weight="700" fill="#1A4B73">Not biased</text>
+    <line x1="409.19" y1="165.20" x2="413.99" y2="170.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="413.99" y1="165.20" x2="409.19" y2="170.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="418.99" y="170.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#1E2328">19.7%</text>
+    <text x="448.16" y="170.50" font-family="Arial" font-size="8.40" font-weight="700" fill="#1A4B73">(−42)</text>
+    <rect x="248.00" y="175.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="248.00" y="175.00" width="43.34" height="10.50" rx="2.8" fill="#8FB8D8" stroke="#1F5A8A" stroke-width="1.1"/>
+  </g>
+  <g>
+    <text x="248.00" y="198.50" font-family="Arial" font-size="9.00" font-weight="700" fill="#1E2328">DeBERTa</text>
+    <text x="362.03" y="198.50" font-family="Arial" font-size="8.60" font-weight="700" fill="#1A4B73">Not biased</text>
+    <line x1="409.19" y1="193.20" x2="413.99" y2="198.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="413.99" y1="193.20" x2="409.19" y2="198.00" stroke="#1A4B73" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="418.99" y="198.50" font-family="Arial" font-size="8.70" font-weight="700" fill="#1E2328">29.1%</text>
+    <text x="448.16" y="198.50" font-family="Arial" font-size="8.40" font-weight="700" fill="#1A4B73">(−44)</text>
+    <rect x="248.00" y="203.00" width="220.00" height="10.50" rx="2.8" fill="#F2EFE9"/>
+    <rect x="248.00" y="203.00" width="64.02" height="10.50" rx="2.8" fill="#8FB8D8" stroke="#1F5A8A" stroke-width="1.1"/>
+  </g>
+
+    <line x1="358.00" y1="144.00" x2="358.00" y2="147.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="149.80" x2="358.00" y2="153.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="155.60" x2="358.00" y2="158.80" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="161.40" x2="358.00" y2="164.60" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="167.20" x2="358.00" y2="170.40" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="173.00" x2="358.00" y2="176.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="178.80" x2="358.00" y2="182.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="184.60" x2="358.00" y2="187.80" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="190.40" x2="358.00" y2="193.60" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="196.20" x2="358.00" y2="199.40" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="202.00" x2="358.00" y2="205.20" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="207.80" x2="358.00" y2="211.00" stroke="#888D92" stroke-width="1.1"/>
+    <line x1="358.00" y1="213.60" x2="358.00" y2="216.80" stroke="#888D92" stroke-width="1.1"/>
+    <text x="331.47" y="227.00" font-family="Arial" font-size="8.30" fill="#5A636C">50% threshold</text>
+    <text x="292.01" y="241.50" font-family="Arial" font-size="9.10" font-weight="700" fill="#434B54">All 3 flip wrong (−42 to −58 pp)</text>
+  </g>
+</svg>

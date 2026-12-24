@@ -1,0 +1,6 @@
+{
+  "recorded_utc": "2026-12-02T10:33:42.620180+00:00",
+  "before_any_aggregate_effect_analysis": true,
+  "primary_plan_unchanged": "Holm18 within each predeclared cohort.",
+  "added_sensitivity": "Also report Holm correction over all36 primary comparisons across both cohorts. This is a more conservative multiplicity sensitivity;no sources,methods or endpoints changed."
+}

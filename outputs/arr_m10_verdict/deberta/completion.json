@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE",
+  "model": "deberta",
+  "source": "<REPO_ROOT>/deberta-base-babe-ft",
+  "revision": null,
+  "device": "mps",
+  "babe_test_n": 1000,
+  "babe_test_truncated": 0,
+  "pilot_n": 0,
+  "phrase_rows": 1638,
+  "runtime_seconds": 38.62766098976135,
+  "source_preserving": true,
+  "core_runtime": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "shap": "0.51.0",
+    "lime": "0.2.0.1"
+  },
+  "outputs": {
+    "babe_test_predictions.json": "cd6d6142d7965cdb1f1521103dbd7f5869ba251a8d03563f896603901174fa29",
+    "phrase_predictions.json": "0396317a55e12d8ed31795fcbf8e6d0a6810e96b629d6c0a53bfcb21361ba4ca"
+  },
+  "protocol_sha256": "f708ce142902c139113564d14af0bdb1cfd1c9f5206c3b8d2dd915e2567e24c6"
+}

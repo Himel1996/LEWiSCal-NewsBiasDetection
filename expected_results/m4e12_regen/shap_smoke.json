@@ -1,0 +1,35 @@
+{
+  "shap_version": "0.46.0",
+  "results": [
+    {
+      "tok_match": true,
+      "max_abs_shap": 2.7234533003447914e-07,
+      "n_tok": 81,
+      "n_cache": 81
+    },
+    {
+      "tok_match": true,
+      "max_abs_shap": 2.1938467398285866e-07,
+      "n_tok": 13,
+      "n_cache": 13
+    },
+    {
+      "tok_match": true,
+      "max_abs_shap": 2.300366759300232e-07,
+      "n_tok": 54,
+      "n_cache": 54
+    },
+    {
+      "tok_match": true,
+      "max_abs_shap": 3.0384398996829987e-07,
+      "n_tok": 15,
+      "n_cache": 15
+    },
+    {
+      "tok_match": true,
+      "max_abs_shap": 3.3414725101460485e-07,
+      "n_tok": 83,
+      "n_cache": 83
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Model & Cell & $n$ & Drop (pp) [95\% CI] \\
+\midrule
+BD & TP & 85 & $40.79$ $[34.96,46.79]$ \\
+BD & FP & 60 & $47.02$ $[39.64,54.83]$ \\
+BD & FN & 52 & $6.64$ $[3.48,10.20]$ \\
+BD & TN & 3 & $2.65$ (descriptive) \\
+DR & TP & 85 & $36.73$ $[31.75,41.97]$ \\
+DR & FP & 60 & $38.63$ $[33.12,44.60]$ \\
+DR & FN & 52 & $7.78$ $[5.39,10.45]$ \\
+DR & TN & 3 & $0.39$ (descriptive) \\
+Deb & TP & 60 & $34.92$ $[28.52,41.68]$ \\
+Deb & FP & 44 & $36.59$ $[26.81,46.32]$ \\
+Deb & FN & 77 & $4.72$ $[2.39,7.38]$ \\
+Deb & TN & 19 & $12.94$ $[6.98,19.18]$ \\
+\bottomrule
+\end{tabular}
+\caption{Biased-class probability drops after masking the two highest signed-SHAP source words on the original 200 inputs. Outcomes are model-specific. Intervals resample events; the three BD/DR TNs are descriptive. The separate 100-TN cohort targets the non-biased class (Appendix~\ref{app:percentage_masking}).}
+\label{tab:outcome_masking}
+\end{table}

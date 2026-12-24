@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE",
+  "model": "biasdetector",
+  "source": "himel7/bias-detector",
+  "revision": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+  "device": "mps",
+  "babe_test_n": 1000,
+  "babe_test_truncated": 0,
+  "pilot_n": 48,
+  "phrase_rows": 1638,
+  "runtime_seconds": 127.83131194114685,
+  "source_preserving": true,
+  "core_runtime": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "shap": "0.51.0",
+    "lime": "0.2.0.1"
+  },
+  "outputs": {
+    "babe_test_predictions.json": "876f566d94e42f6509d94c517b18383361a4022b282c7386503d77e70426f377",
+    "phrase_predictions.json": "4db58120df0a6aba85a4a531cd0efb8a0ead7e534a49aa37efcb0761d859fd2e",
+    "babe_pilot_explanations.jsonl": "084ad463b45fd214022d2001aec8de6a6a243603f2c3c599a8b0efc548953b3f"
+  },
+  "protocol_sha256": "f708ce142902c139113564d14af0bdb1cfd1c9f5206c3b8d2dd915e2567e24c6"
+}

@@ -1,0 +1,32 @@
+{
+  "generator_evidence": [
+    {
+      "file": "basil_shap_generate.py",
+      "sha256": "d0a95a886918c6f0bf6fea816e75dc04595fc26d9ebeb741c4386e72b0e881e7",
+      "line_range": [
+        357,
+        375
+      ],
+      "finding": "Retained generator explicitly constructs standard SHAP Text Masker and automatic SHAP Explainer"
+    },
+    {
+      "file": "analysis.py",
+      "sha256": "f9cf119ce71f8acff6264a560696a61946a94160a0c3246933a0c84158815e86",
+      "line_range": [
+        525,
+        538
+      ],
+      "finding": "Retained generator explicitly constructs standard SHAP Text Masker and automatic SHAP Explainer"
+    },
+    {
+      "file": "babe_shap_fn.py",
+      "sha256": "f550f03b395dd2b4874d2b8981641e447114f5c72b70120a7aa982bb70aca3b5",
+      "line_range": [
+        260,
+        263
+      ],
+      "finding": "Retained generator explicitly constructs standard SHAP Text Masker and automatic SHAP Explainer"
+    }
+  ],
+  "scope": "Evidence from retained source,not a contemporaneous execution trace for each historical record. Fresh matched checks directly test robustness of the reported findings."
+}

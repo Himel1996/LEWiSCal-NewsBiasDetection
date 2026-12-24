@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETE",
+  "model": "deberta",
+  "source": "<REPO_ROOT>/deberta-base-babe-ft",
+  "revision": null,
+  "config_commit": null,
+  "file_sha256": {
+    "model.safetensors": "03a7899c11310e35586dc1d2046e74ad34dbb6084a2a07a7fe840f9bd8df00c7",
+    "config.json": "0a9528369bb4e6b5334edc62d83466ba929ad772c2f9f5456aae48b6ae235a35",
+    "tokenizer_config.json": "69b52028a95003c36beab4d30f7f150ecbfc73fb8ae138569f2763d6bd3a2e79",
+    "tokenizer.json": "897cfb515becad81baf72846edd5cc24b9c0235fbd7fa58b3e5a66c81cf42c94"
+  },
+  "parameters": 139193858,
+  "n_cases": 300,
+  "original_parity_max": 1.5234165191557736e-06,
+  "original_label_flips": 0,
+  "source_preserving_reconstructions": 300,
+  "standard_masker_mismatch_count": 123,
+  "max_standard_masker_probability_difference": 0.3167961835861206,
+  "runtime_seconds": 4980.472157001495,
+  "requested_predictions": 328407,
+  "evaluated_predictions": 234174,
+  "max_tokens": 149,
+  "resumed_cases": 71,
+  "counter_scope": "current invocation;excludes any interrupted invocation",
+  "device": "mps",
+  "protocol_sha256": "9b4142513869ee48926c41c748c35254984b8fa76b4aef5b709307266608ce46",
+  "protected_files_unchanged": true,
+  "outputs": {
+    "explanations.jsonl": "8a3a0f28eb4dfe124e023a99041bebacf2871195544f217b5dcc51cc607c177b",
+    "intervention_predictions.csv": "303e35d843e8363353a607ed2cd2d78a459a2276c7fc3f227d09e2adcd66273b"
+  }
+}

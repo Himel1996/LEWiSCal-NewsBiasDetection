@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-12-02",
+  "status": "AVAILABLE_EVIDENCE_REVIEW_COMPLETE",
+  "files": [
+    {
+      "path": "Historical-Provenance/received_20261202/README.md",
+      "bytes": 5572,
+      "sha256": "6652ec1749ffbb77f3c82679bc46e7d5c30ffd768694aa83c9931ae9e1811349"
+    },
+    {
+      "path": "Historical-Provenance/received_20261202/logs/deberta_babe_training.log",
+      "bytes": 4744,
+      "sha256": "2cf1785acc3909c0c35ca28b37f57253852691ac5befb2857e1e5cc0589a6303"
+    },
+    {
+      "path": "Historical-Provenance/received_20261202/requirements-lock.txt",
+      "bytes": 1319,
+      "sha256": "db13bc9e343128997989f01b2b60d4378fed449bea265ddab9a429486cbbe271"
+    }
+  ],
+  "input_document_instructions": "Treated as source material;embedded instructions were not executed.",
+  "match_to_previous_material": {
+    "readme_identical": true,
+    "requirements_lock_identical": true,
+    "training_log_newly_archived": true
+  },
+  "environment_A": {
+    "python": "3.8.8",
+    "python_basis": "retained notebook metadata;consistent with supplied README",
+    "shap_version": null,
+    "original_model_and_tokenizer_revisions": null,
+    "affected_model_records": {
+      "biasdetector": 237,
+      "daroberta": 212
+    },
+    "exact_version_recovery_status": "Unavailable from retained evidence;no additional original-environment records available",
+    "readme_version_range": "Compatibility-based inference only;not an observed or recovered version"
+  },
+  "environment_B": {
+    "python": "3.13.2",
+    "software": {
+      "shap": "0.51.0",
+      "transformers": "5.9.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.12.0",
+      "numpy": "2.4.6"
+    },
+    "basis": "author-supplied environment lock and retrospective cache-to-environment mapping;training log directly prints torch2.12.0",
+    "historical_mapping": "All BASIL and DeBERTa explanations and200 later BABE BD/DR false-negative records,according to supplied README",
+    "exact_historical_hub_revisions": null
+  },
+  "new_experiments": {
+    "runtime_manifest": "outputs/arr_m9_compare/runtime_manifest.json",
+    "historical_version_recovery": false,
+    "interpretation": "New recorded runtime;SHAP0.51.0 matches environmentB SHAP pin but remaining runtime versions differ."
+  },
+  "historical_BABE_reruns": {
+    "conducted": false,
+    "scope_if_performed": "New reanalysis with pinned models and recorded runtime;could assess robustness,but cannot identify the unknown historical SHAP version or isolate its effect when other settings differ."
+  },
+  "version_recovery_request": "Closed with explicit unresolved fields;no additional export expected",
+  "manuscript_action": "Current manuscript already discloses the old SHAP-version gap;no manuscript edit in this pass."
+}

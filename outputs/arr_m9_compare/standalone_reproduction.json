@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "extracted_into_clean_temporary_directory": true,
+  "steps": [
+    {
+      "script": "analyze.py",
+      "status": "PASS"
+    },
+    {
+      "script": "summarize_diagnostics.py",
+      "status": "PASS"
+    },
+    {
+      "script": "plot_results.py",
+      "status": "PASS"
+    },
+    {
+      "script": "verify.py",
+      "status": "PASS"
+    }
+  ],
+  "byte_identical_numerical_outputs": [
+    "analysis_results.json",
+    "RESULTS.txt",
+    "curve_and_fixed_points.csv",
+    "case_aopc.csv",
+    "stability.csv",
+    "descriptive_diagnostics.json",
+    "verification.json"
+  ],
+  "temporary_directory_removed": true,
+  "model_weights_or_original_checkout_needed_for_summary_reproduction": false
+}

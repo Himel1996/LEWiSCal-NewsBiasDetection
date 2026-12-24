@@ -1,0 +1,177 @@
+{
+  "milestone": "M3R",
+  "created_utc": "2026-11-17T13:07:22.115776+00:00",
+  "hashes": {
+    "annA": "0e96e535b4db661b26eb6826e4706c1fc02505b07f89081536cc783a3cce3d5b",
+    "annB_current": "5d845836cb0d98ef4333a68510b74de068a4aaa0a4fa2cb800dcf4c2c0889619",
+    "annB_pre_m3r": "d55a758fc858c095323aefbbdbabb59f047935ff1d8ae8a4870b36e08db52a1c",
+    "annA_matches_git_e6b72b4": true,
+    "annB_pre_matches_clarification_source": true
+  },
+  "completeness": {
+    "annA_present_complete": 120,
+    "annB_present_complete": 120,
+    "annB_yes_with_spans": 59,
+    "annB_yes_without_spans": 26,
+    "annB_yes_without_spans_classes": {
+      "informational_yes_without_spans": 5,
+      "informational_or_both_needs_context_no_local_span": 19,
+      "lexical_yes_without_spans_incomplete": 2
+    },
+    "pre_empty_present": 24,
+    "pre_yes_without_spans": 31
+  },
+  "clarification_pack": {
+    "n_clarification_pack_items": 55,
+    "n_resolved_issue_flags": 32,
+    "n_persisted_issue_flags": 23,
+    "n_new_issue_flags_on_pack": 0,
+    "resolution_counts": {
+      "resolved": 32,
+      "persisted": 23
+    },
+    "note": "Resolved means prior empty_present or yes_without_spans flag no longer present. Persisted yes_without_spans may still be intentional nonlocalizable evidence."
+  },
+  "hh": {
+    "present_n": 120,
+    "present_raw": 0.7333333333333333,
+    "present_kappa": 0.4394160583941607,
+    "type_n": 119,
+    "type_raw": 0.4369747899159664,
+    "type_kappa": 0.23827266647558998,
+    "context_n": 27,
+    "context_raw": 0.5185185185185185,
+    "context_kappa": 0.1986301369863014,
+    "uncertainty_n": 27,
+    "uncertainty_raw": 0.5925925925925926,
+    "uncertainty_kappa": 0.09174311926605488,
+    "span_soft_f1": {
+      "mean": 0.4757576497352983,
+      "ci95_lo": 0.3951438841506459,
+      "ci95_hi": 0.5553414968819756,
+      "n": 120
+    },
+    "span_token_f1": {
+      "mean": 0.47184787298757885,
+      "ci95_lo": 0.39186957106074755,
+      "ci95_hi": 0.5527678925105396
+    },
+    "span_iou": {
+      "mean": 0.43738740561793177,
+      "ci95_lo": 0.35682705843205287,
+      "ci95_hi": 0.5186509655364167
+    }
+  },
+  "human_vs_basil": {
+    "annA": {
+      "kappa_bin": 0.20353982300884954,
+      "kappa_type": 0.2611476952022577,
+      "bin_agree": 0.625,
+      "type_agree": 0.44537815126050423
+    },
+    "annB": {
+      "kappa_bin": 0.3894736842105263,
+      "kappa_type": 0.2555555555555556,
+      "bin_agree": 0.7583333333333333,
+      "type_agree": 0.44166666666666665
+    },
+    "n_both_disagree_rows": 64
+  },
+  "shap_coverage": {
+    "biasdetector": 34,
+    "daroberta": 42,
+    "deberta": 12
+  },
+  "n_both_humans_agree_yes_same_type": 24,
+  "annB_items_changed": 115,
+  "shap_excess_abs_minus_rand": [
+    {
+      "subset": "annotator_all",
+      "annotator": "annA",
+      "model": "biasdetector",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 26,
+      "mean": 0.11668036854246075,
+      "ci95_lo": 0.04902030060983436,
+      "ci95_hi": 0.1852878455127433
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annA",
+      "model": "daroberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 32,
+      "mean": 0.18313571850025606,
+      "ci95_lo": 0.11914123662134266,
+      "ci95_hi": 0.24698641918035702
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annA",
+      "model": "deberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 10,
+      "mean": 0.19857324952500513,
+      "ci95_lo": 0.11950937434385311,
+      "ci95_hi": 0.27577069890752703
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annA",
+      "model": "biasdetector_minus_daroberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 23,
+      "mean": -0.044427201832136824,
+      "ci95_lo": -0.09316872666237182,
+      "ci95_hi": 0.005138937181020024
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annB",
+      "model": "biasdetector",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 28,
+      "mean": 0.13432448507770667,
+      "ci95_lo": 0.08246832726822695,
+      "ci95_hi": 0.192840353989653
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annB",
+      "model": "daroberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 34,
+      "mean": 0.18160913442918283,
+      "ci95_lo": 0.12475353704938474,
+      "ci95_hi": 0.24425804652475533
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annB",
+      "model": "deberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 7,
+      "mean": 0.16858287371459277,
+      "ci95_lo": 0.06381407533919854,
+      "ci95_hi": 0.2881700519830564
+    },
+    {
+      "subset": "annotator_all",
+      "annotator": "annB",
+      "model": "biasdetector_minus_daroberta",
+      "human_type": "ALL_POSITIVE",
+      "metric": "abs_minus_rand",
+      "n": 26,
+      "mean": -0.044416914327566184,
+      "ci95_lo": -0.07451105058777457,
+      "ci95_hi": -0.014593911216467057
+    }
+  ]
+}

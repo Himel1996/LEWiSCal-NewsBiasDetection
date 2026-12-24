@@ -1,0 +1,80 @@
+MATCHED ATTRIBUTION EXPERIMENT: SCIENTIFIC REPORT — 2 DECEMBER 2026
+
+The new experiments support the claim that SHAP-selected words influence all three classifiers. The advantage over random word selection persists with both mask replacement and word deletion, including in a separate sample of 100 shared true negatives. LIME selects words whose removal produces larger target-probability drops in every tested setting. The evidence supports using SHAP to study model sensitivity, with explicit comparison to alternative rankings.
+
+1. What was completed
+
+All three frozen classifiers were evaluated on the original 200 BASIL sentences (78 events) and 100 additional shared true negatives (64 events), sampled without replacement from 5,460 eligible sentences. Every source was retained. Fresh explanations were generated for all 900 model–sentence pairs. Five selection strategies, two interventions, six budgets, and ten random repetitions yielded 50,400 intervention predictions per model, or 151,200 in total.
+The original 200 target biased-class probability. The new true negatives target their original predicted non-biased-class probability. These cohorts are analyzed separately. The new sample is conditional on all three models being correct and the stated length limits; its events can overlap with the original sample.
+The primary endpoint is the average signed target-probability drop at 10%, 20%, and 30% of source words. Below, pp means probability percentage points. The endpoint averages these three budgets. Source-level random repetitions are averaged before inference. Confidence intervals resample news events 10,000 times; paired event-cluster tests receive Holm correction over 18 primary comparisons within each cohort. All substantive directions also hold with correction across all 36 comparisons.
+
+2. Results
+
+Original 200 sentences; biased-class target
+Model / intervention       SHAP    Random    LIME    Occlusion
+Mean target-probability drop, averaged over 10/20/30% budgets (pp):
+bias-detector / mask         46.43     8.82    52.14    47.95
+bias-detector / deletion     43.25     4.47    49.73    43.57
+DA-RoBERTa / mask            38.68     8.33    43.84    39.82
+DA-RoBERTa / deletion        39.20     8.03    43.70    39.37
+DeBERTa / mask               32.18    -4.39    33.89    19.91
+DeBERTa / deletion           29.55    -8.10    31.71    16.63
+
+Paired SHAP advantage over random selection; unadjusted 95% event-bootstrap CI (pp):
+  bias-detector / mask: 37.61 [33.97, 41.08]
+  bias-detector / deletion: 38.78 [35.18, 42.10]
+  DA-RoBERTa / mask: 30.34 [27.56, 32.94]
+  DA-RoBERTa / deletion: 31.17 [28.43, 33.74]
+  DeBERTa / mask: 36.57 [33.36, 39.71]
+  DeBERTa / deletion: 37.65 [34.45, 40.63]
+
+Additional 100 shared true negatives; non-biased-class target
+Model / intervention       SHAP    Random    LIME    Occlusion
+Mean target-probability drop, averaged over 10/20/30% budgets (pp):
+bias-detector / mask         14.96     1.31    23.96    17.67
+bias-detector / deletion     20.66     3.30    27.95    21.58
+DA-RoBERTa / mask             9.13     1.22    18.08    14.39
+DA-RoBERTa / deletion        10.86     1.34    20.57    16.04
+DeBERTa / mask               26.90     5.20    33.65    19.97
+DeBERTa / deletion           33.37     8.99    40.97    25.46
+
+Paired SHAP advantage over random selection; unadjusted 95% event-bootstrap CI (pp):
+  bias-detector / mask: 13.65 [10.24, 17.60]
+  bias-detector / deletion: 17.35 [13.40, 21.79]
+  DA-RoBERTa / mask: 7.91 [6.17, 9.88]
+  DA-RoBERTa / deletion: 9.52 [7.36, 11.95]
+  DeBERTa / mask: 21.71 [17.09, 26.58]
+  DeBERTa / deletion: 24.39 [20.46, 28.58]
+
+SHAP exceeds random selection in all 12 model/cohort/intervention settings; every comparison survives global Holm correction across 36 tests (all adjusted p < 2e-8). On the original 200, the paired advantage ranges from 30.34 to 38.78 pp. On the new true negatives it ranges from 7.91 to 24.39 pp.
+LIME exceeds SHAP in all 12 settings: by 1.71–6.49 pp on the original 200 and 6.74–9.71 pp on the new true negatives. Every comparison survives global Holm correction (largest adjusted p = 0.0112). Thus, adding this baseline qualifies any claim of SHAP superiority. The larger LIME removal effect is specific to the declared ranking and erasure protocols.
+Occlusion comparisons vary by model. For bias-detector, the SHAP–occlusion difference is unresolved in both samples and interventions. The same holds for DA-RoBERTa on the original 200; occlusion exceeds SHAP by about 5.2 pp on the new true negatives. For DeBERTa, SHAP exceeds occlusion by 12.27/12.92 pp under masking/deletion on the original 200, and by 6.94/7.91 pp on the new true negatives. The DeBERTa advantages and the DA-RoBERTa true-negative disadvantages survive global correction. Failure to resolve the other differences does not establish equivalence.
+Deletion preserves the SHAP-over-random finding in every setting. This reduces concern that the result depends entirely on using a special mask token. Both operators can still create unnatural inputs. They measure sensitivity under word erasure, while semantic evidence and bias-label validity require the separate human and rewrite evaluations.
+Exploratory outcome summaries show influential words in both correct predictions and errors. For example, bias-detector SHAP masking drops average 61.32 pp for true positives and 60.85 pp for false positives in the original sample. These descriptive subgroup means reinforce the distinction between influence and correctness; they do not establish equal mechanisms.
+
+3. Diagnostics and scientific limits
+
+The primary LIME fits have median weighted neighborhood training R2 of 0.684/0.770/0.617 on the original 200 and 0.392/0.690/0.468 on the new true negatives (bias-detector/DA-RoBERTa/DeBERTa). Fit quality varies across cases. These are descriptive training-fit diagnostics for perturbed neighborhoods. No case or method was dropped or tuned using them.
+On the fixed 32-source seed subset, Partition SHAP rankings were identical under the three seed values in this implementation. This observation concerns seed variation on the fixed subset. Robustness to changing the input, reference distribution, masker, or algorithm requires separate evaluation. LIME rankings vary across seeds; full source-level diagnostics are retained. The methods have different internal neighborhoods and computational costs despite the stated nominal budgets.
+Occlusion selects the best one-word mask response by construction; its one-word mask result is a consistency check. Comparisons at larger budgets evaluate how those individual effects transfer to removing multiple words. Method differences and interactions do not isolate architecture: the classifiers also differ in training.
+All unmasked source-preserving inputs reconstruct exactly, original predictions match the saved BASIL predictions within 3.40e-6, and every original class label is unchanged. The separate standard-Text-Masker diagnostic gives text mismatches for 123 of 300 sources under each tokenizer; maximum absolute probability changes are 0.231/0.175/0.317. Differences include reconstruction behavior, so the fresh source-preserving results should be identified explicitly when updating the masking section. This diagnostic uses the current SHAP version and does not retrospectively characterize every older runtime.
+
+4. Historical provenance
+
+The retained provenance bundle has been reviewed and archived. Its README and requirements lock match the previously held versions; its DeBERTa training log has also been preserved. The lock and retrospective summary document the May 2026 environment, including SHAP 0.51.0. No additional original-environment evidence is available. The December 2025 SHAP version and exact historical model/tokenizer revisions remain unavailable, so the recovery request is closed with those fields unresolved. The compatibility-based version range in the README is an inference. The new experiments have their own recorded runtime, which differs from the later historical environment beyond the shared SHAP pin.
+Local history confirms that the first 237 bias-detector and 212 DA-RoBERTa BABE explanation records retain the original core fields (text, prediction, probability, tokens, SHAP values). Current reproduction model/tokenizer assets were checked against public Hub asset identities. These checks support current asset identity and preservation of records. Optional new analyses of the 449 earliest BABE records have not been conducted and would not recover the unknown historical version. See provenance_evidence_review.json and docs/ARR_M9_PROVENANCE_ASSESSMENT_20261202.txt for the evidence assessment.
+
+5. Defensible conclusion and manuscript implication
+
+Suggested scientific conclusion: “Across three news-bias classifiers, removing SHAP-ranked words reduces the target score more than random word removal under both masking and deletion. This pattern extends to a separate sample of shared true negatives. LIME produces larger reductions under these tests, and occlusion comparisons vary by classifier. Together, the results support using attributions to examine model sensitivity while assessing the validity of bias evidence through complementary annotations and controlled rewrites.”
+The true-negative coverage and missing-baseline concerns now have direct experimental evidence. Sensitivity to the erasure operator is tested explicitly. Unnatural perturbed text and unresolved historical runtime provenance remain limits. These controls strengthen the empirical support for the paper; they add validation rather than an attribution-method novelty claim.
+For a subsequent manuscript update, use one coherent fresh masking configuration for all three models and report the LIME comparison alongside the random control. A compact result paragraph and replacement figure can carry the main finding; detailed cohort tables and diagnostics can remain in the appendix. The current manuscript and historical caches have not been edited.
+
+Files
+RESULTS.txt: all primary paired contrasts, confidence intervals, and Holm18 p-values.
+analysis_results.json: complete summaries, global36 correction, exploratory outcomes, and integrity.
+METHODS_AND_LIMITS.txt: complete design and scope.
+comparison_curves_*.pdf/png and paired_contrasts.pdf/png: figures.
+descriptive_diagnostics.json and stability.csv: fit and seed checks.
+verification.json and numerical_verification.json: integrity and independent arithmetic checks.
+standalone_reproduction.json: the archive was extracted into a clean temporary directory; all statistical summaries, figures, and integrity checks reproduced successfully. Numerical summary files were byte-identical to the originals.

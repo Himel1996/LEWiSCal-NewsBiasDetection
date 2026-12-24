@@ -1,0 +1,5 @@
+{
+  "analysis_seed": 7,
+  "deberta_finetune_default_seed": 42,
+  "null_baseline_draws_rq4": 200
+}

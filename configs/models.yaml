@@ -1,0 +1,62 @@
+# Reviewer package model registry (M4E-13).
+
+models:
+  biasdetector:
+    display_name: bias-detector
+    role: primary
+    citation: Ghosh et al. (2025)
+    hub_id: himel7/bias-detector
+    hub_revision_validated: ff09404d60f2f6f23fbc09a0c489e64062deb18c
+    local_dir_optional: models/bias-detector
+    license: Apache-2.0
+    prediction_cache: caches/basil_predictions/predictions_biasdetector.csv
+    babe_shap_cache: caches/shap_babe/shap_samples_biasdetector.jsonl
+    basil_shap_cache: caches/shap_basil/samples_biasdetector.jsonl
+    basil_parity_m4e12: {max_abs_prob: 8.0e-6, flips: 0}
+  daroberta:
+    display_name: DA-RoBERTa-BABE-FT
+    role: primary
+    citation: Krieger et al. (2022)
+    hub_id: mediabiasgroup/DA-RoBERTa-BABE-FT
+    hub_revision_validated: a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f
+    local_dir_optional: models/da-roberta-babe-ft
+    license: CC-BY-NC-4.0
+    prediction_cache: caches/basil_predictions/predictions_daroberta.csv
+    babe_shap_cache: caches/shap_babe/shap_samples_daroberta.jsonl
+    basil_shap_cache: caches/shap_basil/samples_daroberta.jsonl
+    basil_parity_m4e12: {max_abs_prob: 6.0e-6, flips: 0}
+  deberta:
+    display_name: DeBERTa-base BABE fine-tune (this study)
+    role: secondary
+    local_dir: models/deberta-base-babe-ft
+    base_architecture: microsoft/deberta-base
+    fine_tuned_weights_in_package: true
+    architecture: DebertaForSequenceClassification
+    id2label: {0: Non-biased, 1: Biased}
+    max_length: 256
+    license: author-owned fine-tune (review redistribution authorized)
+    prediction_cache: caches/basil_predictions/predictions_deberta.csv
+    babe_shap_cache: caches/shap_babe/shap_samples_deberta.jsonl
+    basil_shap_cache: caches/shap_basil/samples_deberta.jsonl
+    basil_parity_m4e13: {max_abs_prob: 2.64e-6, flips: 0}
+    babe_test_m4e13: {auprc: 0.948, macro_f1: 0.835, shap_cache_flips: 0}
+    weight_sha256: 03a7899c11310e35586dc1d2046e74ad34dbb6084a2a07a7fe840f9bd8df00c7
+
+seeds:
+  analysis: 7
+  deberta_finetune_script_default: 42
+
+paths:
+  basil_sentences: data/basil_sentences.csv
+  basil_git_pin: 4fdbc4f
+
+environment:
+  reproduction_tested:
+    python: "3.9.6"
+    shap: "0.46.0"
+    torch: "2.8.0"
+    transformers: "4.57.6"
+    note: Working reproduction stack; historical shap pin still collaborator-pending
+  historical:
+    shap: pending_collaborator_report
+    transformers_in_checkpoint_config: "5.9.0"

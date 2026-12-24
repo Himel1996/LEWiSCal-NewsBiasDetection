@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+
+\PassOptionsToPackage{table,svgnames,dvipsnames}{xcolor}
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{needspace}
+\usepackage{placeins}
+\input{revision_macros}
+
+\title{Lexical Evidence, Wording Sensitivity, and Calibration in News Bias Detection}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\makeatletter
+\ifacl@anonymize
+  \hypersetup{pdfauthor={}, pdftitle={}, pdfcreator={}, pdfproducer={}}
+\fi
+\makeatother
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Do news-bias classifiers respond to the linguistic evidence identified by human annotators, and how robust are their predictions when that evidence is rephrased? We evaluate three BABE-fine-tuned encoders (\texttt{bias-detector}, \texttt{DA-RoBERTa-BABE-FT}, \texttt{DeBERTa-base}) in-domain and on the span-annotated BASIL corpus, combining word-level SHAP with erasure tests, a blind human span study, and human-validated rewrites. All three models place more attribution on annotated lexical-bias spans than on random spans. Removing human-annotated lexical spans across all $449$ lexical(+both) positives reduces bias probabilities by $11$--$16$ percentage points (pp) more than length-matched random spans, while removing top-attributed words produces differences of $30$--$39$ pp on the broader outcome-stratified cohort. Masking drops on score-matched shared false positives show no detectable gap from true positives. Rewrites judged similarly biased, however, move scores $13$--$14$ pp more than control edits, though less than neutralization ($39$--$51$ pp). Informational bias, which often depends on article context, is ranked substantially less well (AUROC $0.64$--$0.70$ vs.\ $0.75$--$0.78$). Under corpus shift, two models score worse than a constant base-rate predictor until recalibrated, and cue overlap barely predicts score agreement. Fine-tuned encoders thus rely on annotated lexical bias evidence, but their scores are wording-sensitive, they rank context-dependent informational bias substantially less well, and need recalibration on a new corpus.
+\end{abstract}
+
+\section{Introduction}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{hero_fig1_jan2027.pdf}\vspace{-6pt}
+\caption{Real New York Times example from BASIL (gold: biased; Case~3 in Appendix Table~\ref{tab:rewrite_examples}). All three BABE-fine-tuned encoders place their top content-word SHAP attributions on ``barbed'' (\#1, matching the human span) and ``response'' (\#2), flagging the original despite a $27$ pp confidence spread. Swapping those two words for the adjudicated similarly biased paraphrase ``cutting reply'' flips all three to non-biased ($-42$ to $-58$ pp); illustrative, as shifts go both ways (Figure~\ref{fig:reporting_voice}, Appendix Table~\ref{tab:rewrite_examples}).}\vspace{-8pt}
+\label{fig:hero_overview}
+\end{figure*}
+
+Automated news-bias classifiers are increasingly proposed as assistive tools for editorial workflows and media literacy \cite{hamborg2019automated,spinde2021babe,ghosh2025}. Media bias is multi-faceted, spanning selection, framing, lexical choice, and structural prominence \cite{hamborg2019automated}. Deploying classifiers in journalism requires examining not only accuracy, but also which cues support predictions and how reliably output probabilities reflect bias \cite{lipton2017mythosmodelinterpretability,doshivelez2017rigorousscienceinterpretablemachine}; indeed, \citet{rudin2019stopexplainingblackbox} cautions against relying uncritically on post-hoc explanations in high-stakes settings.
+
+Qualitative inspection reveals a key tension (Figure~\ref{fig:hero_overview}): classifiers key on the same human-marked lexical cues yet diverge in confidence and flip verdicts under a two-word bias-preserving paraphrase, while loaded words (e.g., ``megaphone'', ``nationalism'', or ``illegal'') also attract strong positive attribution in false positives on attributed neutral reporting (Appendix Figure~\ref{fig:contextual_shap}c; Appendix~\ref{app:token_examples}). To test whether these attributions reflect reliable evidence use or fragile surface wording sensitivity \cite{wessel-horych-2024-beyond}, we evaluate three fine-tuned encoder classifiers on Bias Annotations By Experts (BABE) \cite{spinde2021babe} and Bias Annotation Spans on the Informational Level (BASIL) \cite{fan-etal-2019-plain} using word-level SHapley Additive exPlanations (SHAP) \cite{lundberg2017unifiedapproachinterpretingmodel}, spanning two backbone families: \texttt{bias-detector} (BD) \cite{ghosh2025}, \texttt{DA-RoBERTa-BABE-FT} (DR) \cite{Krieger2022}, and fine-tuned \texttt{DeBERTa-base} (Deb) \cite{he2021deberta}. We call a model's cue use \emph{evidence-aligned} when attribution concentrates on annotated bias spans beyond length-matched random spans and removing top-attributed words or those spans lowers the bias score, and \emph{surface-wording-sensitive} when scores move under rewrites that annotators judge similarly biased.
+
+\paragraph{Research questions.}
+\begin{enumerate}\itemsep0pt\parskip0pt
+\item How strongly do model attributions align with annotated lexical and human bias evidence, and how sensitive are predictions to removing or paraphrasing those cues?
+\item How do evidence localization and attribution sensitivity vary across score levels, detections, misses, and false positives?
+\item How do the models compare in attributed cues, shared negative-class flags, and probability calibration across corpora?
+\end{enumerate}
+
+\paragraph{Contributions.}
+On explicit lexical bias, all three encoders rely on annotated evidence, yet their scores are wording-sensitive, they rank informational bias (largely outside BABE's labels) substantially less well, and need recalibration on a new corpus:
+(1)~\textbf{RQ1 (Evidence \& sensitivity):} Source-preserving SHAP across all $1{,}623$ BASIL positives and $82$ human-annotated sentences aligns with lexical/human evidence; erasure tests confirm sensitivity alongside balanced tradeoffs with Local Interpretable Model-agnostic Explanations (LIME) \cite{ribeiro2016whyitrustyou} and occlusion \cite{li2016understanding}; and similarly biased paraphrases shift scores $12.6$--$14.2$ pp more than controls.
+(2)~\textbf{RQ2 (Localization \& errors):} Lexical localization rises with $\mathrm{logit}\,P(\text{biased})$ across all $449$ lexical(+both) positives ($405$ lexical-only $+ 44$ both-type), $45.4$--$48.6\%$ of lexical misses assign $\ge +0.05$ gold-span SHAP (vs.\ $8.5$--$11.7\%$ random; $66.8$--$87.6\%$ positive), and score-matched shared false positives (FP) show no detectable masking gap from true positives (TP).
+(3)~\textbf{RQ3 (Overlap vs.\ calibration):} Models share cues well above chance yet overlap barely tracks score disagreement on all positives ($|\rho|<0.10$); raw BASIL Brier skill is negative for BD/Deb ($-0.10$) until Platt scaling \cite{platt1999probabilistic} substantially reduces held-out calibration error and yields positive Brier skill across all three models using labeled target-domain data.\footnote{Code and anonymized artifacts: \url{https://anonymous.4open.science/r/ANONYMIZED-PLACEHOLDER}.} % TODO: replace with final anonymous URL
+
+\section{Related Work}
+\subsection{Media Bias Detection}
+Media-bias research spans framing, selection, and leaning \cite{hamborg2019automated}. BABE provides expert sentence-level labels \cite{spinde2021babe}, whereas BASIL annotates lexical and informational spans inside articles \cite{fan-etal-2019-plain}, where informational bias relies heavily on article context \cite{van-den-berg-markert-2020-context}; prior work also studies automated subjectivity neutralization \cite{pryzant2020automatically}. Sentence-level encoders include bias-detector \cite{ghosh2025}, DA-RoBERTa-BABE-FT \cite{Krieger2022}, and DeBERTa \cite{he2021deberta}. Recent studies also examine decoder-only Large Language Models (LLMs): \citet{menzner-leidner-2024-improved} propose a $27$-type taxonomy where fine-tuning GPT-3.5 (including on synthetic data) beats zero-shot use, though GPT-4 is most consistent; \citet{mujahid-etal-2025-profiling} prompt fact-checkers' criteria for outlet profiling, with lower non-U.S.\ accuracy. Yet instruction-tuned LLMs generate news with a consistent left lean \cite{trhlik-stenetorp-2024-quantifying}, and LLM bias detectors diverge from human labels \cite{lin-etal-2025-investigating}. We study fine-tuned encoders, which share a direct probability interface without prompting confounds (Section~\ref{sec:task_harmonization}).
+
+\subsection{Attribution, Disagreement, and Calibration Under Shift}
+Model-agnostic explainers, such as LIME \cite{ribeiro2016whyitrustyou}, occlusion \cite{li2016understanding}, and SHAP \cite{lundberg2017unifiedapproachinterpretingmodel}, depend on baselines and feature units \cite{Mosca2022SHAPBasedEM,haug2021baselines} and often disagree \cite{krishna2024disagreement}. Unlike contested attention weights \cite{jain2019attentionexplanation,wiegreffe2019attentionexplanation,serrano2019attentioninterpretable}, perturbation metrics separate \emph{faithfulness} (e.g., Area Over the Perturbation Curve [AOPC]; \citealp{samek2017evaluating}) from \emph{plausibility} \cite{jacovi-goldberg-2020-towards,deyoung2020eraserbenchmarkevaluaterationalized,atanasova-etal-2020-diagnostic}, while Natural Language Processing (NLP) studies expose erasure confounding \cite{rong2022road}, benchmark explainers \cite{dhaini2025evalxnlp}, and document subgroup disparities \cite{dhaini2025gender}. Closest in aim, \citet{wessel-horych-2024-beyond} find via attributions and stress tests that bias classifiers focus on rare, strongly connotated words, echoing shortcut learning \cite{geirhos2020shortcut,mccoy-etal-2019-right}; because annotators mark such words as lexical bias, we test this reliance against annotated spans, rewrites, and calibration. \citet{chen-etal-2026-multi-dimensional} study BERT/RoBERTa on BABE alone via attention and circuit patching; we add SHAP/LIME/occlusion, BASIL transfer, human spans, rewrites, and calibration. Calibration loss under shift is well established \cite{guo2017calibration,ovadia2019trust,desai-durrett-2020-calibration}; we show explanation agreement does not imply probability agreement: models share cues well above chance and overlap barely tracks score disagreement, yet DR's raw probabilities are far better calibrated on full BASIL than BD's or Deb's.
+
+\section{Methodology}
+\subsection{Datasets, Task Harmonization, and Models}
+\label{sec:task_harmonization}
+\paragraph{Datasets and scope.}
+\textbf{BABE} \cite{spinde2021babe} contains $4{,}121$ expert-labeled sentences from $15$ outlets (Hugging Face release, including non-U.S.\ sources like \emph{The Guardian});\footnote{\url{https://huggingface.co/datasets/mediabiasgroup/BABE}, distinct from SG1/SG2 splits in \citet{spinde2021babe}.} we evaluate the $1{,}000$-sentence test split ($55.9\%$ biased). Because BABE's \texttt{biased\_words} ($401/559$ test positives) are unpositioned word lists whose repeated tokens cannot be disambiguated and whose unit differs from BASIL spans, span alignment uses BASIL (leaving in-domain span alignment to future work), while classification and calibration test BABE$\to$BASIL transfer.
+\textbf{BASIL} \cite{fan-etal-2019-plain} comprises $300$ articles ($100$ events, $7{,}984$ sentences) with $1{,}723$ spans (Appendix Figure~\ref{fig:contextual_shap}: $478$ lexical, $1{,}245$ informational; provenance and zero BABE--BASIL text-overlap audit in Appendix~\ref{app:method_details}).
+
+\paragraph{Task harmonization.}
+To match BABE's binary sentence labels, any BASIL sentence with $\ge 1$ span (lexical or informational) is labeled biased ($405$ lexical-only, $1{,}174$ informational-only, $44$ both-type; $20.3\%$ prevalence) and all others non-biased ($6{,}361$). Including informational spans (largely outside BABE's lexical-framing scheme) tests discourse-level behavior while enabling subtype stratification; quoted spans are retained because quote selection can reflect editorial bias (Appendix Table~\ref{tab:auprc_strata}).
+
+\paragraph{Models and selection rationale.}
+We evaluate three encoders \cite{vaswani,devlin-etal-2019-bert} (max length $256$): (1)~\textbf{BD} (\texttt{bias-detector}, RoBERTa-base, $124.6$M, BABE-fine-tuned) \cite{ghosh2025}; (2)~\textbf{DR} (\texttt{DA-RoBERTa-BABE-FT}, RoBERTa-base, $124.6$M, domain-adaptive pretraining $+$ BABE fine-tuning) \cite{liu2019robertarobustlyoptimizedbert,Krieger2022}; and (3)~\textbf{Deb} (\texttt{DeBERTa-base}, $139.2$M, BABE-fine-tuned: $\mathrm{lr}{=}2{\times}10^{-5}$, batch $16$, $3$ epochs, best epoch~$2$, test macro-F1 $0.835$, Appendix~\ref{app:method_details}) \cite{he2021deberta}. Adding DeBERTa tests whether patterns hold beyond RoBERTa without decoder-LLM prompting confounds; because architecture, pretraining, and recipe vary together, comparisons characterize checkpoints rather than isolating architecture causally.
+
+\subsection{SHAP Configuration and Word Aggregation}
+\label{sec:word_aggregation}
+We explain biased-class probabilities with SHAP~0.51.0 \cite{lundberg2017unifiedapproachinterpretingmodel,shapley1953} via \texttt{PartitionExplainer} Owen coalitions \cite{owen1977values} with no external background set (masked tokens use each tokenizer's mask token; base value is the fully masked score). Because SHAP's default \texttt{Text} masker alters reconstructed text on $123/300$ sentences (shifting scores up to $0.317$; Appendix~\ref{app:input_integrity}), all primary explanations ($1{,}623$ BASIL positives, $300$ perturbation inputs, $82$ human items, $52$ rewrite originals, BABE TP/FP/TN examples) use a \emph{source-preserving} \texttt{PartitionExplainer} ($500$ evals, batch $64$) with exact input reconstruction. Subword scores sum onto character-aligned whitespace words \cite{Mosca2022SHAPBasedEM} (multiword phrases tested in Appendix~\ref{app:additional_controls}); default-masker pools (Appendices~\ref{app:supp_stats}--\ref{app:robustness}) agree within $\le 0.004$.
+
+\subsection{Evaluation Protocols by Research Question}
+\label{sec:sampling}
+\label{sec:faithfulness_protocol}
+\label{sec:rewrite_protocol}
+\label{sec:gold_span_alignment}
+\label{sec:human_annotations}
+\label{sec:outcome_protocol}
+\label{sec:stats}
+\label{sec:metrics}
+Binary metrics use $t{=}0.5$, reporting precision, recall, F1, False Positive Rate (FPR), Area Under the Precision-Recall Curve (AUPRC), and Area Under the Receiver Operating Characteristic curve (AUROC); Appendix Table~\ref{tab:eval_populations} lists all populations. We report $95\%$ event-clustered bootstrap CIs ($2{,}000$--$10{,}000$ draws on BASIL; sentence bootstrap on BABE) and cluster-robust (CR1) $t$-tests with Holm correction \cite{holm1979simple} for primary families.
+
+\paragraph{RQ1 (Evidence, faithfulness, rewrites).}
+\emph{Gold spans:} On all $1{,}623$ positives, we compute $|$SHAP$|$ and positive-SHAP mass in gold spans ($\ge 50\%$ char.\ overlap) minus $20$ length-matched random spans, plus $\pm 5$ pp coverage-matched pairs ($n{=}160$).
+\emph{Human study:} Two blind co-author annotators labeled $120$ stratified BASIL sentences ($30$/stratum; $\pm 0.08$ CI width), yielding $82$ local-span items (AnnA~$67$, AnnB~$59$).
+\emph{Perturbations:} On $200$ biased-target BASIL inputs ($78$ events) and $100$ shared true negatives (TN; $64$ events), we compare SHAP, LIME ($500$ masks), occlusion \cite{li2016understanding}, $10$ random draws, and lowest-$|$SHAP$|$ under masking/deletion ($10/20/30\%$ AOPC \cite{samek2017evaluating}; $18$/cohort, $36$ jointly Holm-corrected), plus gold plausibility ($137$ positives) and gold lexical-span removal (all $449$ sentences, $478$ spans).
+\emph{Rewrites:} From $192$ lexical-only sentences with cues outside quotations, Gemini flagged $90$ for AI-drafted triples (\emph{neutralization}, \emph{biased paraphrase}, \emph{control}) preserving facts/quotes. Two blind co-author annotators rated all $192$ originals and $270$ pairs, and a blind third co-author adjudicator resolved disagreements prior to scoring ($52$ triples, $35$ events; Appendix~\ref{app:rewrites}). We measure extra shift $d_i=|p_{b,i}-p_{o,i}|-|p_{c,i}-p_{o,i}|$, signed $\Delta p$, and within-paraphrase SHAP dose-response.
+
+\paragraph{RQ2 (Localization and errors).}
+On all $449$ lexical(+both) positives, we correlate $\mathrm{logit}\,P(\text{biased})$ with gold $|$SHAP$|$ excess (Spearman $\rho$, CR1 slope), regroup TP$-$FN at $t{=}0.5$ and validation thresholds, and compare signed gold SHAP on FNs/TPs vs.\ random spans. On the $200$-input cohort, we match TP/FP masking drops ($\pm 0.05$ caliper) and regress mean $|$SHAP$|$ on FP status controlling for score and log length (Appendix~\ref{app:matched_errors}).
+
+\paragraph{RQ3 (Overlap and calibration).}
+On all $1{,}623$ positives (unstratified; Appendices~\ref{app:supp_stats}--\ref{app:additional_controls}), we compute top-$5$ $|$SHAP$|$ Jaccard (Jac@$5$), excess over the exact hypergeometric null (Exc@$5$), L1 $|$SHAP$|$ cosine, and Spearman $\rho$ vs.\ $|p_a - p_b|$. Calibration evaluates $10$-bin Expected Calibration Error (ECE) \cite{guo2017calibration}, Brier score \cite{brier1950verification}, and Brier Skill Score (BSS), plus $5$-fold event-separated temperature and Platt scaling \cite{platt1999probabilistic} (Appendix~\ref{app:calibration_adaptation}).
+
+\section{Evaluation Results}
+\subsection{Predictive Performance Across Corpora}
+Table~\ref{tab:performance} summarizes classification performance. On BABE, all three encoders achieve strong ranking (AUPRC $0.948$--$0.957$, AUROC $0.928$--$0.936$); BD maximizes overall accuracy ($0.852$ vs.\ DR $0.823$; McNemar's test \cite{Dietterich} $\chi^2{=}5.723, p{=}0.017$), recall, and positive-class F1 ($0.858$), whereas DR achieves the highest precision ($0.970$) and lowest FPR ($0.027$ vs.\ BD $0.084$; negative-class McNemar $\chi^2{=}14.769, p<0.001$). On BASIL, fixed-$0.5$ positive-class F1 falls to about the trivial always-biased baseline ($0.338$: Deb $0.288$ and replication seeds $0.330$--$0.335$ fall below it; DR $0.349$; BD $0.376$), yet all models retain above-chance ranking across every bias-type and quotation stratum (Appendix Table~\ref{tab:auprc_strata}). Event-separated threshold optimization improves positive-class F1 by $6.5$--$12.2$ pp across models (to $0.441$, $0.446$, and $0.410$; Appendix Table~\ref{tab:validation_thresholds}), indicating that the poor fixed-threshold performance partly reflects a mismatch between the source-domain decision threshold and target-domain score distributions. Paired event-clustered bootstraps confirm that DR significantly outperforms BD and Deb on full-BASIL AUPRC ($+0.021$ $[+0.004,+0.037]$ vs.\ BD) and AUROC ($+0.016$ $[+0.005,+0.026]$; Appendix~\ref{app:additional_controls}).
+
+Interestingly, model ordering depends on bias subtype (Appendix Table~\ref{tab:auroc_intervals}). Although DR leads overall BASIL AUROC ($0.717$), BD leads lexical(+both) AUROC ($0.779$ vs.\ DR $0.755$, paired $+0.024$ $[.006,.041]$; Deb $0.749$). Conversely, DR leads informational-only AUROC ($0.703$ vs.\ BD $0.672$, paired $+0.031$ $[.019,.043]$; Deb $0.642$), where every model ranks lower (paired lex.$-$inf.\ $+0.052$ to $+0.107$, $p\le 0.008$). Because informational-only cases make up $72.3\%$ of BASIL positives, aggregate performance partly reflects bias-type mix.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{\hskip 7pt}ccc@{}}
+\toprule
+& \multicolumn{3}{c}{BABE ($n{=}1{,}000$)} & \multicolumn{3}{c}{BASIL ($n{=}7{,}984$)} \\
+\cmidrule(r){2-4}\cmidrule(l){5-7}
+\textbf{Metric} & \textbf{BD} & \textbf{DR} & \textbf{Deb} & \textbf{BD} & \textbf{DR} & \textbf{Deb} \\
+\midrule
+Precision  & 0.924 & 0.970 & 0.940 & 0.463 & 0.488 & 0.471 \\
+Recall     & 0.801 & 0.705 & 0.753 & 0.316 & 0.272 & 0.207 \\
+Pos.\ F1   & 0.858 & 0.817 & 0.836 & 0.376 & 0.349 & 0.288 \\
+Tuned F1   & ---   & ---   & ---   & 0.441 & 0.446 & 0.410 \\
+FPR        & 0.084 & 0.027 & 0.061 & 0.093 & 0.073 & 0.059 \\
+AUPRC      & 0.953 & 0.957 & 0.948 & 0.391 & 0.412 & 0.364 \\
+AUROC      & 0.932 & 0.936 & 0.928 & 0.701 & 0.717 & 0.672 \\
+\bottomrule
+\end{tabular}\vspace{-3pt}
+\caption{Classification metrics on BABE test and full BASIL (Precision/Recall/Pos.\ F1/FPR at $t{=}0.5$; Tuned F1 via $5$-fold event-separated threshold optimization, Appendix Table~\ref{tab:validation_thresholds}; trivial Pos.\ F1 is $0.717$ / $0.338$). AUROC CIs and paired contrasts appear in Appendix~\ref{app:auroc_intervals}.}
+\label{tab:performance}
+\end{table}
+
+\subsection{RQ1: Evidence Alignment, Faithfulness, and Surface Sensitivity}
+\label{sec:gold_span_results}
+\label{sec:faithfulness_results}
+\label{sec:rewrite_results}
+\label{sec:human_results}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{All-BASIL Gold Excess $|$SHAP$|$} & \multicolumn{2}{c}{Human Local-Span Excess} & \multicolumn{2}{c}{Mask AOPC (200/TN)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Mod.} & \textbf{Lexical ($405$)} & \textbf{Inform.\ ($1{,}174$)} & \textbf{AnnA ($67$)} & \textbf{AnnB ($59$)} & \textbf{SHAP$-$Rand} & \textbf{SHAP$-$LIME} \\
+\midrule
+BD  & $+.072$ $[.058,.085]$ & $+.011$ $[.005,.017]$ & $+.075$ $[.044,.106]$ & $+.097$ $[.063,.133]$ & $+37.6$/$+13.7$ & $-5.7$/$-9.0$ \\
+DR  & $+.116$ $[.098,.132]$ & $+.015$ $[.007,.023]$ & $+.120$ $[.078,.165]$ & $+.146$ $[.102,.193]$ & $+30.3$/$+7.9$ & $-5.2$/$-8.9$ \\
+Deb & $+.093$ $[.077,.108]$ & $+.015$ $[.009,.022]$ & $+.121$ $[.081,.162]$ & $+.132$ $[.088,.180]$ & $+36.6$/$+21.7$ & $-1.7$/$-6.7$ \\
+\bottomrule
+\end{tabular}\vspace{-3pt}
+\caption{RQ1 summary under source-preserving SHAP (event-clustered 95\% CIs): all $1{,}623$ BASIL positives (both-type $n{=}44$ in Appendix Table~\ref{tab:gold_span}), all $82$ human local-span items (Appendix Table~\ref{tab:shap_human}), and Mask AOPC drops (pp) on the $200$ biased-target and $100$ shared-TN cohorts (deletion in Appendix Tables~\ref{tab:faithfulness}--\ref{tab:tn_controls}; all $12$ survive Holm correction).}\vspace{-4pt}
+\label{tab:rq1_summary}
+\end{table*}
+
+\paragraph{Alignment with corpus and human evidence.}
+Across all $1{,}623$ BASIL positives (Table~\ref{tab:rq1_summary}, Appendix Table~\ref{tab:gold_span}), all models concentrate $|$SHAP$|$ inside lexical-only spans ($n{=}405$: $+0.072$ to $+0.116$; paired DR$-$BD $+0.044$ $[.033,.055]$; content words carry $69$--$72\%$ of $|$SHAP$|$ vs.\ $56.7\%$ of tokens, yet matching random spans on content-word count preserves $+0.068$ to $+0.112$ excess, $p<0.001$). The ordering also depends on the attribution measure (Appendix Table~\ref{tab:gold_span}). DR exhibits the highest absolute attribution excess ($+0.116$), whereas DR is lowest on positive attribution excess ($+0.243$ vs.\ BD $+0.257$ and Deb $+0.296$). This distinction illustrates that concentrating attribution on annotated evidence and assigning positive support to that evidence are different properties. Raw informational-only excess ($n{=}1{,}174$) is small ($+0.011$ to $+0.015$), largely reflecting a coverage ceiling: $45.4\%$ of informational spans cover $\ge 90\%$ of the sentence ($41.1\%$ cover $100\%$, capping excess at zero). Coverage-matched pairs ($\pm 5$ pp, $n{=}160$/model) show no detectable lexical advantage ($+0.022$ to $+0.031$, CIs span zero; sub-$90\%$ informational excess $+0.019$--$+0.028$, Appendix~\ref{app:evidence_details}).
+
+In the blind $120$-sentence study, inter-annotator agreement is moderate on binary bias ($\kappa{=}0.439$) and lower on four-way type ($\kappa{=}0.238$; stratified $\kappa$ and soft-F1 in Appendix~\ref{app:evidence_details}). Sentence-isolated annotators recover lexical-only bias more reliably than informational-only bias (AnnB localizes $66.7\%$ vs.\ $33.3\%$), and SHAP on all $82$ human local-span items shows robust excess across all models and both annotators (Table~\ref{tab:rq1_summary}).
+
+\paragraph{Perturbation faithfulness and explainer tradeoffs.}
+Removing SHAP's top-ranked words lowers target probability far more than random removal under masking and deletion across both the $200$ biased-target ($+30.3$ to $+38.8$ pp) and $100$ shared-TN ($+7.9$ to $+24.4$ pp) cohorts (all $12$ Holm $p<0.001$; Appendix Tables~\ref{tab:faithfulness}--\ref{tab:tn_controls}; random removal slightly raises Deb's low baseline). Removing each of the $478$ gold lexical spans in turn across all $449$ lexical(+both) positives ($91$ events) likewise yields $+10.8$ to $+16.3$ pp larger drops than $20$ random blocks under masking/deletion (all $6$ Holm $p<0.001$; consistent across single-word, multiword, and $39$-span subsets; Appendix Table~\ref{tab:multiword_removal}). To mitigate removal-induced confounding \cite{rong2022road}, we pair length-matched random controls with complementary masking and deletion, though residual perturbation artifacts cannot be excluded (Section~\ref{sec:limitations}).
+
+LIME is the most removal-sensitive across all $12$ settings ($1.7$--$9.7$ pp above SHAP, $p\le 0.012$), while occlusion beats SHAP on DR TNs and trails on Deb (Appendix~\ref{app:percentage_masking}). On BASIL gold-span plausibility ($85$ lexical positives; Appendix Table~\ref{tab:lime_gold_span}), SHAP and LIME are closely comparable except for a small LIME advantage on BD ($-0.030$, $p{=}0.014$). We adopt Partition SHAP for exact local additivity and deterministic rankings, whereas LIME top-$5$ rankings vary across seeds (Jaccard $0.44$--$0.75$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.77\textwidth]{reporting_voice_shap_jan2027.pdf}\vspace{-6pt}
+\caption{Reporting-voice rewrites ($52$ triples, $35$ events; 95\% CIs). (a)~Paraphrases move scores $12.6$--$14.2$ pp more than controls. (b)~Paraphrase edits overlap higher excess $|$SHAP$|$ than controls.}\vspace{-8pt}
+\label{fig:reporting_voice}
+\end{figure*}
+
+\paragraph{Surface-wording sensitivity in controlled rewrites.}
+On the $52$ adjudicated lexical triples ($35$ events; Gemini precision $94.4\%$, recall $68.0\%$; $2/90$ pre-adjudication strict consensus; Appendix~\ref{app:rewrites}, examples in Appendix Table~\ref{tab:rewrite_examples}), neutralization lowers scores by $38.9$--$50.9$ pp. Because strict triple-level consensus requires simultaneous agreement across the original and all three variants on every criterion, pairwise agreement on individual criteria is substantially higher: edited bias $60.0\%$, relative framing $65.6\%$, and factual preservation $88.5\%$ (initial-round $\kappa{=}0.103$--$0.366$, repeat rating $28/50$ and $43/50$; Appendix Table~\ref{tab:rewrite_agreement}). Paraphrases adjudicated as similarly biased move scores $12.6$--$14.2$ pp more than controls ($15.4$--$16.0$ vs.\ $1.8$--$2.8$ pp, Appendix Table~\ref{tab:rewrite_responses}; Holm $p<0.001$; preserved on $27$ edit-length-matched triples, $p\le 0.013$; Figure~\ref{fig:reporting_voice}a), with small signed means ($+1.8$ to $+5.0$ pp; CIs span zero), so individual shifts go both ways. Because controls edit neutral words whereas paraphrases overlap $43.6$--$53.0\%$ of original positive SHAP (vs.\ $3.3$--$4.8\%$ controls; Figure~\ref{fig:reporting_voice}b), part of the paraphrase--control gap reflects cue sensitivity; relative to neutralization, paraphrase shifts are roughly one-third as large. Within-paraphrase regression of $|\Delta p|$ on edited-word $+$SHAP yields positive but non-significant slopes ($+11.4$ to $+25.3$ pp, $\rho{=}0.17$--$0.24$, $p{=}0.062$--$0.273$), so we cannot tell whether larger shifts track higher-attribution edits.
+
+\subsection{RQ2: Score-Graded Localization and Errors}
+\label{sec:error_results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{evidence_and_errors_jan2027.pdf}\vspace{-6pt}
+\caption{Localization and matched errors on BASIL (95\% CIs). (a)~Excess $|$SHAP$|$ across $\mathrm{logit}\,P(\text{biased})$ quintiles ($449$ lex.+both; dashed: $t{=}0.5$). (b)~Score-matched ($\pm 0.05$) FP$-$TP masking drops (Appendix Table~\ref{tab:matched_errors}).}\vspace{-8pt}
+\label{fig:evidence_errors}
+\end{figure*}
+
+\paragraph{Threshold-free localization and missed-evidence split.}
+Across all $449$ lexical(+both) BASIL positives, gold-span localization rises smoothly with $\mathrm{logit}\,P(\text{biased})$ (Figure~\ref{fig:evidence_errors}a): Spearman $\rho$ is $+0.516$ (BD), $+0.575$ (DR), and $+0.529$ (Deb; CR1 $p<0.001$; informational-only $\rho$ is $-0.004$ to $+0.190$; sub-$90\%$ spans: BD $+0.060$, DR $+0.313$, Deb $+0.013$, Appendix~\ref{app:evidence_details}). Lexical-only TP minus FN excess persists at both $t{=}0.5$ ($+0.111$ to $+0.163$) and validation thresholds ($+0.099$ to $+0.143$; Appendix Table~\ref{tab:outcome_alignment}). Signed gold-span SHAP shows what explanations add beyond scalar scores: although these sentences are misclassified, $66.8$--$87.6\%$ of lexical false negatives ($t{=}0.5$) receive positive aggregate SHAP attribution on annotated spans, and $45.4$--$48.6\%$ receive contributions of at least $+0.05$, compared with only $8.5$--$11.7\%$ for length-matched random spans (paired excess $+36.9$--$+37.1$ pp, $p<0.001$; TPs $87.2$--$94.1\%$ vs.\ $35.0$--$40.7\%$; Appendix~\ref{app:outcome_details}).
+
+\paragraph{False positives and probability-confounded magnitudes.}
+On the $200$-input cohort (shared BD--DR strata), two-word SHAP masking produces large drops on both TPs ($34.9$--$40.8$ pp) and FPs ($36.6$--$47.0$ pp; Appendix Table~\ref{tab:outcome_masking}). Score-matched TP/FP pairs ($\pm 0.05$, $60/60/43$ pairs) show no detectable masking gap (BD $+4.24$, DR $-1.88$, Deb $-1.67$ pp; CIs $\pm 8$--$14$ pp; Figure~\ref{fig:evidence_errors}b; see Section~\ref{sec:limitations} for shared-FP scope). Regressing mean $|$SHAP$|$ on FP status controlling for score and log length on this cohort likewise finds no detectable FP effect (all $|b|\le 0.0031$; Appendix~\ref{app:matched_errors}; descriptive $100$-per-cell distributions in Figure~\ref{fig:attribution_distributions}).
+
+\subsection{RQ3: Shared Cues, Shared Errors, and Calibration Under Corpus Shift}
+\label{sec:paired_similarity}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{agreement_and_calibration_jan2027.pdf}\vspace{-6pt}
+\caption{Cross-model overlap and reliability. (a)~BD--DR overlap vs.\ $k$ ($n{=}371$; $37.7\%$ saturate at $k{=}20$). (b)~BABE reliability ($n{=}1{,}000$). (c)~BASIL reliability ($n{=}7{,}984$) with bin shares: BD ($71.0\%$) and Deb ($78.7\%$) pile into $[0,0.1)$ ($14$--$16\%$ positive) while over-predicting above $0.5$, yielding negative raw BSS.}\vspace{-8pt}
+\label{fig:agreement_calibration}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcc@{\hskip 4pt}lcccccc@{}}
+\toprule
+\multicolumn{3}{c}{\textbf{All-Positive Overlap ($n{=}1{,}623$)}} & \multicolumn{7}{c}{\textbf{Direct Probability Calibration (10-Bin ECE / Brier Skill Score)}} \\
+\cmidrule(lr){1-3}\cmidrule(lr){4-10}
+\textbf{Pair} & \textbf{Exc@$5$ [95\% CI]} & \textbf{Cos.$|$SHAP$|$} & \textbf{Mod.} & \textbf{BABE ECE} & \textbf{BASIL ECE} & \textbf{Raw BSS} & \textbf{Temp.\ ECE} & \textbf{Platt ECE} & \textbf{Platt BSS} \\
+\midrule
+BD--DR  & $0.179$ $[.175,.196]$ & $0.788$ & BD  & $0.083$ & $0.142$ & $-0.097$ & $0.070$ & $0.011$ & $+0.091$ \\
+BD--Deb & $0.214$ $[.196,.238]$ & $0.802$ & DR  & $0.123$ & $0.068$ & $+0.041$ & $0.051$ & $0.017$ & $+0.104$ \\
+DR--Deb & $0.139$ $[.129,.149]$ & $0.711$ & Deb & $0.094$ & $0.143$ & $-0.102$ & $0.049$ & $0.015$ & $+0.062$ \\
+\bottomrule
+\end{tabular}\vspace{-5pt}
+\caption{RQ3 summary. Left: unstratified median Exc@$5$ (exact hypergeometric null) and L1 $|$SHAP$|$ cosine on all $1{,}623$ BASIL positives (Holm $p<0.001$; $n{=}200$ in Appendix Table~\ref{tab:fresh_overlap}). Right: raw ECE on BABE ($n{=}1{,}000$; BSS $+0.491$--$+0.526$) and BASIL ($n{=}7{,}984$; no-skill Brier $0.162$), plus $5$-fold BASIL temperature and Platt scaling (Appendix Tables~\ref{tab:adaptation_ece}, \ref{tab:calibration}).}\vspace{-5pt}
+\label{tab:rq3_summary}
+\end{table*}
+
+\paragraph{Shared surface cues and shared errors.}
+Across all $1{,}623$ BASIL positives (unstratified; $100$ events), every pair shows strong Exc@$5$ and cosine similarity (Table~\ref{tab:rq3_summary}; Holm $p<0.001$; $k{=}20$ saturation in Figure~\ref{fig:agreement_calibration}a and Appendix~\ref{app:supp_stats}). BD--Deb ($0.214$) overlaps at least as much as BD--DR ($0.179$), while DR--Deb is lowest ($0.139$): DR, which adds domain-adaptive pretraining, is the outlier (on the BD--DR-stratified $200$ inputs, BD--DR leads as expected; Appendix Table~\ref{tab:fresh_overlap}). Per-sentence cue overlap shows no detectable Exc@$5$ association ($|\rho|\le 0.051$, CIs span zero) and at most weak cosine association ($|\rho|<0.10$) with $|p_a - p_b|$ (Appendix~\ref{app:additional_controls}). On BASIL's $6{,}361$ negatives ($t{=}0.5$), pairwise FP agreement reaches Cohen's $\kappa{=}0.465$--$0.561$ (BD--DR share $314$ FPs, $7.3\times$; all three share $197$, Fleiss' $\kappa{=}0.531$); matching DR's $7.26\%$ FPR preserves agreement ($\kappa{=}0.461$--$0.606$, Fleiss' $\kappa{=}0.543$; negative-class $\rho{=}0.637$--$0.801$; Appendix~\ref{app:supp_stats}, Section~\ref{sec:limitations}). Positive Exc@$5$ persists across thresholds within the $371$-pair pool (Appendices~\ref{app:robustness}--\ref{app:calibration_details}).
+
+\paragraph{In-domain vs.\ cross-corpus calibration.}
+Unmodified probabilities diverge sharply under corpus shift (Table~\ref{tab:rq3_summary}; Figure~\ref{fig:agreement_calibration}b--c; Appendix Tables~\ref{tab:lex_calibration}--\ref{tab:calibration}). On BABE ($55.9\%$ prevalence), all models under-predict prevalence (mean $p{=}0.495/0.436/0.472$); DR under-predicts most (DR$-$BD ECE $+0.040$), while all three have strong BSS ($+0.491$ to $+0.526$). On full BASIL ($20.3\%$ prevalence, no-skill Brier $0.162$), BD and Deb polarize at both ends---$71.0\%$ and $78.7\%$ fall in $[0,0.1)$ ($54\%$ and $68\%$ of ECE plus high-bin over-confidence)---yielding negative skill, whereas DR retains positive skill (stable across $5$--$20$ bins). Five-fold BASIL temperature scaling ($T{\approx}2.26/1.44/2.18$) halves BD/Deb ECE (prior-odds/intercept fail; Appendix~\ref{app:calibration_adaptation}), while Platt scaling \cite{platt1999probabilistic} yields low held-out ECE and positive Brier skill across all three models using labeled target data. On lexical(+both) BASIL ($6.6\%$ prevalence), all raw models have negative BSS ($-0.41$ to $-0.66$) and raw ECE ordering flips again (DR worst, $0.115$ vs.\ $0.090/0.059$) as DR's higher mean probability over-predicts the $6.6\%$ base rate; Platt scaling lowers ECE to $\le 0.006$ (BSS $+0.052$--$+0.087$). Two extra Deb seeds ($123, 2027$; Appendix Table~\ref{tab:deberta_multiseed}) replicate this pattern (BABE F1 $0.854$--$0.859$, BASIL raw ECE $0.177$--$0.181$, BSS $-0.20$; Platt ECE $\le 0.008$, BSS $+0.068$).
+
+\vspace{-4pt}\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Surface-lexical reliance and what SHAP adds.}
+Appendix Table~\ref{tab:evidence_summary} synthesizes our eight empirical checks. On explicit lexical bias, all three encoders rely on annotated evidence: attributions concentrate on gold and human spans (even controlling for content-word count), removing top-SHAP words or gold spans causes large drops, localization scales with predicted score, and nearly half of lexical false negatives ($45.4$--$48.6\%$ vs.\ $8.5$--$11.7\%$ random; $66.8$--$87.6\%$ positive) still assign positive SHAP to annotated spans (Section~\ref{sec:error_results}). Crucially, probability-only analyses establish subtype ranking gaps, paraphrase shifts, and cross-corpus miscalibration, whereas SHAP specifically adds evidence localization on gold/human spans, signed attribution inside missed lexical positives, and the decoupling of cue overlap from score agreement. Three limits remain: scores shift under similarly biased paraphrases (about one-third of neutralization, with modest rater agreement), contextual informational bias is ranked substantially less well \cite{van-den-berg-markert-2020-context}, and raw probabilities are over-confident on BASIL until recalibrated (Appendix~\ref{app:calibration_adaptation}). Meanwhile, the matched shared-FP null and non-significant paraphrase dose-response remain inconclusive given wide intervals.
+
+\paragraph{Explainer tradeoffs and evaluation traps.}
+Although LIME consistently produces larger perturbation effects, Partition SHAP provides an additive decomposition of individual predictions and exhibited greater ranking reproducibility in our seed analysis. These properties motivate its use for cross-model evidence localization and signed contribution analysis. Our findings also demonstrate that explainer selection depends on the evaluation objective \cite{krishna2024disagreement}; since both LIME and Partition SHAP use mask neighborhoods, AOPC alone cannot adjudicate explainer choice. Our controls also expose three evaluation traps: top-$20$ Jaccard saturates on short sentences, unmatched lexical-vs.-informational tests confound bias type with span length, and raw FP$>$TP magnitude gaps do not appear on the $200$-input cohort once score and length are controlled.
+
+\paragraph{Implications for journalistic deployment.}
+Explanation audits alone cannot certify deployment readiness: per-sentence cue overlap barely predicts score agreement, yet models sharing cues and negative-class flags diverge sharply in cross-corpus reliability. Because two raw models trail a constant predictor on BASIL and Platt-calibrated scores remain modestly informative, newsroom tools should pair recalibrated scores with human review.
+
+\vspace{-6pt}\section{Conclusion}
+We audited three RoBERTa and DeBERTa news-bias encoders via source-preserving SHAP on all $1{,}623$ BASIL positives, LIME, occlusion, blind human spans, lexical rewrites, and calibration. On explicit lexical bias, encoders rely on annotated evidence, yet scores are wording-sensitive and informational bias is ranked substantially less well; on score-matched shared FPs, masking drops show no detectable gap from TPs ($\pm 8$--$14$ pp). Because cue overlap barely tracks score agreement and raw BASIL Brier skill is negative for two models before Platt scaling, audits must evaluate evidence, error sensitivity, and calibration jointly.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Corpora, ground truth, and checkpoint provenance.}
+We evaluate two English Western news corpora with differing annotation schemes (BABE whole sentences vs.\ BASIL spans binarized at the sentence level), and our SHAP evidence alignment rests on BASIL because BABE's \texttt{biased\_words} are unpositioned word lists whose repeated occurrences cannot be disambiguated and whose annotation unit differs from BASIL spans. Cross-corpus accuracy and calibration gaps mix domain, prevalence, and label-definition shift (though prior-odds adaptation shows that prevalence shift alone does not explain the gap). Crucially, BASIL FPs, shared-error overlap (where independence nulls ignore shared lexical salience), and BASIL ECE treat BASIL annotations as ground truth even though blind sentence-isolated humans flagged $36.7$--$40.0\%$ of BASIL non-biased sentences as biased (which may reflect either label incompleteness or out-of-context over-marking, since AnnB marked a local span on only $3$ of its $12$ flags [$25\%$]). While zero sentence strings overlap between BABE and BASIL, article/topic overlap cannot be ruled out, and although \citet{ghosh2025} report fine-tuning BD on the BABE training split, exact sentence-level split alignment for public Hub checkpoints BD and DR against the current \texttt{mediabiasgroup/BABE} test release cannot be independently re-verified from weights alone (though our strictly clean-split Deb achieves nearly identical BABE ranking, and BASIL findings are unaffected by BABE train/test leakage). Both-type BASIL positives are rare ($n{=}44$). Our three checkpoints vary in architecture, pretraining, and fine-tuning recipe together and do not isolate architecture causally or test decoder-only LLMs; while multi-seed Deb fine-tuning (seeds $42, 123, 2027$; Appendix Table~\ref{tab:deberta_multiseed}) confirms that polarized cross-corpus miscalibration and Platt recovery are not a single-seed artifact, attribution analyses use one checkpoint per model.
+
+\paragraph{Post-hoc attribution assumptions, caches, and threshold conditioning.}
+SHAP, LIME, and occlusion remain approximate post-hoc methods subject to residual perturbation confounding \cite{rong2022road} despite our random-control and dual-operator design (Section~\ref{sec:faithfulness_results}). Partition SHAP assumes marginal feature substitution under masking rather than true conditional text distributions, and word-level SHAP splits multi-word phrases into individual scores (though contiguous multiword removal confirms phrase-level sensitivity). While all $1{,}623$ BASIL gold positives, all $300$ perturbation inputs, all $82$ human local-span items, and all $52$ rewrite originals use our source-preserving Partition SHAP pipeline, default-masker BD--DR overlap ($n{=}371$) and BABE FN pools retain SHAP's default masker (verified on matched subsets within $\le 0.004$; Appendix~\ref{app:method_details}). Cached outcome strata were sampled conditioned on $t{=}0.5$, so threshold-sensitivity rows at $t\in\{0.3,0.4,0.6\}$ (Appendix Table~\ref{tab:threshold_similarity}) re-partition that fixed sample rather than drawing independent cohorts.
+
+\paragraph{Human annotations, rewrites, and statistical inference.}
+Both the $120$-sentence evidence study ($\kappa{=}0.439$ binary; soft-F1 $0.233$ excluding both-empty pairs; $26$ Annotator~B yes judgments without local spans) and the $52$-triple lexical-only rewrite study (Gemini-screened originals; initial-round $\kappa{=}0.103$--$0.366$; $2/90$ strict consensus; $28/50$ and $43/50$ repeat rating on carried pairs) rely on small co-author annotator pools and adjudicated validity criteria; because annotators were co-authors, blinding covered gold labels and model outputs rather than the study's hypotheses. In the rewrite SHAP-link check, biased paraphrases edit cue words by construction and within-paraphrase dose-response slopes are positive but non-significant ($p{=}0.06$--$0.27$ at $n{=}52$). Wide null CIs on probability-matched shared-FP masking ($\pm 8$--$14$ pp) and coverage-matched lexical--informational contrasts preclude claiming strict equivalence. Primary perturbation, rewrite, and overlap families apply Holm correction, whereas exploratory secondary checks report unadjusted $95\%$ CIs.
+
+\section{Ethical Considerations}
+\label{sec:ethics}
+This work audits news-bias detectors and explanations as diagnostic, human-in-the-loop aids rather than substitutes for editorial judgment. Because BABE and BASIL reflect Western journalistic norms, model scores and attributions inherit those annotation conventions; autonomous flagging risks harming journalistic credibility through high-confidence false positives and should be paired with target-domain calibration and human review. Conversely, our lexical paraphrase analysis highlights a dual-use risk: because paraphrases judged similarly biased shift detector scores by $15$--$16$ pp (vs.\ $2$--$3$ pp for control edits), similar paraphrasing could be used adversarially to evade automated bias filters.
+
+\paragraph{Human annotators and AI-assisted stimuli.}
+All human judgments were contributed voluntarily without financial compensation by co-authors of this study: the two fluent English-speaking co-author annotators (with professional journalism/media-studies and NLP student backgrounds, respectively) completed both the blind $120$-sentence evidence study ($\sim 2$--$3$ hours each, viewing sentence text only with no model outputs, SHAP scores, or gold labels) and the rewrite-validity rating rounds ($192$ originals and $270$ pairs $+ 78$ regeneration pairs, blind to edit labels and classifier outputs), and a third fluent English-speaking co-author acted as the human adjudicator blind to classifier outputs. Adjudication was completed and eligibility hashes were frozen \emph{before} full-study classifier inference. Annotators gave informed consent, were informed of potential exposure to politically charged news text, and could withdraw at any time. No formal Institutional Review Board (IRB) approval or written exemption was obtained prior to collection, as the task involved minimal-risk linguistic annotation of public news text with no personal data; released annotations are fully de-identified (\texttt{annA}, \texttt{annB}). AI assistance (Gemini web interface, exact model revision unrecorded, Nov.\ 2026) was used solely for preliminary reporting-voice screening and candidate rewrite drafting prior to human validity review; no LLM judgments were treated as human ground truth. AI coding and editorial assistants (Claude, Gemini, and ChatGPT) were also used during code refactoring and manuscript editing under full author verification.
+
+\paragraph{Artifact licenses.}
+Original scripts are released under the MIT license, our newly collected human annotations and rewrite stimuli under CC-BY-4.0, and our BABE-fine-tuned \texttt{DeBERTa-base} checkpoint under AGPL-3.0 (matching BABE's GitHub repository license). Upstream licenses are: \texttt{bias-detector} (Apache-2.0), \texttt{DA-RoBERTa-BABE-FT} (CC-BY-NC-4.0), \texttt{microsoft/deberta-base} (MIT), SHAP/LIME (MIT/BSD), BABE (GitHub repository AGPL-3.0; Hugging Face card specifies no separate license), and BASIL (no explicit upstream license stated; evaluated for non-commercial research).
+
+\bibliography{custom}
+
+\appendix
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+\section{Detailed Evidence and Human Comparisons}
+\label{app:evidence_details}
+
+\subsection{BASIL Gold-Span Attribution Alignment (All 1,623 Positives)}
+Table~\ref{tab:gold_span} details mean excess $|$SHAP$|$ and positive SHAP mass over $20$ length-matched random spans across \emph{all} $1{,}623$ gold-positive BASIL sentences ($405$ lexical-only, $1{,}174$ informational-only, $44$ both-type) for all three models using source-preserving SHAP with event-clustered $95\%$ bootstrap CIs. Across all $405$ lexical-only positives, DR places significantly more excess $|$SHAP$|$ mass on gold spans than BD ($+0.044$ $[+0.033,+0.055]$) and Deb ($+0.023$ $[+0.008,+0.037]$), and Deb exceeds BD ($+0.021$ $[+0.011,+0.031]$). Matching lexical-only and informational-only sentences within $\pm 5$ pp annotated coverage ($n{=}160$ pairs per model) leaves no detectable lexical advantage across all three models (BD $+0.022$ $[-0.008,+0.050]$, DR $+0.029$ $[-0.007,+0.064]$, Deb $+0.031$ $[-0.002,+0.062]$). Among the $1{,}174$ informational-only positives, all-span $\mathrm{logit}\,P(\text{biased})$ Spearman $\rho$ is ${+0.036}$ $[-0.033,+0.102]$ (BD), ${+0.190}$ $[+0.131,+0.250]$ (DR), and ${-0.004}$ $[-0.067,+0.061]$ (Deb), while $533$ ($45.4\%$) cover $\ge 90\%$ of the sentence ($482{=}41.1\%$ cover $100\%$, capping excess over random at zero); restricting to the $641$ sub-$90\%$ informational spans raises mean excess $|$SHAP$|$ modestly to $+0.019$ $[+0.008,+0.030]$ (BD), $+0.026$ $[+0.013,+0.040]$ (DR), and $+0.028$ $[+0.016,+0.040]$ (Deb), with $\mathrm{logit}\,P(\text{biased})$ Spearman $\rho{=}{+0.060}$ (BD), $+0.313$ (DR), and $+0.013$ (Deb). Across all $1{,}623$ positives, content words make up $56.7\%$ of tokens ($43.3\%$ stopwords/punctuation) yet carry $69.3\%$ (BD), $69.7\%$ (DR), and $71.5\%$ (Deb) of total $|$SHAP$|$. Because lexical-only gold spans are $90.5\%$ content words, we re-drew $20$ random spans per sentence matched on both word length and content-word count ($99.5\%$ exact match rate across the $405$ lexical-only positives): virtually all excess survives (BD $+0.068$ $[+0.056,+0.081]$, DR $+0.112$ $[+0.095,+0.127]$, Deb $+0.089$ $[+0.073,+0.104]$; exact stratified content/non-content random word subsets yield ${+0.070}/{+0.115}/{+0.090}$, all CR1 $p<0.001$).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Mod. & Stratum ($n$) & Abs.\ Exc.\ [95\% CI] & Pos.\ Exc.\ [95\% CI] \\
+\midrule
+BD  & Lex.\ ($405$)       & $+.072$ $[.058,.085]$ & $+.257$ $[.229,.287]$ \\
+BD  & Inf.\ ($1{,}174$)   & $+.011$ $[.005,.017]$ & $+.072$ $[.056,.090]$ \\
+BD  & Both ($44$)         & $+.055$ $[.009,.103]$ & $+.221$ $[.154,.289]$ \\
+\midrule
+DR  & Lex.\ ($405$)       & $+.116$ $[.098,.132]$ & $+.243$ $[.219,.265]$ \\
+DR  & Inf.\ ($1{,}174$)   & $+.015$ $[.007,.023]$ & $+.088$ $[.075,.100]$ \\
+DR  & Both ($44$)         & $+.114$ $[.069,.161]$ & $+.187$ $[.118,.253]$ \\
+\midrule
+Deb & Lex.\ ($405$)       & $+.093$ $[.077,.108]$ & $+.296$ $[.265,.326]$ \\
+Deb & Inf.\ ($1{,}174$)   & $+.015$ $[.009,.022]$ & $+.098$ $[.082,.116]$ \\
+Deb & Both ($44$)         & $+.096$ $[.047,.147]$ & $+.293$ $[.204,.383]$ \\
+\bottomrule
+\end{tabular}
+\caption{Full-population BASIL gold-span alignment across all $1{,}623$ gold positives under source-preserving SHAP (event-clustered bootstrap 95\% CIs).}
+\label{tab:gold_span}
+\end{table}
+
+\subsection{Blind Human Evidence Study ($100\%$ SHAP Coverage)}
+On the $120$-sentence blind sample ($30$ per BASIL gold stratum), binary presence agreement between AnnA and AnnB is $0.733$ ($\kappa{=}0.439$); four-way type agreement is $0.437$ ($n{=}119$, $\kappa{=}0.238$); character soft-F1 on span unions is $0.476$ $[0.395,0.555]$ ($n{=}120$, both-empty $=1$, $n_{\text{empty}}{=}38$), $0.233$ excluding both-empty pairs ($n{=}82$), and $0.434$ where both annotators marked spans ($n{=}44$). Annotator~A marks $67$ yes judgments with local spans; Annotator~B marks $59$ yes-with-spans and $26$ yes judgments without local spans ($19$ context-dependent, $5$ informational, $2$ lexical incomplete), which are retained in presence/type/soft-F1 metrics but excluded from SHAP-mass targets.
+
+Table~\ref{tab:human_stratified} stratifies human--BASIL binary agreement by gold category, showing that sentence-isolated annotators recover lexical and both-type bias far more reliably than article-contextualized informational bias (explaining overall human--BASIL binary $\kappa{=}0.204$ for AnnA and $0.389$ for AnnB). Table~\ref{tab:shap_human} reports excess $|$SHAP$|$ mass on \emph{all} $67$ (AnnA) and $59$ (AnnB) human local-span sentences using source-preserving SHAP across all three models, with event-clustered bootstrap 95\% CIs.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Ann. & BASIL Stratum & $n$ & Yes (\%) & Agree (\%) & Span (\%) \\
+\midrule
+A & Lexical-only & 30 & 66.7 & 66.7 & 66.7 \\
+A & Inform.-only & 30 & 40.0 & 40.0 & 40.0 \\
+A & Both-types & 30 & 80.0 & 80.0 & 80.0 \\
+A & Non-biased & 30 & 36.7 & 63.3 & 36.7 \\
+\midrule
+B & Lexical-only & 30 & 83.3 & 83.3 & 66.7 \\
+B & Inform.-only & 30 & 70.0 & 70.0 & 33.3 \\
+B & Both-types & 30 & 90.0 & 90.0 & 86.7 \\
+B & Non-biased & 30 & 40.0 & 60.0 & 10.0 \\
+\bottomrule
+\end{tabular}
+\caption{Human--BASIL binary agreement stratified by gold category. Restricted binary Cohen's $\kappa$ ($n{=}60$ each): lexical-only vs.\ non-biased is $0.300$ (AnnA) and $0.433$ (AnnB); informational-only vs.\ non-biased is $0.033$ (AnnA) and $0.300$ (AnnB).}
+\label{tab:human_stratified}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcrrr@{}}
+\toprule
+Annotator & Model & $n$ (events) & Abs.\ Excess $|$SHAP$|$ [95\% CI] & Pos.\ Excess [95\% CI] & Cluster $p$ \\
+\midrule
+A & BD  & 67 (48) & $+0.075$ $[+0.044,+0.106]$ & $+0.250$ $[+0.186,+0.318]$ & $2.1\!\times\!10^{-5}$ \\
+A & DR  & 67 (48) & $+0.120$ $[+0.078,+0.165]$ & $+0.222$ $[+0.162,+0.283]$ & $3.2\!\times\!10^{-6}$ \\
+A & Deb & 67 (48) & $+0.121$ $[+0.081,+0.162]$ & $+0.268$ $[+0.184,+0.352]$ & $5.5\!\times\!10^{-7}$ \\
+\midrule
+B & BD  & 59 (47) & $+0.097$ $[+0.063,+0.133]$ & $+0.289$ $[+0.225,+0.354]$ & $3.4\!\times\!10^{-6}$ \\
+B & DR  & 59 (47) & $+0.146$ $[+0.102,+0.193]$ & $+0.245$ $[+0.189,+0.302]$ & $2.2\!\times\!10^{-7}$ \\
+B & Deb & 59 (47) & $+0.132$ $[+0.088,+0.180]$ & $+0.351$ $[+0.271,+0.429]$ & $1.3\!\times\!10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\caption{Mean excess $|$SHAP$|$ and positive SHAP mass in human-selected local spans over length-matched random spans with $100\%$ source-preserving SHAP coverage across all three models (event-bootstrap 95\% CIs and cluster-robust $p$-values).}
+\label{tab:shap_human}
+\end{table*}
+
+\section{Supplementary Attribution Magnitude Profiles}
+\label{app:vocab_confound}
+\label{app:max_shap}
+\label{sec:shap_mag}
+Figure~\ref{fig:attribution_distributions} displays descriptive within-model distributions of per-sentence mean $|$SHAP$|$ across prediction outcomes on separate $100$-per-cell BABE and BASIL strata (BABE FP counts reflect all test FPs). These descriptive distributions are not controlled for score or length; on the $200$-input BASIL perturbation cohort, the score- and length-controlled regression in Appendix~\ref{app:matched_errors} finds no detectable FP effect on mean $|$SHAP$|$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{attribution_distributions_alt.pdf}
+\caption{Descriptive per-sentence mean $|$SHAP$|$ distributions for BD and DR on separate $100$-per-cell BABE and BASIL strata (unpaired, uncontrolled). Boxes: interquartile ranges (IQR); lines: medians; diamonds: means. On the $200$-input BASIL cohort, controlling for score and length shows no detectable FP effect (Appendix~\ref{app:matched_errors}).}
+\label{fig:attribution_distributions}
+\end{figure*}
+
+\section{BASIL AUPRC Strata and Evaluation Populations}
+\label{app:auprc_strata}
+Table~\ref{tab:auprc_strata} reports BASIL AUPRC and lift over stratum prevalence for all three models across bias-type and quotation strata. Every model exceeds baseline in every stratum, with lexical-only lifts ($2.87$--$3.50\times$) exceeding informational-only lifts ($1.74$--$2.01\times$). Table~\ref{tab:eval_populations} summarizes all evaluation populations.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Stratum & $n$ & Baseline & BD AUPRC & DR AUPRC & Deb AUPRC & BD lift & DR lift & Deb lift \\
+\midrule
+Full           & 7,984 & 0.203 & 0.391 & 0.412 & 0.364 & 1.93$\times$ & 2.03$\times$ & 1.79$\times$ \\
+Lex-only       & 6,766 & 0.060 & 0.195 & 0.209 & 0.172 & 3.25$\times$ & 3.50$\times$ & 2.87$\times$ \\
+Inf-only       & 7,535 & 0.156 & 0.290 & 0.313 & 0.271 & 1.86$\times$ & 2.01$\times$ & 1.74$\times$ \\
+Both-types     & 6,405 & 0.007 & 0.058 & 0.101 & 0.065 & 8.48$\times$ & 14.75$\times$ & 9.51$\times$ \\
+Quote-excluded & 7,297 & 0.128 & 0.275 & 0.274 & 0.256 & 2.14$\times$ & 2.14$\times$ & 2.00$\times$ \\
+Quote-only     & 7,048 & 0.097 & 0.226 & 0.270 & 0.206 & 2.32$\times$ & 2.77$\times$ & 2.12$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{BASIL AUPRC and lift by bias-type and quotation stratum across all three models ($n$ equals stratum positives plus all $6{,}361$ negatives).}
+\label{tab:auprc_strata}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Analysis & Corpus & Models & Sample size / design \\
+\midrule
+Classification & BABE; BASIL & all 3 & $1{,}000$; $7{,}984$ (pinned checkpoints) \\
+Calibration & BABE; BASIL & all 3 & $1{,}000$; $7{,}984$ (+ $5$-fold BASIL adaptation) \\
+BABE SHAP & BABE & per model & $337$ / $312$ / $327$ (unpaired; $59$ shared by all 3) \\
+BASIL gold SHAP & BASIL (src.-pres.) & all 3 & \emph{all} $1{,}623$ gold positives ($405$ lex, $1{,}174$ inf, $44$ both) \\
+Cached overlap & BASIL (cached) & BD, DR & $371$ shared BD--DR sentences ($t{=}0.5$-stratified pool) \\
+Perturbation & BASIL (src.-pres.) & all 3 & $200$ biased-target ($78$ ev.) + $100$ shared TNs ($64$ ev.) + all $449$ gold-span rem.\ ($478$ spans, $91$ ev.) \\
+Human study & BASIL (src.-pres.) & all 3 + 2 ann. & $120$ blind items; $100\%$ SHAP on local spans (AnnA $67$, AnnB $59$) \\
+Rewrite study & BASIL (src.-pres.) & all 3 + 2+1 ann. & $52$ adjudicated triples ($35$ ev.) + $3$ repaired; $100\%$ original SHAP \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation populations across all experiments in this study.}
+\label{tab:eval_populations}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Empirical Test} & \textbf{Observed} & \textbf{Takeaway} \\
+\midrule
+Gold \& human spans & $>$ random (all 3) & Evidence-aligned \\
+SHAP/gold rem. & $+30$--$39$; $+11$--$16$ & Evidence-aligned \\
+Loc.\ vs.\ $\mathrm{logit}\,P$ & $\rho{=}0.52$--$0.58$ & Score-graded \\
+Biased paraphrases & $15$--$16$ vs.\ $2$--$3$ pp & Wording-sens. \\
+Informational bias & AUROC $.64$--$.70$ & Lower ranking \\
+Cross-corpus calib. & Raw BSS $-0.10$ & Needs recalib. \\
+Matched FP$-$TP & Null ($\pm 8$--$14$ pp) & Inconclusive \\
+Para.\ dose-response & $p{=}0.062$--$0.273$ & Inconclusive \\
+\bottomrule
+\end{tabular}
+\caption{Synthesis of our eight empirical checks (removal in pp; all $449$ lexical(+both) gold spans, Table~\ref{tab:multiword_removal}).}
+\label{tab:evidence_summary}
+\end{table}
+
+\section{Supplementary Paired-Overlap and Error Statistics}
+\label{app:supp_stats}
+\label{sec:significance}
+\label{app:paired_protocol}
+\paragraph{McNemar's test on BABE.}
+On the $1{,}000$-sentence BABE test set, overall paired accuracy favors BD ($0.852$, $148$ errors) over DR ($0.823$, $177$ errors; $83$ vs.\ $54$ discordant items, continuity-corrected McNemar's test $\chi^2{=}5.723$, $p{=}0.0167$; \citealp{Dietterich}). Restricting to the $441$ gold-negative sentences, DR produces significantly fewer false positives than BD ($12/441{=}2.7\%$ vs.\ $37/441{=}8.4\%$; $32$ vs.\ $7$ discordant negatives, continuity-corrected McNemar $\chi^2{=}14.769$, $p{=}1.2\times 10^{-4}$, exact binomial $p{=}7.0\times 10^{-5}$).
+
+\paragraph{Paired attribution protocol and secondary tables.}
+On sentences explained by both models, we rank word occurrences by $|$SHAP$|$, take the top $k$, lowercase and strip light punctuation, and compute Jaccard similarity minus a conditional random expectation (200 draws or exact hypergeometric null over the sentence's union vocabulary), alongside cosine similarity of L1-normalized $|$SHAP$|$ bags. Tables~\ref{tab:paired_sim}--\ref{tab:paired_sim_app} report cached BASIL sentences shared by BD and DR ($n{=}371$) and secondary three-model shared subsets; secondary three-model Exc@$5$ and cosine on $n{=}200$ appear in Table~\ref{tab:fresh_overlap}.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Subset & Pair & $n$ & Jac@$5$ & Exc@$5$ & Cos.$|$SHAP$|$ \\
+\midrule
+shared FP & BD--DR & 112 & 0.429 & 0.265 & 0.855 \\
+shared FN & BD--DR & 104 & 0.429 & 0.244 & 0.781 \\
+all shared & BD--DR & 371 & 0.429 & 0.230 & 0.820 \\
+\bottomrule
+\end{tabular}
+\caption{Cached paired similarity on the $371$ BASIL sentences explained by both BD and DR ($t{=}0.5$ cells; Exc@$5$ over the exact hypergeometric null, matching Table~\ref{tab:threshold_similarity}). Unstratified three-model source-preserving overlap on all $1{,}623$ positives appears in Table~\ref{tab:rq3_summary}.}
+\label{tab:paired_sim}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Corpus & Subset & Pair & $n$ & Jac@$20$ & Cos.$|$SHAP$|$ \\
+\midrule
+BABE & all three & BD--DR & 59 & 0.625 & 0.784 \\
+BABE & all three & BD--Deb & 59 & 0.538 & 0.666 \\
+BABE & all three & DR--Deb & 59 & 0.500 & 0.638 \\
+BASIL & all three & BD--DR & 60 & 0.799 & 0.848 \\
+BASIL & all three & BD--Deb & 60 & 0.659 & 0.773 \\
+BASIL & all three & DR--Deb & 60 & 0.604 & 0.729 \\
+\bottomrule
+\end{tabular}
+\caption{Secondary median Jaccard@$20$ and cosine $|$SHAP$|$ on cached sentences explained by all three models (note saturation at $k{=}20$; primary unstratified three-model Exc@$5$ on all $1{,}623$ positives is in Table~\ref{tab:rq3_summary}, with the $n{=}200$ check in Table~\ref{tab:fresh_overlap}).}
+\label{tab:paired_sim_app}
+\end{table}
+
+\paragraph{Shared full-corpus BASIL errors at $t{=}0.5$ and matched FPR.}
+On BASIL's $6{,}361$ non-biased sentences at $t{=}0.5$, pairwise false-positive agreement reaches Cohen's $\kappa{=}0.559$ (BD--DR: $314$ shared FPs, Dice $0.595$, $7.3\times$ independence), $\kappa{=}0.561$ (BD--Deb: $288$ shared FPs, Dice $0.593$, $8.2\times$), and $\kappa{=}0.465$ (DR--Deb: $210$ shared FPs, Dice $0.500$, $7.6\times$); all three models share $197$ FPs (Fleiss' $\kappa{=}0.531$). To verify that shared-FP agreement does not depend on the fixed $t{=}0.5$ threshold, we set each model's threshold to match DR's $t{=}0.5$ FPR ($7.26\%$, $462/6{,}361$ FPs; thresholds BD $0.681$, DR $0.500$, Deb $0.408$): pairwise agreement stays strong across all pairs---BD--DR $275$ shared ($8.2\times$, Dice $0.595$, $\kappa{=}0.564$ $[0.525,0.602]$), BD--Deb $293$ shared ($8.7\times$, Dice $0.634$, $\kappa{=}0.606$ $[0.564,0.642]$), DR--Deb $231$ shared ($6.9\times$, Dice $0.500$, $\kappa{=}0.461$ $[0.424,0.495]$), with $200$ three-way shared FPs ($82.1\times$ full independence, Fleiss' $\kappa{=}0.543$ $[0.513,0.571]$, $2{,}000$-draw event-clustered CIs). Matching at $5\%$ ($318$ FPs: $\kappa{=}0.431$--$0.603$, $9.2$--$12.5\times$, Fleiss' $\kappa{=}0.522$) and $10\%$ FPR ($636$ FPs: $\kappa{=}0.479$--$0.616$, $5.3$--$6.5\times$, Fleiss' $\kappa{=}0.561$) yields consistent results, as does threshold-free negative-class Spearman rank correlation across all $6{,}361$ negatives (BD--Deb $\rho{=}0.801$, BD--DR $0.757$, DR--Deb $0.637$; all $p<0.001$). Among $405$ lexical-only positives, BD and DR share $221$ misses ($54.6\%$ vs.\ $38.6\%$ expected; $1.4\times$). Note that independence ratios ignore shared lexical salience across sentences and treat BASIL annotations as ground truth.
+
+\input{robustness_checks_jan2027}
+
+\input{additional_controls_jan2027}
+
+\input{study_details_jan2027}
+
+\input{reporting_voice_study_gj}
+
+\input{percentage_masking_study_jan2027}
+
+\clearpage
+\section{Contextual Attribution Examples}
+\label{app:token_examples}
+Figure~\ref{fig:contextual_shap} visualizes token-level source-preserving BD SHAP across BASIL lexical, BASIL informational, and BABE attributed-quote false-positive examples; Table~\ref{tab:context_examples} summarizes additional BABE sentence-level and BASIL span-level BD explanations.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{contextual_shap_jan2027.pdf}\vspace{-4pt}
+\caption{Examples from both corpora with source-preserving BD word-level SHAP ($+$/$-$ mark $|$SHAP$|\ge 0.05$). (a)~BASIL lexical positive: gold span (underlined) attracts strong excess mass. (b)~BASIL full-sentence informational positive: diffuse scores, zero excess. (c)~In-domain BABE false positive: BD flags an attributed neutral report via quoted/topic cues (``megaphone'', ``nationalism'').}\vspace{-4pt}
+\label{fig:contextual_shap}
+\end{figure*}
+
+\input{context_examples_jan2027}
+
+\paragraph{The same surface form in different contexts.}
+In a BABE BD true positive ($P(\text{biased}){=}0.994$), ``California's only `achievement' in health care is extending `free' benefits to illegal aliens,'' the word ``illegal'' receives positive SHAP $+0.290$. In a gold-negative false positive ($P(\text{biased}){=}0.534$), ``But opponents argued that asking minors to negotiate the legal system when they are already scared and ashamed could drive them to illegal abortions,'' ``illegal'' still receives $+0.219$, illustrating how an identical loaded word can support both correct and incorrect bias flags depending on context.
+
+\clearpage
+\section{Extended Methodology and Provenance Details}
+\label{app:method_details}
+\label{app:repro_details}
+\label{app:software_versions}
+\label{app:word_aggregation}
+
+\paragraph{Corpus provenance and overlap audit.}
+BABE uses the Hugging Face \texttt{mediabiasgroup/BABE} release (\texttt{749f72c1}: $3{,}121$ train, $1{,}000$ test across $15$ merged outlet names including non-U.S.\ sources); for Deb, a stratified $90/10$ split of BABE train yields $2{,}808$ train and $313$ validation sentences (seed~$42$). Our BASIL sentence table matches \texttt{launchnlp/BASIL} @ \texttt{4fdbc4f} on all $7{,}984$ sentences, $300$ articles ($100$ events $\times$ $3$ outlets; $296$ distinct non-empty \texttt{article\_uuid} values plus $4$ articles sharing the placeholder \texttt{empty}, i.e., $297$ unique raw strings), and $1{,}723$ gold spans (four duplicate informational spans removed in the upstream release relative to \citealp{fan-etal-2019-plain}). A text-overlap audit finds zero shared sentence strings between BABE train, BABE test, and BASIL both verbatim and after Unicode NFKC normalization, case folding, and whitespace collapse.
+
+\paragraph{Model checkpoints, training, and compute.}
+BD (\texttt{bias-detector}, pinned revision \texttt{ff09404d60f2}, $124.6$M parameters) and DR (\texttt{DA-RoBERTa-BABE-FT}, pinned revision \texttt{a1e1b9e2ac97}, $124.6$M parameters) are RoBERTa-base classifiers evaluated with frozen public weights (matching saved BASIL probabilities within $8\times 10^{-6}$). Deb (\texttt{microsoft/deberta-base}, $139.2$M parameters) was fine-tuned on BABE train ($\mathrm{lr}{=}2{\times}10^{-5}$, batch size~$16$, $3$ epochs, weight decay $0.01$, warmup ratio $0.1$, max length $256$, seed~$42$; best checkpoint selected by validation macro-F1 at epoch~$2$; BABE test macro-F1 $0.835$, positive-class F1 $0.836$, AUPRC $0.948$); two replication seeds ($123, 2027$; Appendix Table~\ref{tab:deberta_multiseed}) follow the identical split and recipe. All source-preserving SHAP, perturbation, and multi-seed runs execute on a single Apple Silicon workstation (MPS GPU / CPU; total compute $\sim 6$--$7$ hours across all SHAP, LIME, perturbation, and three-seed DeBERTa fine-tuning runs).
+
+\paragraph{SHAP runtimes and word-level aggregation.}
+All explanation sets use SHAP~0.51.0. Source-preserving \texttt{PartitionExplainer} runs ($500$ evaluations, batch size~$64$; Python~3.12.16, Transformers~4.57.6, PyTorch~2.8.0, LIME~0.2.0.1) power all $1{,}623$ BASIL gold positives across all three models, all $300$ perturbation controls, all $82$ human local-span items, all $52$ rewrite-original SHAP links, and the BABE BD/DR TP/FP/TN records ($237 + 212$). Default-masker BASIL overlap pools ($371$ BD--DR shared sentences) and BABE BD/DR FN caches retain their documented SHAP~0.51.0 default-masker setup (Python~3.13.2, Transformers~5.9.0, Tokenizers~0.22.2, PyTorch~2.12.0); matched comparisons confirm rank correlations $0.986$--$0.993$ on BABE and excess differences $\le 0.004$ on BASIL (Appendix~\ref{app:additional_controls}).
+
+For all span alignment, masking, and primary overlap analyses, subword SHAP values are accumulated by exact character-offset overlap onto whitespace-delimited source words (excluding special tokens). For descriptive reporting tables on cached RoBERTa runs, subwords are grouped via Byte-Pair Encoding (BPE) boundary markers (\texttt{U+0120}; SentencePiece \texttt{U+2581} for DeBERTa) and summed within each word to preserve local additivity. Full manifests, checksums, and reproduction scripts are included in the release package.
+
+\end{document}

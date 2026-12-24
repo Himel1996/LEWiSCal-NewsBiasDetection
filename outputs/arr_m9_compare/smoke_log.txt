@@ -1,0 +1,4 @@
+Starting 2 sources; ['biasdetector'] on mps
+biasdetector explained 1 / 2 elapsed 7
+biasdetector explained 2 / 2 elapsed 10
+biasdetector COMPLETE 336 intervention rows;seconds 11

@@ -1,0 +1,67 @@
+{
+  "shap_version": "0.46.0",
+  "results": {
+    "deberta_basil": [
+      {
+        "tok_match": true,
+        "max_abs": 4.998097817045244e-08,
+        "mean_abs": 1.3657997733609526e-08,
+        "n_tok": 70,
+        "n_cache": 70
+      },
+      {
+        "tok_match": true,
+        "max_abs": 1.0612844066233695e-07,
+        "mean_abs": 2.7334938919489366e-08,
+        "n_tok": 66,
+        "n_cache": 66
+      },
+      {
+        "tok_match": true,
+        "max_abs": 6.565824151039124e-08,
+        "mean_abs": 1.549293907978317e-08,
+        "n_tok": 48,
+        "n_cache": 48
+      }
+    ],
+    "deberta_babe": [
+      {
+        "tok_match": true,
+        "max_abs": 1.3792887330194015e-07,
+        "mean_abs": 3.9344145493063386e-08,
+        "n_tok": 33,
+        "n_cache": 33
+      },
+      {
+        "tok_match": true,
+        "max_abs": 2.1094456315040588e-07,
+        "mean_abs": 4.966795030588824e-08,
+        "n_tok": 36,
+        "n_cache": 36
+      },
+      {
+        "tok_match": true,
+        "max_abs": 7.078051567077637e-08,
+        "mean_abs": 1.0238976305351755e-08,
+        "n_tok": 65,
+        "n_cache": 65
+      }
+    ],
+    "bd_basil": [
+      {
+        "tok_match": true,
+        "max_abs": 2.7234533003447914e-07,
+        "mean_abs": 4.4388019227542904e-08,
+        "n_tok": 81,
+        "n_cache": 81
+      },
+      {
+        "tok_match": true,
+        "max_abs": 2.1938467398285866e-07,
+        "mean_abs": 1.0710209608078003e-07,
+        "n_tok": 13,
+        "n_cache": 13
+      }
+    ]
+  }
+}

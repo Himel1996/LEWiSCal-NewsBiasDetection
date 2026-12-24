@@ -1,0 +1,19 @@
+{
+  "purpose": "Resource scheduling only;no explanation/intervention effects inspected",
+  "model": "deberta",
+  "device": "cpu",
+  "results": [
+    {
+      "threads": 4,
+      "sources": 128,
+      "seconds": 12.394982814788818,
+      "seconds_per500_queries": 48.41790162026882
+    },
+    {
+      "threads": 8,
+      "sources": 128,
+      "seconds": 8.716227054595947,
+      "seconds_per500_queries": 34.04776193201542
+    }
+  ]
+}

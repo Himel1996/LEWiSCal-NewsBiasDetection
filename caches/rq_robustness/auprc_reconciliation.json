@@ -1,0 +1,17 @@
+{
+  "csv_auprc": 0.3914915550474646,
+  "recomputed_auprc": 0.39149170207487854,
+  "n": 7984,
+  "pos": 1623,
+  "baseline_csv": 0.2032815631262525,
+  "baseline_recomputed": 0.2032815631262525,
+  "n_csv": 7984,
+  "pos_csv": 1623,
+  "round_3dp_python": 0.391,
+  "round_3dp_half_up_manual": 0.391,
+  "main_paper_reports": 0.391,
+  "appendix_reports": 0.392,
+  "explanation": "Source CSV auprc=0.391491555\u2026. Recompute from predictions+gold matches within 1e-6. Python round(x,3)=0.391; arithmetic half-up to 3dp also 0.391 (4th decimal digit is 4). Main Table 1 correctly shows 0.391. Appendix Full row previously showed 0.392 \u2014 inconsistent rounding/typo, not a different evaluation population. Canonical 3 d.p. value: 0.391.",
+  "abs_diff_csv_recompute": 1.4702741396588337e-07,
+  "match_csv_recompute_1e-6": true
+}

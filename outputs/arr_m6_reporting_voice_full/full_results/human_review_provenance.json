@@ -1,0 +1,13 @@
+{
+  "raw_import": "../stage2_rewrites/review_imports/a127cf36f5473fd5/summary.json",
+  "raw_annotation_source": "llm",
+  "raw_import_human_only_count": 0,
+  "user_confirmed_human_review": true,
+  "reviewer_role": "journalist co-author, as established by user",
+  "model_designation_user_reported": "Gemini Hydrogen",
+  "scope": "All supplied Stage 2 judgments; raw values and decisions unchanged",
+  "strict_qualifying_human_reviewed_triples": 55,
+  "events": 38,
+  "independent_blind_human_labels_available": false,
+  "explanation": "The importer counts only records originally exported as human in its human-only field. Its zero is not a claim that the supplied judgments lacked human review. The separate user attestation establishes human review of the LLM-generated decisions. See cohort_freeze.json for the analysis provenance."
+}

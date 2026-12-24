@@ -1,0 +1,25 @@
+{
+  "verified_cache_history": {
+    "biasdetector": {
+      "first_git_commit": "ed73c22d2ac146c18be3ac2fedb43e37ad8da86b",
+      "first_committed_record_count": 237,
+      "current_record_count": 337,
+      "older_envA_records": 237,
+      "all_older_core_fields_unchanged": true,
+      "exact_shap_version_recorded_in_these_cache_rows": false
+    },
+    "daroberta": {
+      "first_git_commit": "ed73c22d2ac146c18be3ac2fedb43e37ad8da86b",
+      "first_committed_record_count": 212,
+      "current_record_count": 312,
+      "older_envA_records": 212,
+      "all_older_core_fields_unchanged": true,
+      "exact_shap_version_recorded_in_these_cache_rows": false
+    }
+  },
+  "local_historical_record": "Historical-Provenance/README.md and requirements-lock.txt identify SHAP0.51.0 for later environmentB. Original notebook metadata identifies Python3.8.8 but has no direct SHAP version print.",
+  "exact_environmentA_pin": "Unavailable from the supplied retained records;README expressly reports no direct SHAP version record. No additional original-environment evidence is available.",
+  "new_experiments": "Current300-source comparison uses pinned recorded runtime and source-preserving explanations; historical caches unchanged.",
+  "babe_rerun_status": "Not conducted. Optional new reanalysis would not recover the old version.",
+  "received_evidence_review": "outputs/arr_m9_compare/provenance_evidence_review.json"
+}

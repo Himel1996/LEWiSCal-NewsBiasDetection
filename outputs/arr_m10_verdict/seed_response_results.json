@@ -1,0 +1,164 @@
+{
+  "biasdetector": {
+    "original200": {
+      "mask_token": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.08031623591927604,
+          0.07824335429662216,
+          0.08794288148379159
+        ],
+        "lime_mean_response_range": 0.02506236340074489,
+        "lime_median_response_range": 0.00671655808885894,
+        "lime_exceeds_shap_all3seeds_sources": 18,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.06370910229937483,
+          0.07261135487351567,
+          0.07255662756506354
+        ],
+        "lime_mean_response_range": 0.04546943424631738,
+        "lime_median_response_range": 0.016479240730404854,
+        "lime_exceeds_shap_all3seeds_sources": 14,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    },
+    "new_shared_TN100": {
+      "mask_token": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.03023925155866891,
+          0.0557967637044688,
+          0.03862375230528414
+        ],
+        "lime_mean_response_range": 0.04853960285739352,
+        "lime_median_response_range": 0.029409606630603474,
+        "lime_exceeds_shap_all3seeds_sources": 7,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.023093181895092116,
+          0.03425824444275349,
+          0.035317637220335506
+        ],
+        "lime_mean_response_range": 0.09074128252298881,
+        "lime_median_response_range": 0.06725375416378176,
+        "lime_exceeds_shap_all3seeds_sources": 4,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    }
+  },
+  "daroberta": {
+    "original200": {
+      "mask_token": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.043510862677875496,
+          0.04639232143138846,
+          0.04631567968883449
+        ],
+        "lime_mean_response_range": 0.013543680517209897,
+        "lime_median_response_range": 0.008722746744751913,
+        "lime_exceeds_shap_all3seeds_sources": 17,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.036872262600809336,
+          0.04057667963206768,
+          0.042904369067400694
+        ],
+        "lime_mean_response_range": 0.016835743043985635,
+        "lime_median_response_range": 0.007684434453646347,
+        "lime_exceeds_shap_all3seeds_sources": 18,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    },
+    "new_shared_TN100": {
+      "mask_token": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.10570623725652693,
+          0.11287018889561297,
+          0.09349780312428871
+        ],
+        "lime_mean_response_range": 0.04454209453736743,
+        "lime_median_response_range": 0.033684474726517984,
+        "lime_exceeds_shap_all3seeds_sources": 7,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.0729885951926311,
+          0.09333003079518679,
+          0.08740944756815833
+        ],
+        "lime_mean_response_range": 0.07102906750515103,
+        "lime_median_response_range": 0.06177470833063124,
+        "lime_exceeds_shap_all3seeds_sources": 7,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    }
+  },
+  "deberta": {
+    "original200": {
+      "mask_token": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.02491426736944251,
+          0.014340667286887756,
+          0.008232128728802003
+        ],
+        "lime_mean_response_range": 0.032440378925659596,
+        "lime_median_response_range": 0.008604417865475056,
+        "lime_exceeds_shap_all3seeds_sources": 11,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 24,
+        "lime_minus_shap_means_by_seed": [
+          0.022218392256440386,
+          0.006395656486145324,
+          0.006183605873957274
+        ],
+        "lime_mean_response_range": 0.055748153814218104,
+        "lime_median_response_range": 0.012532547426720414,
+        "lime_exceeds_shap_all3seeds_sources": 10,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    },
+    "new_shared_TN100": {
+      "mask_token": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.06670356177104017,
+          0.05939250478210549,
+          0.08310653649580976
+        ],
+        "lime_mean_response_range": 0.057641690131276846,
+        "lime_median_response_range": 0.0315537254015605,
+        "lime_exceeds_shap_all3seeds_sources": 6,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      },
+      "word_deletion": {
+        "n_sources": 8,
+        "lime_minus_shap_means_by_seed": [
+          0.04896256521654625,
+          0.06719932418006162,
+          0.06429056272221108
+        ],
+        "lime_mean_response_range": 0.09394001976276437,
+        "lime_median_response_range": 0.07034007770319779,
+        "lime_exceeds_shap_all3seeds_sources": 2,
+        "scope": "Descriptive fixed-subset response check;seeds are repeated estimates on the same sources,not independent samples"
+      }
+    }
+  }
+}

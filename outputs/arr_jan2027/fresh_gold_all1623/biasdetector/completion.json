@@ -1,0 +1,8 @@
+{
+  "model": "biasdetector",
+  "n": 1388,
+  "seed": 20261202,
+  "device": "mps",
+  "elapsed_seconds": 5693.565841913223,
+  "max_tokens": 97
+}

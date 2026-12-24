@@ -1,0 +1,56 @@
+{
+  "biasdetector": {
+    "BASIL": {
+      "n": 7984,
+      "events": 100,
+      "auroc": 0.7014911899114123,
+      "ci95_lo": 0.6824499073953857,
+      "ci95_hi": 0.7192577516808963
+    },
+    "BABE": {
+      "n": 1000,
+      "auroc": 0.9324271151513674,
+      "auprc": 0.952846865584447,
+      "accuracy": 0.852,
+      "ci95_lo": 0.917631976699951,
+      "ci95_hi": 0.9464507044884454,
+      "scope": "Fresh pinned-model test inference;sentence-bootstrap uncertainty,not a guarantee of article independence"
+    }
+  },
+  "daroberta": {
+    "BASIL": {
+      "n": 7984,
+      "events": 100,
+      "auroc": 0.7173335510804393,
+      "ci95_lo": 0.696554679811453,
+      "ci95_hi": 0.7370425291202757
+    },
+    "BABE": {
+      "n": 1000,
+      "auroc": 0.9364998235430129,
+      "auprc": 0.9570726665266348,
+      "accuracy": 0.823,
+      "ci95_lo": 0.920992889089549,
+      "ci95_hi": 0.9506519037879864,
+      "scope": "Fresh pinned-model test inference;sentence-bootstrap uncertainty,not a guarantee of article independence"
+    }
+  },
+  "deberta": {
+    "BASIL": {
+      "n": 7984,
+      "events": 100,
+      "auroc": 0.6717569411490985,
+      "ci95_lo": 0.6528673112597687,
+      "ci95_hi": 0.6893086499082064
+    },
+    "BABE": {
+      "n": 1000,
+      "auroc": 0.9279244196187717,
+      "auprc": 0.9483620420038028,
+      "accuracy": 0.835,
+      "ci95_lo": 0.912531123776376,
+      "ci95_hi": 0.942353849133265,
+      "scope": "Fresh pinned-model test inference;sentence-bootstrap uncertainty,not a guarantee of article independence"
+    }
+  }
+}

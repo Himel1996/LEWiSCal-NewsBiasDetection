@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "scripts/arr_m9_compare/analyze.py",
+      "sha256": "f590b4739f89ffb5492ccac31a2aeed9e89a04fcdee737f64628c6245a4fed80"
+    },
+    {
+      "path": "scripts/arr_m9_compare/collect_historical_provenance.py",
+      "sha256": "15ec02b9a04d842bfdb862a537b39cec4bfc63b9c0b3978e71b2a586438e88f2"
+    },
+    {
+      "path": "scripts/arr_m9_compare/package_results.py",
+      "sha256": "a7b24ca80a70e2dcd40fda80c103ebac3a139ff5c3e68827e13e9f3ddd9186c3"
+    },
+    {
+      "path": "scripts/arr_m9_compare/plot_results.py",
+      "sha256": "7662fb29fdb8e49c07a19c3fdcb45b4d2edc0a684fc9bf0189bcdc37e9825828"
+    },
+    {
+      "path": "scripts/arr_m9_compare/prepare.py",
+      "sha256": "25760214be9b44eea8faef3c7eae357873567d8cc1f0c35e2453ff6b2624206b"
+    },
+    {
+      "path": "scripts/arr_m9_compare/run.py",
+      "sha256": "14042bbbd4110e430b202dc37ca392ea5133634e1e8d2824da97f42f36c905dc"
+    },
+    {
+      "path": "scripts/arr_m9_compare/summarize_diagnostics.py",
+      "sha256": "05f60328ca525e161098f36f2fdf1773f2400d177c8c012c571a330de98cc299"
+    },
+    {
+      "path": "scripts/arr_m9_compare/verify.py",
+      "sha256": "ca270cc4fab50533431d9ccf5d7d30d28e9f645a9f1f2bf4246ce86d7e6ce673"
+    },
+    {
+      "path": "scripts/arr_m9_compare/write_report.py",
+      "sha256": "c4d2cd345686b97b71dd183316f79dca8d4bfc531826a57a7d40e0848fe6e9fb"
+    }
+  ],
+  "scope": "Final executed analysis and packaging source. Frozen code manifest and runtime memory-recovery evidence are retained separately. No scientific setting was changed in the memory recovery."
+}

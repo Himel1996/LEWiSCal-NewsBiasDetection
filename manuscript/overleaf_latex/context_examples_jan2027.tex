@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Example (BD) & Sentence and evidence \\
+\midrule
+BABE sentence-level positive\newline $P(\text{biased}){=}0.606$ & A push by Virginia Democrats to loosen restrictions on late-term abortions is erupting into a fierce partisan clash as video of a legislative hearing goes viral.\newline Sentence label: biased; BABE provides no gold spans for this example.\newline Signed SHAP: fierce ($+0.174$); partisan ($+0.125$); erupting ($+0.115$); restrictions ($-0.145$) \\
+\addlinespace
+BASIL lexical positive\newline $P(\text{biased}){=}0.990$ & GOP Rep. Paul Ryan is heading to Georgetown University for a speech Thursday morning, but not before an old-fashioned, Catholic school knuckle-rapping.\newline Gold lexical span: old-fashioned, Catholic school knuckle-rapping (mass $= 0.634$; excess $= +0.445$).\newline Signed SHAP: knuckle-rapping. ($+0.453$); old-fashioned, ($+0.093$); Catholic ($+0.084$); Rep. ($-0.071$) \\
+\addlinespace
+BASIL informational positive\newline $P(\text{biased}){=}0.886$ & Minutes after addressing the threats to prominent Democrats, Trump claimed Republicans are often attacked for supporting him.\newline Gold informational span: full sentence (raw mass $= 1.000$; excess over random $= 0.000$).\newline Signed SHAP: claimed ($+0.137$); attacked ($+0.089$); after ($-0.086$); Democrats, ($+0.071$); prominent ($+0.068$) \\
+\addlinespace
+\bottomrule
+\end{tabularx}
+\caption{Selected contextual examples from BD explanations. Positive/negative SHAP values respectively support/oppose the biased-class probability under the explainer. The unquoted informational example illustrates why full-sentence informational evidence produces diffuse word scores and captures the same attribution mass as a random span of equal length.}
+\label{tab:context_examples}
+\end{table*}

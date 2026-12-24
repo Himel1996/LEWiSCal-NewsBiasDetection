@@ -1,0 +1,19 @@
+Please annotate the attached baseline news sentences using the supplied reporting-voice rubric.
+
+Work independently. You have not been given human labels, source-corpus labels, target classifier outputs, desired effects, or expected label distributions. Do not attempt to infer them.
+
+Return one JSON object, with schema "reporting_voice_baseline_llm_v1", annotation_source "llm", the input batch_id, annotator metadata, and one row per supplied item. Never describe these judgments as human annotations.
+
+Annotator metadata: provider "Google", model_name and exact_model_version if actually available, interface (web or API), run_timestamp_utc if available, temperature if actually known, and any missing metadata as null. Do not guess model versions or sampling parameters. Human operators can complete missing metadata in the run log.
+
+For each row return:
+- item_id: copy unchanged
+- reporter_bias: "yes", "no", or "uncertain"
+- context_needed: true or false
+- cue_spans: array of {"start":integer,"end":integer,"text":exact substring}; use Unicode character offsets, end exclusive
+- explanation: short reason grounded in reporter wording, including uncertainty where appropriate
+- confidence: "low", "medium", or "high" (subjective confidence, not a calibrated probability)
+
+Do not add rewrites, classifier predictions, invented human ratings, or a consensus label. Preserve disagreement and uncertainty. Check all IDs are covered exactly once and every span matches the original character slice and avoids quoted text. Return JSON, without markdown fences. If unable to complete a batch, report the actual completed rows and list missing_item_ids; never invent completion.
+
+The schema in RETURN_SCHEMA.json is normative. Use the rubric below, then annotate only the DATA section.

@@ -1,0 +1,263 @@
+{
+  "results": {
+    "biasdetector": {
+      "n": 48,
+      "outcomes": {
+        "TP": 16,
+        "FP": 16,
+        "TN": 16
+      },
+      "label_flips": 0,
+      "maximum_absolute_probability_difference": 1.1324882507324219e-06,
+      "old_alignment_failures": 0,
+      "by_outcome": {
+        "ALL": {
+          "signed_word_rank_spearman": {
+            "n": 48,
+            "mean": 0.9445074054797494,
+            "median": 0.9863601862089924,
+            "p10": 0.8471758492820161,
+            "p90": 1.0,
+            "minimum": 0.7035714285714285,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 48,
+            "mean": 0.8603670634920636,
+            "median": 1.0,
+            "p10": 0.5952380952380952,
+            "p90": 1.0,
+            "minimum": 0.25,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 48,
+            "mean": 1.027151795030103,
+            "median": 1.0020251161615321,
+            "p10": 0.9862823159335778,
+            "p90": 1.1153005636941824,
+            "minimum": 0.9226455595779595,
+            "maximum": 1.250520934326127
+          }
+        },
+        "TP": {
+          "signed_word_rank_spearman": {
+            "n": 16,
+            "mean": 0.9222056745587136,
+            "median": 0.9666328120191963,
+            "p10": 0.7240660072193376,
+            "p90": 0.9999384046810106,
+            "minimum": 0.7041945553264992,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 16,
+            "mean": 0.9017857142857142,
+            "median": 1.0,
+            "p10": 0.6666666666666666,
+            "p90": 1.0,
+            "minimum": 0.42857142857142855,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 16,
+            "mean": 1.0303287179835545,
+            "median": 1.012212357705704,
+            "p10": 0.9883485601729968,
+            "p90": 1.107250978333289,
+            "minimum": 0.9634890577607759,
+            "maximum": 1.2031569731226484
+          }
+        },
+        "FP": {
+          "signed_word_rank_spearman": {
+            "n": 16,
+            "mean": 0.9351537192617925,
+            "median": 0.9602926581050907,
+            "p10": 0.8605740661932181,
+            "p90": 0.9974125618626897,
+            "minimum": 0.7035714285714285,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 16,
+            "mean": 0.7983630952380952,
+            "median": 1.0,
+            "p10": 0.42857142857142855,
+            "p90": 1.0,
+            "minimum": 0.25,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 16,
+            "mean": 1.0313578058740773,
+            "median": 1.0077052564659361,
+            "p10": 0.9594673131934823,
+            "p90": 1.1301246970690677,
+            "minimum": 0.9226455595779595,
+            "maximum": 1.250520934326127
+          }
+        },
+        "TN": {
+          "signed_word_rank_spearman": {
+            "n": 16,
+            "mean": 0.9761628226187422,
+            "median": 0.9949013508226258,
+            "p10": 0.9312569964752287,
+            "p90": 1.0,
+            "minimum": 0.8468138074681518,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 16,
+            "mean": 0.8809523809523809,
+            "median": 1.0,
+            "p10": 0.6666666666666666,
+            "p90": 1.0,
+            "minimum": 0.42857142857142855,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 16,
+            "mean": 1.0197688612326776,
+            "median": 1.000052729071523,
+            "p10": 0.992894190815387,
+            "p90": 1.0957050143333036,
+            "minimum": 0.9839217554159072,
+            "maximum": 1.128968057057244
+          }
+        }
+      }
+    },
+    "daroberta": {
+      "n": 44,
+      "outcomes": {
+        "TP": 16,
+        "FP": 12,
+        "TN": 16
+      },
+      "label_flips": 0,
+      "maximum_absolute_probability_difference": 5.424022674560547e-06,
+      "old_alignment_failures": 0,
+      "by_outcome": {
+        "ALL": {
+          "signed_word_rank_spearman": {
+            "n": 44,
+            "mean": 0.916085736952331,
+            "median": 0.9749849525949499,
+            "p10": 0.7223726570458873,
+            "p90": 0.9971890483881254,
+            "minimum": 0.39609679543755205,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 44,
+            "mean": 0.7989718614718613,
+            "median": 1.0,
+            "p10": 0.42857142857142855,
+            "p90": 1.0,
+            "minimum": 0.25,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 44,
+            "mean": 1.0113458104308,
+            "median": 0.9994683234377536,
+            "p10": 0.9557444874755034,
+            "p90": 1.0935206017997545,
+            "minimum": 0.8903186630492184,
+            "maximum": 1.233749373567242
+          }
+        },
+        "TP": {
+          "signed_word_rank_spearman": {
+            "n": 16,
+            "mean": 0.923496578863962,
+            "median": 0.9853260218349233,
+            "p10": 0.7604312899082979,
+            "p90": 0.9993401082222515,
+            "minimum": 0.39609679543755205,
+            "maximum": 1.0
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 16,
+            "mean": 0.8340773809523809,
+            "median": 1.0,
+            "p10": 0.5476190476190476,
+            "p90": 1.0,
+            "minimum": 0.25,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 16,
+            "mean": 0.992874779706497,
+            "median": 0.998411848378328,
+            "p10": 0.9680207884589046,
+            "p90": 1.0118277165627676,
+            "minimum": 0.9270220202770205,
+            "maximum": 1.040543337499096
+          }
+        },
+        "FP": {
+          "signed_word_rank_spearman": {
+            "n": 12,
+            "mean": 0.8490903584976932,
+            "median": 0.9293199016475888,
+            "p10": 0.5947420516505902,
+            "p90": 0.99,
+            "minimum": 0.5815872901030728,
+            "maximum": 0.9923076923076923
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 12,
+            "mean": 0.6904761904761906,
+            "median": 0.6666666666666666,
+            "p10": 0.42857142857142855,
+            "p90": 1.0,
+            "minimum": 0.42857142857142855,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 12,
+            "mean": 1.0689725964733117,
+            "median": 1.0522810306242747,
+            "p10": 0.9720060753132815,
+            "p90": 1.195961769341098,
+            "minimum": 0.8903186630492184,
+            "maximum": 1.233749373567242
+          }
+        },
+        "TN": {
+          "signed_word_rank_spearman": {
+            "n": 16,
+            "mean": 0.9589214288816785,
+            "median": 0.9674680436649501,
+            "p10": 0.9095906540472884,
+            "p90": 0.9911052853165845,
+            "minimum": 0.8708681357652094,
+            "maximum": 0.9995550611790878
+          },
+          "top5_absolute_position_jaccard": {
+            "n": 16,
+            "mean": 0.8452380952380952,
+            "median": 1.0,
+            "p10": 0.5476190476190476,
+            "p90": 1.0,
+            "minimum": 0.42857142857142855,
+            "maximum": 1.0
+          },
+          "magnitude_ratio": {
+            "n": 16,
+            "mean": 0.9865967516232195,
+            "median": 0.9911750486571266,
+            "p10": 0.9387414765146385,
+            "p90": 1.0284380101414135,
+            "minimum": 0.9116285394158566,
+            "maximum": 1.0498657399945854
+          }
+        }
+      }
+    }
+  },
+  "scope": "92 fixed outcome-stratified cases from449 earliest records. New explanation configuration and runtime differ in several ways;differences cannot be attributed solely to SHAP version. Preserves all historical caches;not a complete paper-wide reanalysis."
+}

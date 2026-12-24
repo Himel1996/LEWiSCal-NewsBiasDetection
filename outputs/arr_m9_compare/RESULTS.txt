@@ -1,0 +1,58 @@
+FINAL MATCHED ATTRIBUTION COMPARISON
+
+Two separate cohorts:original200 sources and100 newly sampled sharedTNs. Values below are percentage points.
+
+original200 (biased-class target)
+biasdetector mask_token AOPC shap:46.43, lime:52.14, occlusion:47.95, random:8.82, low_abs_shap:3.50
+  SHAP-random:37.61 [33.97,41.08];Holm18 p=1.01946e-32
+  SHAP-lime:-5.71 [-7.17,-4.27];Holm18 p=2.81782e-10
+  SHAP-occlusion:-1.52 [-3.11,0.10];Holm18 p=0.283471
+biasdetector word_deletion AOPC shap:43.25, lime:49.73, occlusion:43.57, random:4.47, low_abs_shap:-0.07
+  SHAP-random:38.78 [35.18,42.10];Holm18 p=2.80384e-34
+  SHAP-lime:-6.49 [-8.40,-4.68];Holm18 p=1.22831e-08
+  SHAP-occlusion:-0.32 [-2.59,1.85];Holm18 p=1
+daroberta mask_token AOPC shap:38.68, lime:43.84, occlusion:39.82, random:8.33, low_abs_shap:1.81
+  SHAP-random:30.34 [27.56,32.94];Holm18 p=6.57034e-34
+  SHAP-lime:-5.16 [-6.36,-4.03];Holm18 p=5.19394e-12
+  SHAP-occlusion:-1.15 [-2.51,0.26];Holm18 p=0.336205
+daroberta word_deletion AOPC shap:39.20, lime:43.70, occlusion:39.37, random:8.03, low_abs_shap:1.21
+  SHAP-random:31.17 [28.43,33.74];Holm18 p=6.30156e-35
+  SHAP-lime:-4.50 [-5.64,-3.34];Holm18 p=2.81782e-10
+  SHAP-occlusion:-0.17 [-1.51,1.19];Holm18 p=1
+deberta mask_token AOPC shap:32.18, lime:33.89, occlusion:19.91, random:-4.39, low_abs_shap:-4.53
+  SHAP-random:36.57 [33.36,39.71];Holm18 p=5.16197e-34
+  SHAP-lime:-1.71 [-2.76,-0.74];Holm18 p=0.00797379
+  SHAP-occlusion:12.27 [9.58,14.99];Holm18 p=3.98784e-12
+deberta word_deletion AOPC shap:29.55, lime:31.71, occlusion:16.63, random:-8.10, low_abs_shap:-6.59
+  SHAP-random:37.65 [34.45,40.63];Holm18 p=6.55241e-36
+  SHAP-lime:-2.16 [-3.38,-0.96];Holm18 p=0.00494061
+  SHAP-occlusion:12.92 [10.17,15.64];Holm18 p=1.06152e-12
+
+new_shared_TN100 (original predicted-class0 target)
+biasdetector mask_token AOPC shap:14.96, lime:23.96, occlusion:17.67, random:1.31, low_abs_shap:0.34
+  SHAP-random:13.65 [10.24,17.60];Holm18 p=9.47523e-09
+  SHAP-lime:-9.00 [-11.42,-6.76];Holm18 p=5.04657e-09
+  SHAP-occlusion:-2.71 [-5.57,0.36];Holm18 p=0.160664
+biasdetector word_deletion AOPC shap:20.66, lime:27.95, occlusion:21.58, random:3.30, low_abs_shap:1.49
+  SHAP-random:17.35 [13.40,21.79];Holm18 p=2.14867e-10
+  SHAP-lime:-7.30 [-9.86,-4.87];Holm18 p=2.09116e-06
+  SHAP-occlusion:-0.92 [-3.63,2.12];Holm18 p=0.536439
+daroberta mask_token AOPC shap:9.13, lime:18.08, occlusion:14.39, random:1.22, low_abs_shap:1.03
+  SHAP-random:7.91 [6.17,9.88];Holm18 p=1.73889e-10
+  SHAP-lime:-8.94 [-10.65,-7.28];Holm18 p=9.61991e-14
+  SHAP-occlusion:-5.26 [-6.77,-3.65];Holm18 p=5.49896e-08
+daroberta word_deletion AOPC shap:10.86, lime:20.57, occlusion:16.04, random:1.34, low_abs_shap:1.10
+  SHAP-random:9.52 [7.36,11.95];Holm18 p=3.81172e-10
+  SHAP-lime:-9.71 [-11.51,-7.86];Holm18 p=5.10803e-14
+  SHAP-occlusion:-5.18 [-7.12,-3.20];Holm18 p=1.679e-05
+deberta mask_token AOPC shap:26.90, lime:33.65, occlusion:19.97, random:5.20, low_abs_shap:2.37
+  SHAP-random:21.71 [17.09,26.58];Holm18 p=1.18073e-11
+  SHAP-lime:-6.74 [-8.66,-4.94];Holm18 p=1.80134e-08
+  SHAP-occlusion:6.94 [4.24,10.21];Holm18 p=8.09492e-05
+deberta word_deletion AOPC shap:33.37, lime:40.97, occlusion:25.46, random:8.99, low_abs_shap:3.91
+  SHAP-random:24.39 [20.46,28.58];Holm18 p=3.44966e-16
+  SHAP-lime:-7.60 [-10.10,-5.20];Holm18 p=7.56214e-07
+  SHAP-occlusion:7.91 [4.81,11.42];Holm18 p=6.49326e-05
+
+Interpretation limits:
+The added sample estimates effects within common true negatives, not all news. Deletion can itself be unnatural. An occlusion ranking maximizes its own single-word masking objective by construction; fixed-word1 responses are a consistency check. Results concern the stated perturbation game, not a proof of semantic correctness. Fresh source-preserving explanations and pinned checkpoints do not recover unknown historical SHAP versions. No manuscript changes were made.

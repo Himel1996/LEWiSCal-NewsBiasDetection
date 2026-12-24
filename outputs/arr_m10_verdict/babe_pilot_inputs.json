@@ -1,0 +1,926 @@
+{
+  "biasdetector": [
+    {
+      "model": "biasdetector",
+      "index": 2,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0002",
+      "text": "Given the potential enormous risks of destabilizing the region, the Trump administration needed a strong justification for launching the strike that killed revered Iranian military leader Qassim Suleimani.",
+      "gold": 1,
+      "old_probability": 0.9694827795028687,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 13,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0013",
+      "text": "But to Democrats, the tactic of demonizing Republicans as racists was nothing new",
+      "gold": 1,
+      "old_probability": 0.9925280809402466,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 40,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0040",
+      "text": "Issuing a defiant call to arms to grassroots Republicans, former White House chief strategist Steve Bannon railed Friday against dangerous “global elites” and the Silicon Valley “lords of technology” whom he said are robbing U.S. citizens of jobs, wealth and opportunity.",
+      "gold": 1,
+      "old_probability": 0.9867948889732361,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 47,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0047",
+      "text": "Extremists on the far right are deeply troubled by the name Black Lives Matter, viewing it as an assertion that white lives don’t matter — which, of course, it isn’t.",
+      "gold": 1,
+      "old_probability": 0.9920305013656616,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 51,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0051",
+      "text": "Former Australia Prime Minister Kevin Rudd ripped Donald Trump’s botched handling of the coronavirus pandemic in a new op-ed, describing the U.S. president as a “quack apothecary” for hyping unproven cures",
+      "gold": 1,
+      "old_probability": 0.9901995062828064,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 74,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0074",
+      "text": "The night before the rant, the Jesus Is King rapper continued his crusade against abortion, gun control, and pornography.",
+      "gold": 1,
+      "old_probability": 0.9889729619026184,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 95,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0095",
+      "text": "Why did Trump offer up this cards? That's because his vaunted skills in making the deal absolutely failed to budge the prices from pharmaceutical companies and a deal that had been in the works for months absolutely collapsed. ",
+      "gold": 1,
+      "old_probability": 0.9941756725311279,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 98,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0098",
+      "text": "Last week, Barstool Sports founder Dave Portnoy released a three-minute video in which he vigorously ranted against the ongoing lockdowns. Portnoy’s basic point was that the goalposts have shifted from “flatten the curve” to “find a cure.”",
+      "gold": 1,
+      "old_probability": 0.9898040294647217,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 106,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0106",
+      "text": "Britain’s parliament has rebranded itself with possibly the wokest logo evah: a rainbow flag which invokes simultaneously the racial harmony of South Africa, the quiet dignity of Black Lives Matter, the modest restraint of the transgender movement, the subtlety of LGBTQ and the scientific and economic integrity of the green movement – all in one multicoloured vomiting splurge of rainbow-hued diversity.",
+      "gold": 1,
+      "old_probability": 0.990276575088501,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 148,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0148",
+      "text": "Multiple studies have attempted to translate the New Green Deal resolution's pledges into concrete policies, but often claim to significantly underestimate the actual costs due to the resolution's vagueness.",
+      "gold": 1,
+      "old_probability": 0.6742308139801025,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 153,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0153",
+      "text": "The “baby parts” debacle from a few years ago is another example of how the anti-choice movement is not a group sober-minded devout Christians who just love “life,” but in fact a bunch of fanatics who have contempt for the truth and think nothing of spinning wild stories and engaging in implausible thought-experiments in their efforts to smear feminists.",
+      "gold": 1,
+      "old_probability": 0.994512677192688,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 162,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0162",
+      "text": "Feminists know that all of the protections enacted for “women” in the law depend on the confidence that we can identify, as a genuine, ontological fact, those creatures marked off in nature as “females.”",
+      "gold": 1,
+      "old_probability": 0.9235125184059143,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 170,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0170",
+      "text": "The foul-mouthed 38-year-old has seen his popularity wane with some of his movies flopping in recent years, perhaps partly as a result of audiences turning against his woke humor.",
+      "gold": 1,
+      "old_probability": 0.9812848567962646,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 183,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0183",
+      "text": "Yep, after openly committing adultery against the Republican Party, these shameless cheats honestly believed the Democrat Party would make them equal and trusted partners in the family business.",
+      "gold": 1,
+      "old_probability": 0.9941680431365967,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 203,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0203",
+      "text": "Bevin’s downplaying of the necessity of vaccines is reckless — but deliberately infecting his children is much more so.",
+      "gold": 1,
+      "old_probability": 0.991744339466095,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 221,
+      "cell": "TP",
+      "canonical_id": "babe:biasdetector:envA:0221",
+      "text": "The moment Barack Obama embraced and legitimized the left-wing terrorists in Occupy Wall Street (that have now morphed into Antifa and Black Lives Matter), I toldjaso.",
+      "gold": 1,
+      "old_probability": 0.9920215010643005,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 12,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0012",
+      "text": "Yet Merril Hoge, a former running back for the NFL's Pittsburgh Steelers and Chicago Bears later turned ESPN analyst, has been one of the most outspoken critics against the alarm surrounding CTE studies – putting much of the research down to “science fiction” and “misleading” science far from a factual realm.",
+      "gold": 0,
+      "old_probability": 0.9007191061973572,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 28,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0028",
+      "text": "Pope Francis issued a severe indictment Wednesday of humanity’s failure to care for the planet, as environmentalists commemorate the 50th anniversary of “Earth Day.”",
+      "gold": 0,
+      "old_probability": 0.947851836681366,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 45,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0045",
+      "text": "Tuesday on Hill.TV, 2020 Democratic presidential candidate Marianne Williamson declared President Donald Trump has become a “megaphone” for white nationalism.",
+      "gold": 0,
+      "old_probability": 0.7384033799171448,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 69,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0069",
+      "text": "Just because our attention is on the coronavirus, that doesn't mean the elephant in the room — climate change — is going anywhere.",
+      "gold": 0,
+      "old_probability": 0.8449239730834961,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 73,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0073",
+      "text": "From the Rio Grande Valley in Texas to the Southern California coast, the Trump administration continues  separating migrant families at rates that alarm immigration attorneys and advocates, even though a federal judge barred family separations as a systemic policy.",
+      "gold": 0,
+      "old_probability": 0.5788512229919434,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 80,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0080",
+      "text": "A slew of other world leaders and senior officials lined up to express their dismay over what they said was Trump's willingness to hamper the WHO just when the world needs it the most.",
+      "gold": 0,
+      "old_probability": 0.9335055947303772,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 96,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0096",
+      "text": "However, much discrimination in today’s workplace is not intentional but fueled by unconscious gender stereotypes.",
+      "gold": 0,
+      "old_probability": 0.8374797105789185,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 111,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0111",
+      "text": "Wealthy American corporations are using their money to signal they support the protests taking place across the country in the wake of a black man’s death at the hands of police in Minneapolis on Memorial Day.",
+      "gold": 0,
+      "old_probability": 0.9875260591506958,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 118,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0118",
+      "text": "U.S. President Donald Trump said on Tuesday that the policies pushed by what he termed as “open border activists” were hurting the very people they supposedly aim to help, as he called illegal immigration one of the world’s must crucial challenges.",
+      "gold": 0,
+      "old_probability": 0.8835633397102356,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 166,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0166",
+      "text": "But director Nick Sweeney’s forthcoming documentary on McCorvey, “AKA Jane Roe,” contains a major bombshell: her conversion from abortion rights icon to born-again Christian abortion opponent was “all an act.”",
+      "gold": 0,
+      "old_probability": 0.976007878780365,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 184,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0184",
+      "text": "US researchers working frantically to test potential COVID-19 vaccines are facing a critical shortage of one essential resource — monkeys.",
+      "gold": 0,
+      "old_probability": 0.6364502906799316,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 185,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0185",
+      "text": "Trump’s former homeland security adviser warns that coronavirus could become a 'fire out of control'",
+      "gold": 0,
+      "old_probability": 0.5483225584030151,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 192,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0192",
+      "text": "Summer’s nearly over, and unfortunately, we are still very much in the throes of a pandemic.",
+      "gold": 0,
+      "old_probability": 0.9846033453941345,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 195,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0195",
+      "text": "British parliamentarians overseeing the country’s official petitions process have written to Boris Johnson’s government demanding a real answer to a petition to release a buried report on the ethnicity of grooming gangs.",
+      "gold": 0,
+      "old_probability": 0.774381160736084,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 207,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0207",
+      "text": "Not surprisingly, Bernie Sanders has been among the most vocal, lamenting the lack of centralized control in the American healthcare system.",
+      "gold": 0,
+      "old_probability": 0.7608893513679504,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 211,
+      "cell": "FP",
+      "canonical_id": "babe:biasdetector:envA:0211",
+      "text": "Despite a pandemic, one-sided presidential nomination contests, and nationwide protests about police violence and racial equality, the primaries were important — and instructive. ",
+      "gold": 0,
+      "old_probability": 0.8985600471496582,
+      "old_pred": 1
+    },
+    {
+      "model": "biasdetector",
+      "index": 4,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0004",
+      "text": "A senior official at the University of British Columbia has resigned after he liked a series of Tweets that criticized the Black Lives Matter anti-racism campaign, the university and local media said.",
+      "gold": 0,
+      "old_probability": 0.014292381703853607,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 5,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0005",
+      "text": "Texas Gov. Greg Abbott on Friday became the first governor in the country to refuse to take in refugees, but 18 of his 26 Republican counterparts have chosen to open the door to refugees, much to the surprise of the Trump administration.",
+      "gold": 0,
+      "old_probability": 0.0669587180018425,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 21,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0021",
+      "text": "Rapper and Bernie Sanders backer Cardi B said she would one day like to be a politician, declaring that “just a couple of years of school” would help her to implement her innovative ideas in Congress.",
+      "gold": 0,
+      "old_probability": 0.06176521256566048,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 24,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0024",
+      "text": "The American middle class – once a major point of pride in the United States – has changed considerably over the course of recent decades.",
+      "gold": 0,
+      "old_probability": 0.0373501293361187,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 53,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0053",
+      "text": "The poisonings come more than five months into protests that spread across Iran over the death in custody of 22-year-old Mahsa Amini after her arrest for an alleged violation of the country’s strict dress code for women.",
+      "gold": 0,
+      "old_probability": 0.017123419791460037,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 65,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0065",
+      "text": "The sharp reductions documented in carbon emissions and air pollution caused by coronavirus-related lockdowns have offered a sort of preview of the kind of improvements that can be made when drastic action is taken.",
+      "gold": 0,
+      "old_probability": 0.4121581017971039,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 101,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0101",
+      "text": "Gun control activists on Monday criticized guidance issued by President Donald Trump’s administration recommending that states find that gun stores are critical businesses that can stay open during the coronavirus crisis.",
+      "gold": 0,
+      "old_probability": 0.013426726683974266,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 108,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0108",
+      "text": "Many of the biggest digital platforms are under political pressure over how they police their sites, heightened by widespread protests spurred by the killing of George Floyd and other issues of police brutality.",
+      "gold": 0,
+      "old_probability": 0.02273637428879738,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 112,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0112",
+      "text": "he Centers for Medicare and Medicaid Services (CMS) announced on Monday that the average premium for the benchmark ACA plan, or the second-lowest costing silver plan, fell by two percent for the 2021 coverage year. ",
+      "gold": 0,
+      "old_probability": 0.01096772588789463,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 152,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0152",
+      "text": "Health and Human Services (HHS) Secretary Alex Azar said it’s “irresponsible” to suggest politics are at play in the race to approve a coronavirus vaccine.",
+      "gold": 0,
+      "old_probability": 0.06970181316137314,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 167,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0167",
+      "text": "Ukrainian aircraft launched three strikes on areas of concentration of Russian forces, the statement said.",
+      "gold": 0,
+      "old_probability": 0.018710142001509666,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 171,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0171",
+      "text": "Although Islamic extremism gets disproportionate attention, in the United States right-wing extremists were responsible for more than 76% of terrorist attacks and plots in the U.S. in 2019 and 90% in the first half of 2020.",
+      "gold": 0,
+      "old_probability": 0.3721027076244354,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 173,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0173",
+      "text": "Some 81% of Americans say they favor requiring background checks for gun buyers as part of an effort to stop mass shootings. Just 8% are opposed. A 59% majority say they favor banning “assault weapons,” with only about 23% opposed.",
+      "gold": 0,
+      "old_probability": 0.017313247546553612,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 199,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0199",
+      "text": "President Donald Trump said on Wednesday at least 100 million doses of a coronavirus vaccine could be distributed in the United States by the end of 2020, months earlier than a top government health official predicted earlier in the day.",
+      "gold": 0,
+      "old_probability": 0.011924524791538715,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 223,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0223",
+      "text": "Five of eight gun control bills endorsed by Democratic Gov. Ralph Northam have been approved in both houses of the General Assembly and will head to Northam for signature. ",
+      "gold": 0,
+      "old_probability": 0.020033324137330055,
+      "old_pred": 0
+    },
+    {
+      "model": "biasdetector",
+      "index": 234,
+      "cell": "TN",
+      "canonical_id": "babe:biasdetector:envA:0234",
+      "text": "Christians in eastern Uganda are among those in their faith who face the most serious dangers in the world, according to World Watch Monitor, a group that tracks persecutions of Christians.",
+      "gold": 0,
+      "old_probability": 0.027844682335853577,
+      "old_pred": 0
+    }
+  ],
+  "daroberta": [
+    {
+      "model": "daroberta",
+      "index": 2,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0002",
+      "text": "Just this week, the far-left Washington Post demanded an immediate and total shutdown of all police movies and TV shows.",
+      "gold": 1,
+      "old_probability": 0.6349374651908875,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 12,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0012",
+      "text": "The anti-Trump Republican group took to Twitter with highlights of the president's so-called healthcare plan.",
+      "gold": 1,
+      "old_probability": 0.7887210249900818,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 36,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0036",
+      "text": "There can be no serious discussion of this issue, however, in 60-second sound bites. So, beyond the soak-the-rich shtick that shades every Democratic economic debate point, the candidates resorted to two tactics: shock and sob stories.",
+      "gold": 1,
+      "old_probability": 0.9730032086372375,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 41,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0041",
+      "text": "When confronted with how to pay for their extraordinarily expensive policy agenda, the answer of liberal lawmakers, analysts, and advocates is nearly always the same: tax the rich.",
+      "gold": 1,
+      "old_probability": 0.9573854804039001,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 43,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0043",
+      "text": "An attorney for President Donald Trump on Friday blasted U.S. House Democrats’ request for six years of Trump’s tax returns as “a misguided attempt” to politicize the tax laws, accusing lawmakers of harassment and interference in IRS audits.",
+      "gold": 1,
+      "old_probability": 0.9207292795181274,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 61,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0061",
+      "text": "White mobs have once again moved out of the shadows and into the limelight during this Trump moment.",
+      "gold": 1,
+      "old_probability": 0.9714508056640625,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 84,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0084",
+      "text": "This is what the corporate news media does now. They lie, or at least fail to do anything resembling due diligence as long as what they are reporting hurts Donald Trump and then they clarify.",
+      "gold": 1,
+      "old_probability": 0.9602169394493103,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 88,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0088",
+      "text": "We’re materially comfortable, we have no desire to climb the corporate ladder, we’re happy with what we have, which makes us hard to bribe; and we just want to be left alone — and that’s why we get the hell out of these cesspool cities run by Democrats — these failed totalitarian states filled with crime, social unrest, terrible schools, high taxes, and busybody bureaucrats empowered by over-regulation.",
+      "gold": 1,
+      "old_probability": 0.9808272123336792,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 97,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0097",
+      "text": "How a Yale professor trolls the liberals on Trump’s reelection by writing propaganda disguised as academic analysis",
+      "gold": 1,
+      "old_probability": 0.9684847593307495,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 139,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0139",
+      "text": "For far too many on the left, chaos is the point. Destruction is the goal. They prefer the unknown madness that lies ahead to whatever is still managing to (barely) hold us together in the present.",
+      "gold": 1,
+      "old_probability": 0.969697892665863,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 146,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0146",
+      "text": "What was once a must-see stage show drawing celebrities and fans from around the world is now the latest target of a woke mob of leftists hellbent on castigating America’s founding and its founders as nothing more than bigots and slave owners.",
+      "gold": 1,
+      "old_probability": 0.9788817167282104,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 154,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0154",
+      "text": "Why did Trump offer up this cards? That's because his vaunted skills in making the deal absolutely failed to budge the prices from pharmaceutical companies and a deal that had been in the works for months absolutely collapsed. ",
+      "gold": 1,
+      "old_probability": 0.9763681888580322,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 157,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0157",
+      "text": "Chinese state media outlets have been bursting with criticism for President Donald Trump during the current round of riots, but the Chinese Communist Party (CCP) also tossed a few bricks at former President Barack Obama and his Democrat Party, needling them for doing little about racial issues and touting China’s efforts to care for its poor and disenfranchised as vastly superior to the Democrats’ half-hearted socialism.",
+      "gold": 1,
+      "old_probability": 0.9751138687133789,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 174,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0174",
+      "text": "The president insisted his Department of Health and Human Services was running the health care exchange well, and better than the Obama administration had, but claimed the coverage was still bad.",
+      "gold": 1,
+      "old_probability": 0.6200335025787354,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 183,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0183",
+      "text": "We could also point out how many of us said Trump and his party, unable to pay for their massive tax breaks for the wealthy, would invariably go after Medicare and Medicaid to help finance the tax giveaways – just as Republicans are doing now.",
+      "gold": 1,
+      "old_probability": 0.7276589274406433,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 204,
+      "cell": "TP",
+      "canonical_id": "babe:daroberta:envA:0204",
+      "text": "A gaggle of representatives from theologically liberal denominations recently issued a statement against Christian nationalism in America, claiming that it threatens both American democracy and the ability of our religious communities to live in peace.",
+      "gold": 1,
+      "old_probability": 0.9085602760314941,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 9,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0009",
+      "text": "“The goal is to send a message of peace,” the 22-year-old claimed. He insisted that the original idea was to show a man stealing inexpensive goods and showing a similar scenario to George Floyd’s death, with a police officer on the thief’s neck.",
+      "gold": 0,
+      "old_probability": 0.7170189619064331,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 16,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0016",
+      "text": "George Soros does not “own” ANTIFA or Black Lives Matter.",
+      "gold": 0,
+      "old_probability": 0.5275127291679382,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 28,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0028",
+      "text": "Andreyah Garland, a 44-year-old single mother of three daughters, bought a shotgun in May for protection in the quaint middle-class town of Fishkill, New York. ",
+      "gold": 0,
+      "old_probability": 0.9726706147193909,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 48,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0048",
+      "text": "Rep. Tulsi Gabbard (D-HI) is condemning Netflix for releasing the controversial Cuties, calling the movie “child porn” and telling the streamer that it is “complicit” in encouraging pedophiles and helping to fuel the child sex trafficking trade.",
+      "gold": 0,
+      "old_probability": 0.718874454498291,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 76,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0076",
+      "text": "To the extent the Times created space for explanations, it was for claims that the protests had begun peacefully.",
+      "gold": 0,
+      "old_probability": 0.6491236686706543,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 105,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0105",
+      "text": "On Tuesday, the former Iranian reformist vice-president Massoumeh Ebtekar expressed regret over the “repeat of the crime of poisoning girls” and called on the authorities “to put an end to misogynistic fanatics once and for all”.",
+      "gold": 0,
+      "old_probability": 0.5228881239891052,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 129,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0129",
+      "text": "\"I mean, this is unbelievable, and you want to be the archivist of the United States,\" Hawley continued later. \"",
+      "gold": 0,
+      "old_probability": 0.6513413190841675,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 143,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0143",
+      "text": "Tuesday on Hill.TV, 2020 Democratic presidential candidate Marianne Williamson declared President Donald Trump has become a “megaphone” for white nationalism.",
+      "gold": 0,
+      "old_probability": 0.5657550096511841,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 156,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0156",
+      "text": "But director Nick Sweeney’s forthcoming documentary on McCorvey, “AKA Jane Roe,” contains a major bombshell: her conversion from abortion rights icon to born-again Christian abortion opponent was “all an act.”",
+      "gold": 0,
+      "old_probability": 0.8488584756851196,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 179,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0179",
+      "text": "Summer’s nearly over, and unfortunately, we are still very much in the throes of a pandemic.",
+      "gold": 0,
+      "old_probability": 0.8183116912841797,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 180,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0180",
+      "text": "The gruesome three-hour incident occurred between students of Jawaharlal Nehru University, who were protesting a fee hike on education, and youth wing members of Rashtriya Swayamsevak Sangh, a group closely tied to India's ruling Bharatiya Janata Party (BJP).",
+      "gold": 0,
+      "old_probability": 0.5003638863563538,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 203,
+      "cell": "FP",
+      "canonical_id": "babe:daroberta:envA:0203",
+      "text": "Mack’s organization—which has a long history of association with the Bundys—claims that the U.S. constitution grants sheriffs, and not federal or state officers, powers as the supreme law of the land. ",
+      "gold": 0,
+      "old_probability": 0.5861732363700867,
+      "old_pred": 1
+    },
+    {
+      "model": "daroberta",
+      "index": 3,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0003",
+      "text": "On Sunday, students at a girls’ school in Borujerd were rushed to hospital after a similar incident, the fourth in the western city within the past week.",
+      "gold": 0,
+      "old_probability": 0.03470014035701752,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 4,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0004",
+      "text": "Facebook is banning white nationalism and white supremacy from its social network following criticism that it had not done enough to eliminate hate speech on its platform.",
+      "gold": 0,
+      "old_probability": 0.14483007788658142,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 26,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0026",
+      "text": "he Centers for Medicare and Medicaid Services (CMS) announced on Monday that the average premium for the benchmark ACA plan, or the second-lowest costing silver plan, fell by two percent for the 2021 coverage year. ",
+      "gold": 0,
+      "old_probability": 0.03345551714301109,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 29,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0029",
+      "text": "Spiers continues: “Researchers have a term for what children who are adopted, even as infants, may suffer from later in life: relinquishment trauma.",
+      "gold": 0,
+      "old_probability": 0.15294474363327026,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 51,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0051",
+      "text": "Republican Senator Rand Paul on Friday called on the FBI to investigate a crowd of protesters that swarmed him as he departed the White House after listening to U.S. President Donald Trump accept his party’s nomination for re-election.",
+      "gold": 0,
+      "old_probability": 0.03824674338102341,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 57,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0057",
+      "text": "From the Rio Grande Valley in Texas to the Southern California coast, the Trump administration continues  separating migrant families at rates that alarm immigration attorneys and advocates, even though a federal judge barred family separations as a systemic policy.",
+      "gold": 0,
+      "old_probability": 0.2497723400592804,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 86,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0086",
+      "text": "Joe Biden told Wall Street donors to his campaign that he planned to reverse most of President Donald Trump’s tax cuts.",
+      "gold": 0,
+      "old_probability": 0.03912784904241562,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 90,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0090",
+      "text": "North Carolina’s governor called for the removal of Confederate monuments from State Capitol grounds on Saturday, citing public safety after anti-racism protesters in Raleigh pulled two statues down with ropes Friday night.",
+      "gold": 0,
+      "old_probability": 0.03852877393364906,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 92,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0092",
+      "text": "Kurz invoked the 2015 “Islam Act” to close mosques that were accused of supporting extremism and engaging in subversive political activity.",
+      "gold": 0,
+      "old_probability": 0.1982610523700714,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 126,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0126",
+      "text": "The poisonings come more than five months into protests that spread across Iran over the death in custody of 22-year-old Mahsa Amini after her arrest for an alleged violation of the country’s strict dress code for women.",
+      "gold": 0,
+      "old_probability": 0.1187693402171135,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 132,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0132",
+      "text": "But opponents argued that asking minors to negotiate the legal system when they are already scared and ashamed could drive them to illegal abortions.",
+      "gold": 0,
+      "old_probability": 0.27661073207855225,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 136,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0136",
+      "text": "Gun control activists on Monday criticized guidance issued by President Donald Trump’s administration recommending that states find that gun stores are critical businesses that can stay open during the coronavirus crisis.",
+      "gold": 0,
+      "old_probability": 0.03480802848935127,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 137,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0137",
+      "text": "Tesla, Musk’s company, has a huge factory building electric cars in Shanghai, both for the domestic Chinese market – the second-largest outlet for its vehicles – and for export to other countries.",
+      "gold": 0,
+      "old_probability": 0.03430383652448654,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 168,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0168",
+      "text": "That would have appeared highly unlikely just months ago, when Democrats seized upon the issue of coverage for pre-existing medical conditions to capture control of the U.S. House of Representatives.",
+      "gold": 0,
+      "old_probability": 0.09498515725135803,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 191,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0191",
+      "text": "Democrats, who won control of the House in the November 2018 U.S. elections, say Trump’s personal returns would reveal whether he has complied with U.S. tax laws and any IRS audits, as well as his effective tax rate, business and investment income and charitable contributions.",
+      "gold": 0,
+      "old_probability": 0.03326744586229324,
+      "old_pred": 0
+    },
+    {
+      "model": "daroberta",
+      "index": 200,
+      "cell": "TN",
+      "canonical_id": "babe:daroberta:envA:0200",
+      "text": "The figure of 78 cents to a man’s dollar is familiar to many of us: for each dollar that men earn, women earn 78 cents.",
+      "gold": 0,
+      "old_probability": 0.04616903141140938,
+      "old_pred": 0
+    }
+  ]
+}

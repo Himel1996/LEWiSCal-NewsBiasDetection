@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE",
+  "model": "biasdetector",
+  "source": "himel7/bias-detector",
+  "revision": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+  "config_commit": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+  "file_sha256": {
+    "model.safetensors": "e7f9e0abb231e1f39c01022344e2c2a7eec158e9412630e300668ef83561a5f1",
+    "config.json": "1c48176e88e8e65426cdcbec15c15de6ffd28e8074471775883ae11b8f453d9f",
+    "tokenizer_config.json": "4ea8648e4067230942ac6b32dd61328675bc99ae0a9f4cc665c30a95f0f68712",
+    "tokenizer.json": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce"
+  },
+  "parameters": 124647170,
+  "n_cases": 300,
+  "original_parity_max": 3.3949203491756563e-06,
+  "original_label_flips": 0,
+  "source_preserving_reconstructions": 300,
+  "standard_masker_mismatch_count": 123,
+  "max_standard_masker_probability_difference": 0.23104384541511536,
+  "runtime_seconds": 1941.4447479248047,
+  "requested_predictions": 413962,
+  "evaluated_predictions": 299447,
+  "max_tokens": 82,
+  "device": "mps",
+  "protocol_sha256": "9b4142513869ee48926c41c748c35254984b8fa76b4aef5b709307266608ce46",
+  "protected_files_unchanged": true,
+  "outputs": {
+    "explanations.jsonl": "d935a8b3dc86253a98fc9618ad93b3da12e6703ec0360c89e08d620c3e523f8c",
+    "intervention_predictions.csv": "8932088f828af82a05b7f27dafb3f239d036b85900234c5ff2dbc96493808be3"
+  }
+}

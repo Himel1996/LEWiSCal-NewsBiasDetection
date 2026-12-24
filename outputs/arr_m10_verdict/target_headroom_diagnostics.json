@@ -1,0 +1,47 @@
+{
+  "results": {
+    "biasdetector": {
+      "original200": {
+        "n": 200,
+        "mean_initial_target_probability": 0.6831850432045757,
+        "minimum": 0.012131409719586372,
+        "maximum": 0.9944909811019897
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "mean_initial_target_probability": 0.9536752435471862,
+        "minimum": 0.665806770324707,
+        "maximum": 0.9885271321982145
+      }
+    },
+    "daroberta": {
+      "original200": {
+        "n": 200,
+        "mean_initial_target_probability": 0.6348717540316283,
+        "minimum": 0.03288254514336586,
+        "maximum": 0.97700035572052
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "mean_initial_target_probability": 0.9044527930766344,
+        "minimum": 0.5340630412101746,
+        "maximum": 0.9677739441394806
+      }
+    },
+    "deberta": {
+      "original200": {
+        "n": 200,
+        "mean_initial_target_probability": 0.5307222493458539,
+        "minimum": 0.01924126222729683,
+        "maximum": 0.9951358437538147
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "mean_initial_target_probability": 0.9528020276874304,
+        "minimum": 0.5474070906639099,
+        "maximum": 0.981002751737833
+      }
+    }
+  },
+  "interpretation": "Target class differs acrosscohorts. NewTNtarget is nonbiased probability and starts high;the low biased probability is not a low ceiling for the chosen target drop. Keep cohorts separate andavoid causal crosscohort magnitudeclaims."
+}

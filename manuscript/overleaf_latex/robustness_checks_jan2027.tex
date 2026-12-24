@@ -1,0 +1,47 @@
+\section{Sensitivity of the Central Findings}
+\label{app:robustness}
+These checks examine length and threshold sensitivity on the default-masker $371$-sentence BD--DR shared pool. (Coverage-tolerance checks at $2.5/5/10$ pp on this default-masker pool, $n{=}41$--$47$, all span zero, consistent with the full all-$1{,}623$ source-preserving SHAP coverage match at $\pm 5$ pp, $n{=}160$ pairs/model, in Appendix~\ref{app:evidence_details}: BD $+0.022$ $[-0.008,+0.050]$, DR $+0.029$ $[-0.007,+0.064]$, Deb $+0.031$ $[-0.002,+0.062]$.)
+
+Table~\ref{tab:length_sensitivity} separates the paired population by eligible union-vocabulary size using event-clustered $95\%$ bootstrap CIs. Small-$k$ excess remains positive in every group; median large-$k$ excess is zero in the shortest group ($155/371{=}41.8\%$ have union vocabulary $\le 20$ types, and both models' individual vocabularies saturate completely on $37.7\%$ of pairs at $k{=}20$). Under a relative top-$20\%$ rule (ranking unique types by summed $|$SHAP$|$), the median excess is $0.243$ $[0.208,0.285]$ on all $371$ IDs. For fixed $k{=}3/5/10/20$, median excess is $0.343/0.235/0.149/0.000$, respectively (200-draw conditional random baseline).
+
+Table~\ref{tab:threshold_similarity} recomputes shared-error membership at $t\in\{0.3,0.4,0.5,0.6\}$ within the fixed $371$-sentence BD--DR shared pool with event-clustered $95\%$ bootstrap CIs. Here the null expectation is calculated exactly via the hypergeometric distribution ($E[X/(a+b-X)]$ for uniform sets of observed sizes $a,b$ drawn from $N$ eligible types). Positive excess persists across thresholds, \emph{but the $t\in\{0.3,0.4,0.6\}$ rows are not independently drawn cohorts}: the underlying cached SHAP pool was originally sampled conditioned on $t{=}0.5$, so Table~\ref{tab:threshold_similarity} tests threshold sensitivity within that fixed sample only. Intervals in this section use $2{,}000$ resamples (seed~$7$); exploratory families are not globally multiplicity-corrected.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Types & $k$ & $n$ & Excess & 95\% CI \\
+\midrule
+1--20 & 5 & 155 & 0.222 & $[0.180,0.253]$ \\
+1--20 & 20 & 155 & 0.000 & $[0.000,0.000]$ \\
+21--30 & 5 & 121 & 0.287 & $[0.181,0.295]$ \\
+21--30 & 20 & 121 & 0.041 & $[0.024,0.064]$ \\
+31+ & 5 & 95 & 0.185 & $[0.177,0.326]$ \\
+31+ & 20 & 95 & 0.134 & $[0.115,0.157]$ \\
+\bottomrule
+\end{tabular}
+\caption{Median per-sentence excess Jaccard by eligible union-vocabulary size on the same $371$ paired sentences (event-clustered bootstrap; 95\% CIs). Small-$k$ agreement persists in every group.}
+\label{tab:length_sensitivity}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$t$ & Cell & $n$ & Excess & 95\% CI \\
+\midrule
+0.3 & FP & 113 & 0.265 & $[0.203,0.296]$ \\
+0.3 & FN & 88 & 0.207 & $[0.175,0.274]$ \\
+0.4 & FP & 113 & 0.265 & $[0.191,0.299]$ \\
+0.4 & FN & 95 & 0.214 & $[0.177,0.274]$ \\
+0.5 & FP & 112 & 0.265 & $[0.214,0.296]$ \\
+0.5 & FN & 104 & 0.244 & $[0.179,0.274]$ \\
+0.6 & FP & 87 & 0.255 & $[0.185,0.296]$ \\
+0.6 & FN & 110 & 0.255 & $[0.185,0.274]$ \\
+\bottomrule
+\end{tabular}
+\caption{Shared-error threshold sensitivity within the fixed $371$-sentence BD--DR sample (originally sampled conditioned on $t{=}0.5$, so rows at $t\neq 0.5$ are not independent freshly drawn cohorts). Values report median Jaccard@$5$ minus exact conditional random expectation (event-clustered bootstrap 95\% CIs).}
+\label{tab:threshold_similarity}
+\end{table}

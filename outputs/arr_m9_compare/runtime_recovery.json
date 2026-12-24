@@ -1,0 +1,10 @@
+{
+  "reason": "MPS memory limit after71 complete DeBERTa explanation records;no comparative aggregate effects inspected",
+  "completed_deberta_records": 71,
+  "action": "Resume saved records and clear unused MPS allocations after each inference batch;batch64 and all scientific settings unchanged",
+  "runner_before_sha256": "d3a47fa0a9345d202096599e788bc7db24f279f5af5f7ed451d3dfdce587cb67",
+  "runtime_counter_scope": "DeBERTa completion runtime/query counters describe final invocation,not interrupted invocation",
+  "preserved_explanations_prefix_bytes": 421834,
+  "preserved_explanations_prefix_sha256": "5951acc37c0501ddbbf8b2dc2c9f3f326a6a94e58bdc80b0146776cd8575615b",
+  "runner_after_sha256": "14042bbbd4110e430b202dc37ca392ea5133634e1e8d2824da97f42f36c905dc"
+}

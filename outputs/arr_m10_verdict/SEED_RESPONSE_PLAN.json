@@ -1,0 +1,8 @@
+{
+ "status":"FIXED_BEFORE_NEW_SEED_REMOVAL_RESPONSES",
+ "reason":"A ranking-only seed check may not reveal whether ranking variation changes the reported sensitivity endpoint.",
+ "sources":"Exact32 source IDs already fixed for M9,including24 original sources and8 newsharedTNs;no resampling.",
+ "comparisons":"SHAP primary-seed ranking versus each ofthree cached LIME seed rankings,10/20/30percent budgets,bothmask/deletion,originaltargetbiased/newTNtargetnonbiased.",
+ "summaries":"Averagebudgetswithinsource;report LIME-minusSHAP means byseed/cohort/operator,and per-source LIME AOPC rangeacrossseeds. Descriptive only,no treatingseedsasindependent cases,no newwinnerselection.",
+ "scope":"Post-review follow-up using a previously fixed subset;not a population-wide robustness study. No newexplanationsaregenerated."
+}

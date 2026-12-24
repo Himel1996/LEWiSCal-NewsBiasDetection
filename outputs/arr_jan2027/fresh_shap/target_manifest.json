@@ -1,0 +1,874 @@
+[
+  {
+    "canonical_id": "basil:01c59743-7082-44fc-8414-3c04126f470f|1|0",
+    "event_id": "01c59743-7082-44fc-8414-3c04126f470f",
+    "text": "President Trump announced Sunday that Defense Secretary James Mattis will be leaving the administration on January 1, weeks earlier than planned and just days after Mattis' bombshell resignation letter made clear his policy disagreements with the White House.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:0c78e748-efbf-417c-a8c1-beeb6480147f|2|1",
+    "event_id": "0c78e748-efbf-417c-a8c1-beeb6480147f",
+    "text": "The president\u2019s comments, made to reporters as he left Washington for a policy announcement in Utah, saw Trump wading deeper into the Flynn investigation even after a weekend tweet landed the White House in hot water.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:0d10341a-9dba-4374-a524-814c300d1611|2|42",
+    "event_id": "0d10341a-9dba-4374-a524-814c300d1611",
+    "text": "\u201cIt was incredibly disheartening that they don\u2019t want to know the facts when making policy.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:0d10341a-9dba-4374-a524-814c300d1611|2|45",
+    "event_id": "0d10341a-9dba-4374-a524-814c300d1611",
+    "text": "\u201cWalls work,\u201d he added, claiming inaccurately that former President Barack Obama has one \u201caround his compound\u201d in Washington.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:0d10341a-9dba-4374-a524-814c300d1611|3|10",
+    "event_id": "0d10341a-9dba-4374-a524-814c300d1611",
+    "text": "Trump changed his mind after Fox News and talk radio hosts ridiculed him for again backing down on his demand for wall money.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:0ffb34cd-c367-4d90-aca7-7fcac3ed8f3d|3|1",
+    "event_id": "0ffb34cd-c367-4d90-aca7-7fcac3ed8f3d",
+    "text": "Mr. Perry, in his most expansive comments about illegal immigration since last week\u2019s Republican presidential debate, was not suggesting any rounding up of illegal immigrants, an aide later made clear, but calling for all people arrested or detained \u2014 and later found to be undocumented \u2014 to be expelled from the country after an expedited hearing.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:0ffb34cd-c367-4d90-aca7-7fcac3ed8f3d|3|17",
+    "event_id": "0ffb34cd-c367-4d90-aca7-7fcac3ed8f3d",
+    "text": "Mr. Arpaio, who gained wide notice for forcing inmates to wear pink underwear and housing them in tents, is popular in his state, where he has repeatedly won re-election by a sizable margin.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:11c9f251-35c8-4452-b052-df9be61464c6|2|1",
+    "event_id": "11c9f251-35c8-4452-b052-df9be61464c6",
+    "text": "Mary Cheney, one of ex-Vice President Dick Cheney\u2019s two daughters, has taken to Facebook to blast her older sibling, Elizabeth, a Wyoming Senate candidate, for the latter\u2019s stance on same-sex marriage, The New York Times is reporting.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:11c9f251-35c8-4452-b052-df9be61464c6|2|9",
+    "event_id": "11c9f251-35c8-4452-b052-df9be61464c6",
+    "text": "\u201cIt\u2019s not something to be decided by a show of hands,\u201d Mary Cheney reportedly wrote on her personal Facebook page, concluding her internecine post by saying, \u201cPlease like and share if you agree.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:1bb79cc1-5d69-4136-a23d-6dbd300cbf25|1|6",
+    "event_id": "1bb79cc1-5d69-4136-a23d-6dbd300cbf25",
+    "text": "The White House released the e-mails to reporters after Republicans seized on snippets of the correspondence that became public on Friday to suggest that President Obama\u2019s national security staff had been complicit in trying to alter the talking points for political reasons.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:1e41e98b-9ac1-441d-b2c2-19d8f730c74a|2|10",
+    "event_id": "1e41e98b-9ac1-441d-b2c2-19d8f730c74a",
+    "text": "The surprise announcement was a remarkable surrender for a president who made the wall his nonnegotiable condition for reopening the government and a centerpiece of his political platform.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:1ed4f378-b9d4-43b8-8d50-53d0cc063332|2|37",
+    "event_id": "1ed4f378-b9d4-43b8-8d50-53d0cc063332",
+    "text": "Of the 10 Democrats who gathered outside the Senate chamber after the vote to crow about their bipartisan agreement, six are on the ballot this year.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:1f99798f-2b60-4ecb-b5f4-4aa7991e8ace|1|25",
+    "event_id": "1f99798f-2b60-4ecb-b5f4-4aa7991e8ace",
+    "text": "Regardless, investigators were treating the devices as \u201clive\u201d explosives New York City Police Commissioner James O\u2019Neill said.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:2153fb3e-6b09-410c-bfea-d095c49a54ba|3|0",
+    "event_id": "2153fb3e-6b09-410c-bfea-d095c49a54ba",
+    "text": "President Barack Obama urged lawmakers to move on the transportation funding portion of his jobs bill Wednesday, while simultaneously mocking them for spending time on supposedly less-important undertakings, such as a recent measure to reaffirm \"In God We Trust\" as the national motto.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:29ffd053-7684-469b-a600-97000579bd01|1|0",
+    "event_id": "29ffd053-7684-469b-a600-97000579bd01",
+    "text": "WASHINGTON\u2014Joining a chorus of Catholic bishops , theologians, priests, and social justice leaders, nearly 90 Georgetown University faculty and administrators have called Representative Paul Ryan (R-Wisc.) to task for his misuse of Catholic social teaching in defending his budget, which hurts the poor.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:29ffd053-7684-469b-a600-97000579bd01|2|8",
+    "event_id": "29ffd053-7684-469b-a600-97000579bd01",
+    "text": "The writers acknowledge that the teaching indeed calls for local-level solutions to problems but say it is \u201cnot a free pass to dismantle government\u201d and requires higher levels of government.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:2b9468af-4ab0-4f25-85f4-c3ef93d72006|3|1",
+    "event_id": "2b9468af-4ab0-4f25-85f4-c3ef93d72006",
+    "text": "Netanyahu was invited by House Speaker John Boehner, the leader of the Republican-controlled chamber, without him first conferring with the White House or State Department.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:2b95d2cf-e979-4f9c-ae27-9a5370934f23|3|15",
+    "event_id": "2b95d2cf-e979-4f9c-ae27-9a5370934f23",
+    "text": "Indeed, even Steele himself declared back in December that Afghanistan is \u201c\u2019a war we have to win\u201d \u2014 a far cry from the comments he made Thursday night, in which he said: \u201c...you don\u2019t do is engage in a land war in Afghanistan, alright, because everyone who\u2019s tried over a thousand years of history has failed.\u201d ",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:2ec04201-2016-4227-baf7-ba8289058203|2|11",
+    "event_id": "2ec04201-2016-4227-baf7-ba8289058203",
+    "text": "Two years prior, then-Senator Obama used virtually identical language to beat up on his general election opponent, Sen. John McCain (R-Ariz.):",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:2ec04201-2016-4227-baf7-ba8289058203|2|26",
+    "event_id": "2ec04201-2016-4227-baf7-ba8289058203",
+    "text": "\"President Obama achieved a third as much savings by eliminating unnecessary subsidies to insurances companies and getting waste and fraud out of the system in order to improve seniors' benefits -- saving them $600 a year on prescription drugs and providing them with access to preventive care.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:2ec04201-2016-4227-baf7-ba8289058203|2|3",
+    "event_id": "2ec04201-2016-4227-baf7-ba8289058203",
+    "text": "\"He stole $700 billion from Medicare to fund Obamacare,\" said RNC Chair Reince Priebus.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:2f3e86b6-8443-47bd-9cd3-491c90a59fe9|1|15",
+    "event_id": "2f3e86b6-8443-47bd-9cd3-491c90a59fe9",
+    "text": "The vote broke down on party lines, with Republicans in hardened opposition.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:38f7cbb7-5d6a-4c89-bcbd-8e164144172a|2|2",
+    "event_id": "38f7cbb7-5d6a-4c89-bcbd-8e164144172a",
+    "text": "Batting down allegations that the White House dangled the secretary of Navy position in front of Sestak, the report said that Sestak was offered executive branch positions on advisory boards that were uncompensated.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:3ae35b16-7f7f-4a5e-9f24-5ce724106a73|3|1",
+    "event_id": "3ae35b16-7f7f-4a5e-9f24-5ce724106a73",
+    "text": "Trying to regain momentum after losing a grinding two-month battle with lawmakers over funding the wall, Mr. Trump asserted that the flow of drugs, criminals and illegal immigrants from Mexico constituted a profound threat to national security that justified unilateral action.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:3ae35b16-7f7f-4a5e-9f24-5ce724106a73|3|11",
+    "event_id": "3ae35b16-7f7f-4a5e-9f24-5ce724106a73",
+    "text": "Sounding alternately defensive and aggrieved, Mr. Trump explained his failure to secure wall funding during his first two years in office when Republicans controlled both houses of Congress by saying, \u201cI was a little new to the job.\u201d",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:3ae35b16-7f7f-4a5e-9f24-5ce724106a73|3|23",
+    "event_id": "3ae35b16-7f7f-4a5e-9f24-5ce724106a73",
+    "text": "California and New York likewise announced that they will sue over what Gov. Gavin Newsom of California called the president\u2019s \u201cvanity project,\u201d and a roster of other groups lined up to do the same.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:472158a1-4e39-4214-8397-904e66f2b4c5|3|0",
+    "event_id": "472158a1-4e39-4214-8397-904e66f2b4c5",
+    "text": "PHILADELPHIA \u2015 Americans should vote for Hillary Clinton because, unlike Republican nominee Donald Trump, she is a \u201csane, competent person,\u201d Michael Bloomberg, the former New York mayor and founder of the Bloomberg financial news and information empire, said at the Democratic National Convention Wednesday.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:47a209b0-fc26-4a0a-a1fe-e4310d1d2419|1|0",
+    "event_id": "47a209b0-fc26-4a0a-a1fe-e4310d1d2419",
+    "text": "As Senate Democrats float new options for complicating a vote on President Trump\u2019s Supreme Court nominee, Republicans appear ready to return fire with a bomb of their own \u2013 a nuclear one.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:47a209b0-fc26-4a0a-a1fe-e4310d1d2419|3|39",
+    "event_id": "47a209b0-fc26-4a0a-a1fe-e4310d1d2419",
+    "text": "Whitehouse asked about the court\u2019s controversial Citizens United decision, \u201cWhat could be more involved in politics than to open this ocean of dark money that\u2019s flooded into our politics?\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:542cd22c-ea80-4669-995b-6ac6a33823f7|2|17",
+    "event_id": "542cd22c-ea80-4669-995b-6ac6a33823f7",
+    "text": "Two other lawmakers, Rep. Vern Buchanan, R-Fla., and Rep. Earl Blumenauer, D-Ore., co-chairs of the Congressional Animal Protection Caucus, assailed the administration's decision.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:550b80db-bdd5-442b-8f70-c8e9f3203a13|2|13",
+    "event_id": "550b80db-bdd5-442b-8f70-c8e9f3203a13",
+    "text": "O'Neill said that the main reason her group, which disagrees with Bachmann on almost every issue, would stand up for and defend Bachmann against \"these kind of misogynistic attacks is we want women to run for office.\"",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:550b80db-bdd5-442b-8f70-c8e9f3203a13|2|6",
+    "event_id": "550b80db-bdd5-442b-8f70-c8e9f3203a13",
+    "text": "They didn\u2019t even do this to Howard Dean when he had his famous scream,\" she said.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:576116e5-2b18-4d35-be73-36f5863c9468|1|19",
+    "event_id": "576116e5-2b18-4d35-be73-36f5863c9468",
+    "text": "\"But they are walking backwards now.\"",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:576116e5-2b18-4d35-be73-36f5863c9468|1|35",
+    "event_id": "576116e5-2b18-4d35-be73-36f5863c9468",
+    "text": "The problem with plans to hike taxes is that they're politically unfeasible because of congressional Republicans' adamant opposition to any sort of tax increase, much less a tax increase not accompanied by a spending cut.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:576116e5-2b18-4d35-be73-36f5863c9468|2|1",
+    "event_id": "576116e5-2b18-4d35-be73-36f5863c9468",
+    "text": "The group\u2019s stance, which generated quick reaction from all sides because of its powerful voice on the issue, could provide added ammunition to fiscal conservatives who have sought unsuccessfully to restructure Social Security and chip away at the benefits it promises older Americans.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:58ed2376-35a0-453a-a08e-5cd87e3bdea5|2|7",
+    "event_id": "58ed2376-35a0-453a-a08e-5cd87e3bdea5",
+    "text": "Businesses in the Phoenix area were also especially worried, with the Super Bowl set to be held in Glendale, Ariz. in 2015.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:58f414e5-a122-49f5-819e-512d91069da5|2|14",
+    "event_id": "58f414e5-a122-49f5-819e-512d91069da5",
+    "text": "\u201cI have to stay,\u201d he said softly.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:59f2f47c-5da0-4fbc-be6e-4f15d45d82e2|2|8",
+    "event_id": "59f2f47c-5da0-4fbc-be6e-4f15d45d82e2",
+    "text": "I have nothing to do with the National Enquirer and unlike Lyin' Ted Cruz I do not surround myself with political hacks and henchman (sic) and then pretend total innocence.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:65cb14cb-2d27-41e5-a2be-6fd6314f4363|2|12",
+    "event_id": "65cb14cb-2d27-41e5-a2be-6fd6314f4363",
+    "text": "It's wrong. It's destructive,\" said Robert Gibbs, the president's former press secretary who is now working on Obama's reelection effort.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:65cb14cb-2d27-41e5-a2be-6fd6314f4363|3|14",
+    "event_id": "65cb14cb-2d27-41e5-a2be-6fd6314f4363",
+    "text": "Asked by Schieffer about his claims that prenatal testing leads to more abortions, Santorum insisted that this was \"a fact.\"",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:68748e7f-cf6e-4ac7-8504-454c0876880d|1|13",
+    "event_id": "68748e7f-cf6e-4ac7-8504-454c0876880d",
+    "text": "Hutchinson's report and his press conference were both met with scathing criticism from the American Federation of Teachers, which supports broader gun control measures and strongly opposes arming educators.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:6f95dcb9-e960-45ac-8c0e-91b85724c909|1|5",
+    "event_id": "6f95dcb9-e960-45ac-8c0e-91b85724c909",
+    "text": "Beck rejected the notion that the Republican Party should expand its tent to include progressives.",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:6f95dcb9-e960-45ac-8c0e-91b85724c909|2|1",
+    "event_id": "6f95dcb9-e960-45ac-8c0e-91b85724c909",
+    "text": "Glenn Beck, the hero of the political right and the closing speaker of a three-day conservative conference, ripped the roof off a Washington hotel Saturday with a sweeping denunciation of progressivism.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:6f95dcb9-e960-45ac-8c0e-91b85724c909|3|1",
+    "event_id": "6f95dcb9-e960-45ac-8c0e-91b85724c909",
+    "text": "Bombastic conservative talk show host Glenn Beck closed a three-day conservative conference on Saturday by demanding that Republicans get their own house in order before re-trying their hand at governance.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:6f95dcb9-e960-45ac-8c0e-91b85724c909|3|2",
+    "event_id": "6f95dcb9-e960-45ac-8c0e-91b85724c909",
+    "text": "In a winding speech that touched as much on his personal turmoil as his policies and politics, Beck had the packed auditorium at CPAC captivated from the start.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:70c75d68-bf65-46a6-a822-15c23d77a275|3|5",
+    "event_id": "70c75d68-bf65-46a6-a822-15c23d77a275",
+    "text": "But the GOP bill incorporating his offer would also gut existing asylum laws for children and trafficking victims from Central America, ban asylum for minors who present themselves at ports of entry, gut the concept of temporary protected status for future cases and expand immigration detention \u2015 all measures making it more likely to be dead on arrival in the Senate.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:72fa9b13-4e59-4716-8df9-4c3580e7dddf|1|13",
+    "event_id": "72fa9b13-4e59-4716-8df9-4c3580e7dddf",
+    "text": "There are literally dozens of people who would get a unanimous vote.\u201d",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:72fa9b13-4e59-4716-8df9-4c3580e7dddf|1|18",
+    "event_id": "72fa9b13-4e59-4716-8df9-4c3580e7dddf",
+    "text": "During a Thursday Democratic caucus lunch, Sens. Dick Durbin (Ill.) and Sheldon Whitehouse (R.I.) trashed the idea of Lieberman, or any politician, being in charge of the FBI, according to a senior Democratic aide who was in the private meeting.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:72fa9b13-4e59-4716-8df9-4c3580e7dddf|1|26",
+    "event_id": "72fa9b13-4e59-4716-8df9-4c3580e7dddf",
+    "text": "A series of explosive reports over the last week have heightened the appearance that Trump interfered with the investigation.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:74708dbf-5dfc-4c66-8419-d7dbc00e4a06|3|6",
+    "event_id": "74708dbf-5dfc-4c66-8419-d7dbc00e4a06",
+    "text": "Steele's gaffe-prone tenure at the helm of the RNC has aided the creation of a significant bloc of GOPers who are intent on seeing his departure next month.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:76810849-0335-4ad3-9eaf-f0d9c5baceb6|1|1",
+    "event_id": "76810849-0335-4ad3-9eaf-f0d9c5baceb6",
+    "text": "The presumptive Republican presidential nominee went so far as to say Obama should \u201cstep down\u201d for not using the term and Clinton should \u201cget out of this race\u201d if she won\u2019t either.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:76810849-0335-4ad3-9eaf-f0d9c5baceb6|3|0",
+    "event_id": "76810849-0335-4ad3-9eaf-f0d9c5baceb6",
+    "text": "Presumptive Republican presidential nominee Donald Trump issued a bombastic call for President Barack Obama to resign on Sunday over the president\u2019s response to a shooting at an Orlando night club that left 50 people dead and scores of others injured.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:79bf99c6-6fca-4ce4-8ae1-8771de026142|1|10",
+    "event_id": "79bf99c6-6fca-4ce4-8ae1-8771de026142",
+    "text": "I\u2019m disappointed, but I think the party\u2019s better off because of this.\u201d",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:79bf99c6-6fca-4ce4-8ae1-8771de026142|2|30",
+    "event_id": "79bf99c6-6fca-4ce4-8ae1-8771de026142",
+    "text": "No one is a better tactician than Nancy Pelosi. No one does it better. No one even comes close.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:79bf99c6-6fca-4ce4-8ae1-8771de026142|2|33",
+    "event_id": "79bf99c6-6fca-4ce4-8ae1-8771de026142",
+    "text": "Pelosi\u2019s understanding of Midwesterners, or lack thereof, is what Ryan highlighted as the party\u2019s biggest problem.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:79bf99c6-6fca-4ce4-8ae1-8771de026142|3|2",
+    "event_id": "79bf99c6-6fca-4ce4-8ae1-8771de026142",
+    "text": "The leadership elections, conducted by secret ballot behind closed doors, stamped out calls for new leaders.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:79bf99c6-6fca-4ce4-8ae1-8771de026142|3|6",
+    "event_id": "79bf99c6-6fca-4ce4-8ae1-8771de026142",
+    "text": "For years, support for Ms. Pelosi has run so deep that few would even consider challenging her.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:7a97de89-1433-46f7-bcc2-f80b041cb9a0|1|0",
+    "event_id": "7a97de89-1433-46f7-bcc2-f80b041cb9a0",
+    "text": "Controversial Maine Gov. Paul LePage opened the door Tuesday to making an early exit from the governor\u2019s office following pressure from state lawmakers to step down.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:7a97de89-1433-46f7-bcc2-f80b041cb9a0|1|21",
+    "event_id": "7a97de89-1433-46f7-bcc2-f80b041cb9a0",
+    "text": "But this isn\u2019t the first time LePage\u2019s comments have gotten him in trouble.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:7f9c83f7-3efa-4c7a-adef-3ebdeda96042|1|28",
+    "event_id": "7f9c83f7-3efa-4c7a-adef-3ebdeda96042",
+    "text": "As he often has in Senate hearings, Rubio assailed Obama for stressing dialogues and diplomacy over ironclad dealings with heads of foreign governments that have been openly hostile to the United States, and which continue to exercise oppression against political dissidents.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:8385a996-1afc-4778-a06d-7070a8f19e27|1|19",
+    "event_id": "8385a996-1afc-4778-a06d-7070a8f19e27",
+    "text": "\u201cI\u2019m not aware [that] any justice before has ever commented on the merits or demerits of a presidential candidate,\u201d said Ed Whelan, the president of the Ethics and Public Policy Center and a frequent contributor to the conservative National Review Online, where he has chronicled this episode and what he deems Ginsburg\u2019s \u201cremarkable record of indiscretions.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:8385a996-1afc-4778-a06d-7070a8f19e27|2|0",
+    "event_id": "8385a996-1afc-4778-a06d-7070a8f19e27",
+    "text": "Donald J. Trump on Tuesday assailed Justice Ruth Bader Ginsburg of the Supreme Court for speaking out on the presidential race, calling her disdainful remarks about his candidacy \u201chighly inappropriate\u201d and suggesting that she owed other justices an apology.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:8385a996-1afc-4778-a06d-7070a8f19e27|3|0",
+    "event_id": "8385a996-1afc-4778-a06d-7070a8f19e27",
+    "text": "Supreme Court Justice Ruth Bader Ginsburg faced a growing and bipartisan backlash Wednesday -- including a call from Donald Trump to resign -- as she doubled down on her criticism of the presumptive GOP nominee, calling him a \u201cfaker\u201d who is unqualified to be president.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:8385a996-1afc-4778-a06d-7070a8f19e27|3|9",
+    "event_id": "8385a996-1afc-4778-a06d-7070a8f19e27",
+    "text": "She doubled down late Monday, telling CNN: \u201cHe is a faker.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:84b3c118-50d2-45a5-a91f-7ed95b5d0143|1|8",
+    "event_id": "84b3c118-50d2-45a5-a91f-7ed95b5d0143",
+    "text": "The address completes Trump\u2019s remarkable journey from political outsider written off by countless Beltway pundits to the most powerful man in the country.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:84b3c118-50d2-45a5-a91f-7ed95b5d0143|2|1",
+    "event_id": "84b3c118-50d2-45a5-a91f-7ed95b5d0143",
+    "text": "In a ceremony that capped a remarkable rise to power, Mr. Trump presented himself as the leader of a populist uprising to restore lost greatness.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:86e6e27d-1440-4879-8b13-0dd2d89f7281|1|16",
+    "event_id": "86e6e27d-1440-4879-8b13-0dd2d89f7281",
+    "text": "Regardless, Mr. Trump\u2019s frank embrace of the issue was another astonishing development: a president of the United States talking openly about his potential impeachment at a White House news conference.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:87609973-bd58-42a5-96e2-ee5aa47433f5|2|3",
+    "event_id": "87609973-bd58-42a5-96e2-ee5aa47433f5",
+    "text": "Almost 14 months after the election, Mr. Trump has kept up a regular drumbeat of attacks on Mrs. Clinton.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:8abec8d9-50a2-480e-969a-157f94954f4d|1|0",
+    "event_id": "8abec8d9-50a2-480e-969a-157f94954f4d",
+    "text": "Even before Donald Trump landed in Mexico Wednesday, he found himself in a Twitter war with former Mexican President Vicente Fox \u2013 who went on a tear declaring the Republican nominee \u201cnot welcome\u201d in the country.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:96b7046f-f584-422f-a626-6f86a26dfd8b|3|3",
+    "event_id": "96b7046f-f584-422f-a626-6f86a26dfd8b",
+    "text": "Ms. Lauten, now a footnote in Mr. Fincher\u2019s career, is the latest cautionary tale about the dangers of social media sniping directed at the country\u2019s most famous offspring.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:97566c74-e000-49fb-b091-e6ec6e179de0|1|11",
+    "event_id": "97566c74-e000-49fb-b091-e6ec6e179de0",
+    "text": "Mr. Trump issued the following exclamation-point laden statement through his lawyer, Michael Cohen.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:97b1305c-13ca-4b74-a56a-f459bd79dfaf|2|26",
+    "event_id": "97b1305c-13ca-4b74-a56a-f459bd79dfaf",
+    "text": "All that's left is a bigoted and malicious shell that does far more harm than good for people who need a break,\" he wrote.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:9879bbc0-eab3-482f-bf6b-a4b519393986|3|35",
+    "event_id": "9879bbc0-eab3-482f-bf6b-a4b519393986",
+    "text": "In a rare criticism of the committee by one of its members, Senator Bob Corker of Tennessee, the ranking Republican, complained that the panel Mr. Kerry led had failed to conduct proper oversight of security and other State Department issues.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:a28a0329-0887-42dc-bd3d-3bb4f8926757|2|14",
+    "event_id": "a28a0329-0887-42dc-bd3d-3bb4f8926757",
+    "text": "According to Peter Keating at Vanity Fair, $1.1 million is the estimated cost of GOP plans to read the document on the House floor. ",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:aab91277-8d56-4844-a581-45630f873f49|3|0",
+    "event_id": "aab91277-8d56-4844-a581-45630f873f49",
+    "text": "Roger Stone, an eccentric longtime Republican strategist with a tattoo of Richard Nixon\u2019s face on his back, was arrested early Friday on criminal charges that include obstruction of an official proceeding, false statements and witness tampering.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:af4a3f41-eeb5-49fa-a276-e97c230b25f0|1|21",
+    "event_id": "af4a3f41-eeb5-49fa-a276-e97c230b25f0",
+    "text": "Since then, he has continued to influence the conservative movement as a charismatic public speaker and radio and television host.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b4dbeda7-a1f3-4711-ae77-db23809d1ed2|1|15",
+    "event_id": "b4dbeda7-a1f3-4711-ae77-db23809d1ed2",
+    "text": "In July, the group released an ad pushing the same attack line employed by Romney, accusing the president of embarking on a so-called \u201capology tour\u201d at the expense of American security. ",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:b4dbeda7-a1f3-4711-ae77-db23809d1ed2|3|1",
+    "event_id": "b4dbeda7-a1f3-4711-ae77-db23809d1ed2",
+    "text": "And a new advertisement that will run in areas of Florida with large Jewish populations attempts to stoke anxiety over American policies in the region, using a news clip of Prime Minister Benjamin Netanyahu of Israel warning of the risks of a nuclear Iran.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:b5eefefb-2a33-45de-abe1-f855c94165f4|1|0",
+    "event_id": "b5eefefb-2a33-45de-abe1-f855c94165f4",
+    "text": "In a head-to-head battle of proxies, Vice President Biden wasted no time Thursday trying to do what many Democrats felt President Obama failed to against Mitt Romney, going on offense with an often disdainful attack on Paul Ryan -- who stood his ground against a barrage of Biden grins, guffaws, snickers and interruptions.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b5eefefb-2a33-45de-abe1-f855c94165f4|2|1",
+    "event_id": "b5eefefb-2a33-45de-abe1-f855c94165f4",
+    "text": "The vice president dominated the spotlight in the only debate between himself and Rep. Paul Ryan (R-Wis.), charging at Republican Mitt Romney's running mate from the get-go and bombarding him with a flurry of eye rolls, interjections and accusations.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b5eefefb-2a33-45de-abe1-f855c94165f4|3|17",
+    "event_id": "b5eefefb-2a33-45de-abe1-f855c94165f4",
+    "text": "\u201cOn two occasions, we \u2014 we \u2014 we advocated for constituents who were applying for grants,\u201d Mr. Ryan said stiffly.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b5eefefb-2a33-45de-abe1-f855c94165f4|3|5",
+    "event_id": "b5eefefb-2a33-45de-abe1-f855c94165f4",
+    "text": "The vice presidential debate on Tuesday was supposed to be a reboot for the Obama campaign after the president\u2019s dismal performance at his debate with the Republican nominee for president, Mitt Romney, last week.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b7021938-ff8d-42ea-adec-5704c0b65237|2|25",
+    "event_id": "b7021938-ff8d-42ea-adec-5704c0b65237",
+    "text": "Mr. Schiff, clearly prepared for the ambush, argued that there was a difference between prosecutors proving a criminal conspiracy and the committee investigating evidence of foreign compromise.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b7021938-ff8d-42ea-adec-5704c0b65237|2|3",
+    "event_id": "b7021938-ff8d-42ea-adec-5704c0b65237",
+    "text": "The Republican demand and the barbed response of the committee\u2019s chairman, Representative Adam B. Schiff, echoed well outside the wood-paneled House hearing room.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b7021938-ff8d-42ea-adec-5704c0b65237|3|15",
+    "event_id": "b7021938-ff8d-42ea-adec-5704c0b65237",
+    "text": "Schiff, in response to his critics, doubled down on his questions about the special counsel\u2019s investigation, which indicted more than 30 people \u2015 including several close to Trump.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:b7021938-ff8d-42ea-adec-5704c0b65237|3|7",
+    "event_id": "b7021938-ff8d-42ea-adec-5704c0b65237",
+    "text": "The group even went so far as to link Schiff to leaked information about the investigation.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:b764f81f-6d08-4d7c-b1a8-8961bed0a455|2|21",
+    "event_id": "b764f81f-6d08-4d7c-b1a8-8961bed0a455",
+    "text": "Nebraska and Oklahoma accused Colorado of leaving huge holes in marijuana rules that allowed the plant to flow out of state.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:be026bd1-52b1-4789-bfd3-3632af17b054|1|0",
+    "event_id": "be026bd1-52b1-4789-bfd3-3632af17b054",
+    "text": "WASHINGTON \u2015 The White House relayed President Donald Trump\u2019s response late Thursday to bombshell allegations that Alabama GOP Senate nominee Roy Moore sexually molested a 14-year-old girl in 1979.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:be026bd1-52b1-4789-bfd3-3632af17b054|1|7",
+    "event_id": "be026bd1-52b1-4789-bfd3-3632af17b054",
+    "text": "He claimed that a 2005 tape of him bragging about sexual assault, which was released last fall, was \u201clocker room talk.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:be026bd1-52b1-4789-bfd3-3632af17b054|3|4",
+    "event_id": "be026bd1-52b1-4789-bfd3-3632af17b054",
+    "text": "Mr. Moore told The Post that the allegations were \u201ccompletely false and are a desperate political attack by the National Democrat Party and the Washington Post on this campaign.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:c21cb217-3e2c-49bd-884d-5c74a165ef10|1|3",
+    "event_id": "c21cb217-3e2c-49bd-884d-5c74a165ef10",
+    "text": "On Tuesday, Mr. Weiner presided over two testy news briefings at which he had dodged a variety of questions.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:c21cb217-3e2c-49bd-884d-5c74a165ef10|1|4",
+    "event_id": "c21cb217-3e2c-49bd-884d-5c74a165ef10",
+    "text": "On Wednesday, he adopted a strikingly different approach, sitting patiently for a series of interviews at which he insisted he had done nothing wrong and marveled at what he said on MSNBC was the \u201cAlice in Wonderland world\u201d in which a wayward Twitter message had become the talk of the town.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:c21cb217-3e2c-49bd-884d-5c74a165ef10|2|15",
+    "event_id": "c21cb217-3e2c-49bd-884d-5c74a165ef10",
+    "text": "At one point, Weiner referred to a reporter in the scrum as a \"jackass.\"",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:c6a0e65c-4f8b-41de-8200-cd700f683c64|1|18",
+    "event_id": "c6a0e65c-4f8b-41de-8200-cd700f683c64",
+    "text": "\"In light of what's been revealed about Russia\u2019s attack on our democracy, the president shaking Putin's hand would be a moment of historic cowardice.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:c9e4d35f-aeae-462b-a8bf-e08d09a93b6e|1|14",
+    "event_id": "c9e4d35f-aeae-462b-a8bf-e08d09a93b6e",
+    "text": "Trump lawyer Rudy Giuliani on Friday also praised Mueller\u2019s office for \u201ccorrecting the Buzzfeed false story\u201d and asked the press to take heed that their hysterical desire to destroy this President has gone too far.\u201d",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:cad4bba5-cf97-45cb-8059-ebeb47dcec7a|1|14",
+    "event_id": "cad4bba5-cf97-45cb-8059-ebeb47dcec7a",
+    "text": "Boehner has refused to budge from his refusal to consider raising tax rates on top earners while arguing that heavy spending cuts are needed.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:cad4bba5-cf97-45cb-8059-ebeb47dcec7a|3|2",
+    "event_id": "cad4bba5-cf97-45cb-8059-ebeb47dcec7a",
+    "text": "It came after Boehner publicly chided Obama on Friday for the lack of progress to date, accusing the president of having \"wasted another week.\"",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:cad4bba5-cf97-45cb-8059-ebeb47dcec7a|3|26",
+    "event_id": "cad4bba5-cf97-45cb-8059-ebeb47dcec7a",
+    "text": "His campaign-style visit to Detroit, though, threatens to muddy the waters on talks.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:d16050b3-979f-4834-90db-b8823691b87e|1|1",
+    "event_id": "d16050b3-979f-4834-90db-b8823691b87e",
+    "text": "The gory photo first published in TMZ from Griffin's photo session with the famed Shields, known for his shocking pictures.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:dd1e6e3b-f36c-4064-8ef9-940984e9afa2|2|1",
+    "event_id": "dd1e6e3b-f36c-4064-8ef9-940984e9afa2",
+    "text": "WASHINGTON \u2014 Donald Trump Jr. had multiple online conversations during the 2016 presidential campaign with WikiLeaks, the anti-secrecy group that last year released a hacked trove of Democrats\u2019 emails, according to four congressional officials.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:df5fe55a-dfcb-4817-8631-830f47c21a72|1|11",
+    "event_id": "df5fe55a-dfcb-4817-8631-830f47c21a72",
+    "text": "Mr. Biden\u2019s visit and the president\u2019s comments come as the administration\u2019s message machine started churning out statements of support.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:e71d149d-0426-43f0-87e8-8c611dad7205|3|0",
+    "event_id": "e71d149d-0426-43f0-87e8-8c611dad7205",
+    "text": "CHARLESTON, S.C. \u2014 Democratic presidential candidates wasted no time Friday evening demanding the immediate public release of the long-awaited report from Robert S. Mueller III, with several saying that Americans deserved to know any findings about President Trump, Russia and the 2016 election in order to form judgments about Mr. Trump and the 2020 race.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:e71d149d-0426-43f0-87e8-8c611dad7205|3|7",
+    "event_id": "e71d149d-0426-43f0-87e8-8c611dad7205",
+    "text": "Several candidates, in calling for the swift release of the report, also sought to gather new supporters and their email addresses by putting out \u201cpetitions\u201d calling for complete transparency from the Justice Department.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:eadabee7-3db9-43c4-a485-3e8b1882cd3c|2|10",
+    "event_id": "eadabee7-3db9-43c4-a485-3e8b1882cd3c",
+    "text": "\"Anybody who thinks that whoever the next president is -- and God willing, in my view, it will be Secretary Clinton.\"",
+    "gold": 0,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:eb17fa36-89f2-4d0b-8133-7bb4682228e1|2|18",
+    "event_id": "eb17fa36-89f2-4d0b-8133-7bb4682228e1",
+    "text": "\u201cThe indictment alleges that Congressman Hunter and his wife repeatedly dipped into campaign coffers as if they were personal bank accounts, and falsified F.E.C. campaign finance reports to cover their tracks,\u201d Adam L. Braverman, the United States attorney for the Southern District of California, said in a statement, referring to the Federal Election Commission.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:ee05c9b3-529c-4268-ad72-19bd34f7197e|1|14",
+    "event_id": "ee05c9b3-529c-4268-ad72-19bd34f7197e",
+    "text": "\u201cHe really just didn\u2019t have very much money, but what he did have was a lot of heart,\u201d she said of Mr. Brat.",
+    "gold": 1,
+    "in_human_span": true,
+    "in_rewrite_52": false
+  },
+  {
+    "canonical_id": "basil:ee05c9b3-529c-4268-ad72-19bd34f7197e|2|0",
+    "event_id": "ee05c9b3-529c-4268-ad72-19bd34f7197e",
+    "text": "Dave Brat celebrated his stunning victory over House Majority Leader Eric Cantor (R-Va.) for the Republican nomination on Tuesday night in a phone interview with Fox News' Sean Hannity.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:f688c56d-7fae-42ef-b7f7-7db207b58d27|3|29",
+    "event_id": "f688c56d-7fae-42ef-b7f7-7db207b58d27",
+    "text": "The president has lasered in on immigration ahead of next week\u2019s midterm elections, stoking fear about the caravan of migrants heading toward the U.S.-Mexico border from Central America.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  },
+  {
+    "canonical_id": "basil:f688c56d-7fae-42ef-b7f7-7db207b58d27|3|9",
+    "event_id": "f688c56d-7fae-42ef-b7f7-7db207b58d27",
+    "text": "It\u2019s not clear what the executive order would look like or when it would be proposed \u2015 if Trump follows through at all, considering his tendency for pre-election bluster and warnings he has received from fellow Republicans, including House Speaker Paul Ryan (Wis.), who have said doing so would be outside the bounds the president\u2019s authority.",
+    "gold": 1,
+    "in_human_span": false,
+    "in_rewrite_52": true
+  }
+]

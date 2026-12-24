@@ -1,0 +1,452 @@
+{
+  "results": {
+    "biasdetector": {
+      "original200": {
+        "n": 200,
+        "events": 78,
+        "outcomes": {
+          "TP": 85,
+          "FP": 60,
+          "TN": 3,
+          "FN": 52
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 200,
+          "mean": 0.6490269761233758,
+          "median": 0.6840414072289984,
+          "p10": 0.38364888883146003,
+          "p90": 0.8461238624201184,
+          "minimum": 0.15567471939752542,
+          "maximum": 0.9862399296489298
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 200,
+          "mean": 0.05683778472076819,
+          "median": 0.04560779585287078,
+          "p10": 0.007629140583648371,
+          "p90": 0.1285267272662832,
+          "minimum": 0.0006040542268748172,
+          "maximum": 0.25858972201857533
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 0.9999999999999997,
+              "p90": 1.0,
+              "minimum": 0.9999999999999997,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 0.8022552135266152,
+              "median": 0.8351623131770192,
+              "p10": 0.6038798895988227,
+              "p90": 0.9271463046757166,
+              "minimum": 0.40480242011722445,
+              "maximum": 0.9838383838383837
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 0.644345238095238,
+              "median": 0.6666666666666666,
+              "p10": 0.46388888888888885,
+              "p90": 0.7777777777777777,
+              "minimum": 0.25,
+              "maximum": 1.0
+            }
+          }
+        }
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "events": 64,
+        "outcomes": {
+          "TN": 100
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 100,
+          "mean": 0.4216960107376427,
+          "median": 0.39193909015960704,
+          "p10": 0.26127935508118705,
+          "p90": 0.6367679199355093,
+          "minimum": 0.1322014516629445,
+          "maximum": 0.8725555882157683
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 100,
+          "mean": 0.023014526238328017,
+          "median": 0.018738306767333082,
+          "p10": 0.005465403285383761,
+          "p90": 0.04186366633222069,
+          "minimum": 0.0002622092440435486,
+          "maximum": 0.11274802514039783
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 0.9999999999999999,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 0.6444592442536997,
+              "median": 0.6192006788169191,
+              "p10": 0.49358233584479333,
+              "p90": 0.8575869160079685,
+              "minimum": 0.43020907030873506,
+              "maximum": 0.8691493691493691
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 0.4384920634920635,
+              "median": 0.42857142857142855,
+              "p10": 0.30952380952380953,
+              "p90": 0.5555555555555555,
+              "minimum": 0.30952380952380953,
+              "maximum": 0.6666666666666666
+            }
+          }
+        }
+      }
+    },
+    "daroberta": {
+      "original200": {
+        "n": 200,
+        "events": 78,
+        "outcomes": {
+          "TP": 85,
+          "FP": 60,
+          "TN": 3,
+          "FN": 52
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 200,
+          "mean": 0.7448089112853592,
+          "median": 0.7699505352780265,
+          "p10": 0.5621808005193376,
+          "p90": 0.8857332535527732,
+          "minimum": 0.31837975739072844,
+          "maximum": 0.9727239725974091
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 200,
+          "mean": 0.0448401780297905,
+          "median": 0.034980606447393606,
+          "p10": 0.008187670610083521,
+          "p90": 0.09671306080664933,
+          "minimum": 0.0005306625070456983,
+          "maximum": 0.18742368738755777
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 0.9999999999999999,
+              "p90": 1.0,
+              "minimum": 0.9999999999999997,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 0.8571990099247454,
+              "median": 0.8847356391236846,
+              "p10": 0.7061485841671544,
+              "p90": 0.9534670008354218,
+              "minimum": 0.5735634679403675,
+              "maximum": 0.9878787878787879
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 0.7466931216931215,
+              "median": 0.7777777777777777,
+              "p10": 0.5873015873015873,
+              "p90": 1.0,
+              "minimum": 0.5079365079365079,
+              "maximum": 1.0
+            }
+          }
+        }
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "events": 64,
+        "outcomes": {
+          "TN": 100
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 100,
+          "mean": 0.6397793041986716,
+          "median": 0.6895945908382398,
+          "p10": 0.4408588589221015,
+          "p90": 0.7753537469284015,
+          "minimum": 0.19576730278847132,
+          "maximum": 0.856162946965124
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 100,
+          "mean": 0.025403697286507047,
+          "median": 0.026876352257081876,
+          "p10": 0.007512047512018494,
+          "p90": 0.041408559287268665,
+          "minimum": 0.00019346675604292596,
+          "maximum": 0.06351458655506792
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 0.9999999999999999,
+              "p90": 1.0,
+              "minimum": 0.9999999999999999,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 0.7238103571392627,
+              "median": 0.7894798725480159,
+              "p10": 0.3984409942493243,
+              "p90": 0.9235267656320287,
+              "minimum": 0.3894871794871795,
+              "maximum": 0.9473684210526315
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 0.5102513227513227,
+              "median": 0.5079365079365079,
+              "p10": 0.3055555555555556,
+              "p90": 0.7,
+              "minimum": 0.2962962962962963,
+              "maximum": 0.7777777777777777
+            }
+          }
+        }
+      }
+    },
+    "deberta": {
+      "original200": {
+        "n": 200,
+        "events": 78,
+        "outcomes": {
+          "FN": 77,
+          "TP": 60,
+          "TN": 19,
+          "FP": 44
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 200,
+          "mean": 0.619940548667658,
+          "median": 0.6166820893991878,
+          "p10": 0.38013254075656777,
+          "p90": 0.8333741756775863,
+          "minimum": 0.16355518278659364,
+          "maximum": 0.985234394959161
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 200,
+          "mean": 0.0890467735868266,
+          "median": 0.059034683467475535,
+          "p10": 0.01291060955941881,
+          "p90": 0.21858826193555306,
+          "minimum": 0.0009072418058809761,
+          "maximum": 0.5805844439488463
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 0.9999999999999997,
+              "p90": 1.0,
+              "minimum": 0.9999999999999997,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 24,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 24,
+              "mean": 0.7857564123188409,
+              "median": 0.7923303241140054,
+              "p10": 0.6029414981269243,
+              "p90": 0.9272317578057615,
+              "minimum": 0.5895915678524374,
+              "maximum": 0.967251461988304
+            },
+            "top5_absolute_jaccard": {
+              "n": 24,
+              "mean": 0.6614307760141093,
+              "median": 0.6666666666666666,
+              "p10": 0.43452380952380953,
+              "p90": 0.7777777777777777,
+              "minimum": 0.30952380952380953,
+              "maximum": 1.0
+            }
+          }
+        }
+      },
+      "new_shared_TN100": {
+        "n": 100,
+        "events": 64,
+        "outcomes": {
+          "TN": 100
+        },
+        "lime_weighted_neighborhood_r2": {
+          "n": 100,
+          "mean": 0.49224142296395906,
+          "median": 0.46787899776722475,
+          "p10": 0.3387149822698403,
+          "p90": 0.6844545730350037,
+          "minimum": 0.2749697676718029,
+          "maximum": 0.7985419632736976
+        },
+        "lime_negative_r2_count": 0,
+        "lime_original_probability_fit_absolute_error": {
+          "n": 100,
+          "mean": 0.04618394404179112,
+          "median": 0.021887916870551485,
+          "p10": 0.005351291897355355,
+          "p90": 0.13187196847678245,
+          "minimum": 0.00016338544018670853,
+          "maximum": 0.4898147618741341
+        },
+        "stability": {
+          "shap": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 0.9999999999999999,
+              "p90": 1.0,
+              "minimum": 0.9999999999999999,
+              "maximum": 1.0
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 1.0,
+              "median": 1.0,
+              "p10": 1.0,
+              "p90": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "lime": {
+            "n_sources": 8,
+            "top5_equals_all_words_count": 0,
+            "signed_rank_spearman": {
+              "n": 8,
+              "mean": 0.733251607529204,
+              "median": 0.7416526520300104,
+              "p10": 0.6106035697615275,
+              "p90": 0.8705555323235786,
+              "minimum": 0.4941503378551581,
+              "maximum": 0.8962406015037594
+            },
+            "top5_absolute_jaccard": {
+              "n": 8,
+              "mean": 0.6765873015873015,
+              "median": 0.6666666666666666,
+              "p10": 0.48412698412698413,
+              "p90": 0.8444444444444443,
+              "minimum": 0.42857142857142855,
+              "maximum": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Descriptive diagnostics only. LIME weighted training R2 describes its declared sampled perturbation neighborhood, not independent predictive accuracy or a measure of human plausibility. Stability summaries average the three seed-pairs within each source before summarizing sources; the fixed32 sources are not a population-wide stability study. No method is tuned, excluded or rerun using these diagnostics."
+}

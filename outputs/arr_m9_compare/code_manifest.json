@@ -1,0 +1,12 @@
+{
+  "git_head": "b9fd3a9902fa9ea2a5a0e467ee6ab3f56e209299",
+  "files": {
+    "scripts/arr_m9_compare/prepare.py": "25760214be9b44eea8faef3c7eae357873567d8cc1f0c35e2453ff6b2624206b",
+    "scripts/arr_m9_compare/run.py": "d3a47fa0a9345d202096599e788bc7db24f279f5af5f7ed451d3dfdce587cb67",
+    "scripts/arr_m8_followup/source_preserving_masker.py": "646a7677cd460073f03956f0b6158e2394e993ade54b8ca491a16d59fac652e8",
+    "scripts/arr_m2/offset_alignment.py": "dcd9f814329c685db09b7aabc9b4f46e59d2f7fa382807da4fd9f5a523b4eb96",
+    "scripts/arr_m9_compare/analyze.py": "bebf09e18ebeb7942919c5f333906971ddde24cd7e58aade3724840e8e89c85d",
+    "scripts/arr_m9_compare/plot_results.py": "9a3593852a829cca5bdce7da3c78d06d08324cc7aa70f3afc2ef93d16dbc84ad",
+    "scripts/arr_m9_compare/verify.py": "b05eae7b56c983613779f72275873d55c72da69e9afb52ba9681cca282482511"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "himel7/bias-detector": {
+    "source": "https://huggingface.co/api/models/himel7/bias-detector/commits/main",
+    "commits": [
+      {
+        "id": "b79f0150e5a8b77158925f455045035a66e7a438",
+        "date": "2025-06-08T21:48:37.000Z",
+        "title": "github link"
+      },
+      {
+        "id": "03c606993df5750c6411c867e445d2dc0108864a",
+        "date": "2025-06-08T21:47:28.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "f4a5b1428c77a991d9f296216a9e71892a09920e",
+        "date": "2025-06-08T21:46:33.000Z",
+        "title": "Link to Github repo"
+      },
+      {
+        "id": "85833c9e440a5db0d6026abc48ec447f09213504",
+        "date": "2025-06-08T21:45:18.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "87927ad15197471f26d1f888ec9fe55e89b972b3",
+        "date": "2025-06-08T21:37:33.000Z",
+        "title": "Add Github link to model card (#1)"
+      },
+      {
+        "id": "ff1a5854171cb06e84d0aac8dfcd0b692d31a009",
+        "date": "2025-06-04T08:10:16.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "5cf4c0309ed23d2053aa95305e4b410f6d3d0a8a",
+        "date": "2025-05-20T09:09:27.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "928972bc3275e41bd0f7904d34dea4c804a2a59d",
+        "date": "2025-05-05T10:28:19.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "115964bf7aac54feda40d1c5dfcec86d0242d306",
+        "date": "2025-05-05T10:26:05.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "87946575a6716dbc50ba50fbed72ce196c0a9c13",
+        "date": "2025-05-05T10:18:17.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "f3a8b509f9b77e060459cfd6cd7b8305934390be",
+        "date": "2025-05-04T13:42:01.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "ada3161caef7ab8fc28b6e3a56d018f76ab79079",
+        "date": "2025-05-04T13:33:50.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "76b2d2616c1baf36e4f39538172cd0018155c4cb",
+        "date": "2025-05-04T13:31:26.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "15dae380f5fa0ff2d5fe97705642d30f3e36c337",
+        "date": "2025-05-04T13:30:24.000Z",
+        "title": "Updated"
+      },
+      {
+        "id": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+        "date": "2025-05-04T12:26:01.000Z",
+        "title": "Upload tokenizer"
+      },
+      {
+        "id": "790cca2081ecd923fc7cd65c18b217f65c7e3488",
+        "date": "2025-05-04T12:25:58.000Z",
+        "title": "Upload RobertaForSequenceClassification"
+      },
+      {
+        "id": "e2949018ed61f1d414b006d92abc73675e12047c",
+        "date": "2025-05-04T12:25:37.000Z",
+        "title": "initial commit"
+      }
+    ]
+  },
+  "mediabiasgroup/DA-RoBERTa-BABE-FT": {
+    "source": "https://huggingface.co/api/models/mediabiasgroup/DA-RoBERTa-BABE-FT/commits/main",
+    "commits": [
+      {
+        "id": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+        "date": "2025-08-27T03:44:01.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "e5f6482a9bf67e1c0a32a17ec4dfc95b48b5e7b3",
+        "date": "2025-08-27T03:42:23.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "27beb1042031e2a816b004ec343bca7effd65445",
+        "date": "2025-08-27T02:32:55.000Z",
+        "title": "fix the FT model, as it's the smaller non-xlm magpie"
+      },
+      {
+        "id": "897ff8f5f06027fb5794c3e0afa5ea28d684c456",
+        "date": "2025-01-20T00:16:11.000Z",
+        "title": "Adding `safetensors` variant of this model (#2)"
+      },
+      {
+        "id": "45c184e5226ed2b0074db2041e2a13edd00c0806",
+        "date": "2024-09-15T04:00:01.000Z",
+        "title": "Create README.md"
+      },
+      {
+        "id": "3840259d823fa78f2a47d3e381aa4c5c63f4d894",
+        "date": "2024-09-15T02:53:04.000Z",
+        "title": "Delete README.md"
+      },
+      {
+        "id": "7a4b9fc06482b33b996cc36f83812a657c652a76",
+        "date": "2023-09-09T07:03:22.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "1c7cd0aeecaa7f79e63aa91a2ebdc651bfaffb9e",
+        "date": "2022-09-19T03:59:03.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "46daebc253ac027c451608723496be98d0bfd858",
+        "date": "2022-09-18T05:11:03.000Z",
+        "title": "Upload merges.txt"
+      },
+      {
+        "id": "7834ca3380f8cdcae9a615071aed078b09acd8ef",
+        "date": "2022-09-18T05:10:40.000Z",
+        "title": "Upload special_tokens_map.json"
+      },
+      {
+        "id": "85e4aa1878e5e7accc8ffc69cf8b411c4593d711",
+        "date": "2022-09-18T05:10:11.000Z",
+        "title": "Upload tokenizer_config.json"
+      },
+      {
+        "id": "6de2b0315b50c776a212c145b279df0021e50aec",
+        "date": "2022-09-18T05:09:55.000Z",
+        "title": "Upload tokenizer.json"
+      },
+      {
+        "id": "300cb091cbde98cf9b155cc3e0783c4f00bc247c",
+        "date": "2022-09-18T05:09:34.000Z",
+        "title": "Upload vocab.json"
+      },
+      {
+        "id": "a94ab300aa69932ff05412fa23a0d42d7079dfff",
+        "date": "2022-09-18T05:04:08.000Z",
+        "title": "Update README.md"
+      },
+      {
+        "id": "a6a45868445816f7ecf7889e2444fffab09128ae",
+        "date": "2022-09-18T05:01:39.000Z",
+        "title": "Upload config.json"
+      },
+      {
+        "id": "6ff321df770079e7f587e6b42f92b69cc75e368c",
+        "date": "2022-09-18T05:01:23.000Z",
+        "title": "Upload pytorch_model.bin"
+      },
+      {
+        "id": "e32130cd188325677fe1847b3d7ebf269d3228e2",
+        "date": "2022-09-18T04:58:47.000Z",
+        "title": "initial commit"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "generated": "M4E-13",
+  "models": [
+    {
+      "name": "bias-detector",
+      "code": "BD",
+      "architecture": "RobertaForSequenceClassification",
+      "source": "himel7/bias-detector",
+      "citation": "Ghosh et al. (2025)",
+      "revision_evidence": {
+        "validated_against_caches": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+        "historical_experiment_pin": null
+      },
+      "tokenizer": "RoBERTa / bundled with Hub repo",
+      "license": "Apache-2.0",
+      "inference": {"max_length": 256, "biased_class_index": 1},
+      "parity": {"basil_7984_flips": 0, "max_abs_prob": 8e-6},
+      "full_shap_regen": false,
+      "shap_smoke": true
+    },
+    {
+      "name": "DA-RoBERTa-BABE-FT",
+      "code": "DR",
+      "architecture": "RobertaForSequenceClassification",
+      "source": "mediabiasgroup/DA-RoBERTa-BABE-FT",
+      "citation": "Krieger et al. (2022)",
+      "revision_evidence": {
+        "validated_against_caches": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+        "historical_experiment_pin": null
+      },
+      "tokenizer": "RoBERTa",
+      "license": "CC-BY-NC-4.0",
+      "inference": {"max_length": 256, "biased_class_index": 1},
+      "parity": {"basil_7984_flips": 0, "max_abs_prob": 6e-6},
+      "full_shap_regen": false,
+      "shap_smoke": true
+    },
+    {
+      "name": "deberta-base-babe-ft",
+      "code": "Deb",
+      "architecture": "DebertaForSequenceClassification",
+      "source": "models/deberta-base-babe-ft (author-provided recovery)",
+      "base": "microsoft/deberta-base",
+      "citation": "this study fine-tune",
+      "revision_evidence": {
+        "weight_sha256": "03a7899c11310e35586dc1d2046e74ad34dbb6084a2a07a7fe840f9bd8df00c7",
+        "config_sha256": "0a9528369bb4e6b5334edc62d83466ba929ad772c2f9f5456aae48b6ae235a35",
+        "transformers_version_in_config": "5.9.0",
+        "historical_experiment_pin": "matched prediction caches + App G BABE metrics"
+      },
+      "tokenizer": "DebertaTokenizerFast",
+      "id2label": {"0": "Non-biased", "1": "Biased"},
+      "license": "author-owned fine-tune; bundled for ARR review with authorization",
+      "inference": {"max_length": 256, "biased_class_index": 1},
+      "parity": {
+        "basil_7984_flips": 0,
+        "max_abs_prob": 2.64e-6,
+        "babe_test_auprc": 0.948,
+        "babe_test_macro_f1": 0.835,
+        "babe_shap_cache_flips": 0
+      },
+      "full_shap_regen": false,
+      "shap_smoke": true
+    }
+  ]
+}

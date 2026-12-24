@@ -1,0 +1,26 @@
+{
+  "results": {
+    "biasdetector": {
+      "n": 1000,
+      "news_link_groups": 805,
+      "auroc": 0.9324271151513674,
+      "ci95_lo": 0.9169975881786107,
+      "ci95_hi": 0.9462744876557957
+    },
+    "daroberta": {
+      "n": 1000,
+      "news_link_groups": 805,
+      "auroc": 0.9364998235430129,
+      "ci95_lo": 0.9205059758997752,
+      "ci95_hi": 0.950503112711012
+    },
+    "deberta": {
+      "n": 1000,
+      "news_link_groups": 805,
+      "auroc": 0.9279244196187717,
+      "ci95_lo": 0.9111823129450619,
+      "ci95_hi": 0.9430363132313723
+    }
+  },
+  "scope": "Additional descriptive dependence check after the initial AUROC calculation. Exact nonempty news_link groups;missing links get unique row groups. Does not establish article or topic independence across training andtest."
+}

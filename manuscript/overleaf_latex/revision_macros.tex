@@ -1,0 +1,19 @@
+% Put this in your ACL/ARR paper preamble: \input{revision_macros}
+% Yellow, full-width revision notes for author drafts.
+%
+% M4E-5c: do NOT gate on ACL's \ifacl@anonymize. That switch uses `@` in the
+% name and is invisible without \makeatletter; without it, the conditional
+% fails open and yellow TODOs still print under \usepackage[review]{acl}.
+%
+% Default: notes OFF (review / anonymous PDF).
+% Author draft: uncomment \showrevnotestrue below (or after \input).
+\usepackage{xcolor}
+\usepackage{todonotes}
+\newif\ifshowrevnotes
+%\showrevnotestrue
+\newcommand{\revnote}[2]{%
+  \ifshowrevnotes
+    \todo[inline,color=yellow!28,bordercolor=orange!65!black,size=\footnotesize]{%
+      \textbf{#1}\quad #2}%
+  \fi
+}

@@ -1,0 +1,297 @@
+{
+  "bias_present": {
+    "field": "bias_present",
+    "n_paired_complete": 120,
+    "raw_agreement": 0.7333333333333333,
+    "raw_ci95_lo": 0.65,
+    "raw_ci95_hi": 0.8083333333333333,
+    "cohen_kappa": 0.4394160583941607,
+    "labels": [
+      "yes",
+      "no"
+    ],
+    "confusion": [
+      {
+        "row": "yes",
+        "col": "yes",
+        "count": 60
+      },
+      {
+        "row": "yes",
+        "col": "no",
+        "count": 7
+      },
+      {
+        "row": "no",
+        "col": "yes",
+        "count": 25
+      },
+      {
+        "row": "no",
+        "col": "no",
+        "count": 28
+      }
+    ],
+    "missing_handling": "exclude pairs where either annotator has empty label"
+  },
+  "bias_type": {
+    "field": "bias_type",
+    "n_paired_complete": 119,
+    "raw_agreement": 0.4369747899159664,
+    "raw_ci95_lo": 0.3445378151260504,
+    "raw_ci95_hi": 0.5210084033613446,
+    "cohen_kappa": 0.23827266647558998,
+    "labels": [
+      "lexical",
+      "informational",
+      "both",
+      "none"
+    ],
+    "confusion": [
+      {
+        "row": "lexical",
+        "col": "lexical",
+        "count": 14
+      },
+      {
+        "row": "lexical",
+        "col": "informational",
+        "count": 15
+      },
+      {
+        "row": "lexical",
+        "col": "both",
+        "count": 3
+      },
+      {
+        "row": "lexical",
+        "col": "none",
+        "count": 7
+      },
+      {
+        "row": "informational",
+        "col": "lexical",
+        "count": 2
+      },
+      {
+        "row": "informational",
+        "col": "informational",
+        "count": 6
+      },
+      {
+        "row": "informational",
+        "col": "both",
+        "count": 3
+      },
+      {
+        "row": "informational",
+        "col": "none",
+        "count": 0
+      },
+      {
+        "row": "both",
+        "col": "lexical",
+        "count": 6
+      },
+      {
+        "row": "both",
+        "col": "informational",
+        "count": 6
+      },
+      {
+        "row": "both",
+        "col": "both",
+        "count": 4
+      },
+      {
+        "row": "both",
+        "col": "none",
+        "count": 0
+      },
+      {
+        "row": "none",
+        "col": "lexical",
+        "count": 8
+      },
+      {
+        "row": "none",
+        "col": "informational",
+        "count": 12
+      },
+      {
+        "row": "none",
+        "col": "both",
+        "count": 5
+      },
+      {
+        "row": "none",
+        "col": "none",
+        "count": 28
+      }
+    ],
+    "missing_handling": "exclude pairs where either annotator has empty label"
+  },
+  "needs_context": {
+    "field": "needs_context",
+    "n_paired_complete": 27,
+    "raw_agreement": 0.5185185185185185,
+    "raw_ci95_lo": 0.3333333333333333,
+    "raw_ci95_hi": 0.7037037037037037,
+    "cohen_kappa": 0.1986301369863014,
+    "labels": [
+      "yes",
+      "no",
+      "unsure"
+    ],
+    "confusion": [
+      {
+        "row": "yes",
+        "col": "yes",
+        "count": 6
+      },
+      {
+        "row": "yes",
+        "col": "no",
+        "count": 1
+      },
+      {
+        "row": "yes",
+        "col": "unsure",
+        "count": 0
+      },
+      {
+        "row": "no",
+        "col": "yes",
+        "count": 10
+      },
+      {
+        "row": "no",
+        "col": "no",
+        "count": 8
+      },
+      {
+        "row": "no",
+        "col": "unsure",
+        "count": 1
+      },
+      {
+        "row": "unsure",
+        "col": "yes",
+        "count": 1
+      },
+      {
+        "row": "unsure",
+        "col": "no",
+        "count": 0
+      },
+      {
+        "row": "unsure",
+        "col": "unsure",
+        "count": 0
+      }
+    ],
+    "missing_handling": "exclude pairs where either annotator has empty label"
+  },
+  "uncertainty": {
+    "field": "uncertainty",
+    "n_paired_complete": 27,
+    "raw_agreement": 0.5925925925925926,
+    "raw_ci95_lo": 0.4074074074074074,
+    "raw_ci95_hi": 0.7777777777777778,
+    "cohen_kappa": 0.09174311926605488,
+    "labels": [
+      "low",
+      "med",
+      "high"
+    ],
+    "confusion": [
+      {
+        "row": "low",
+        "col": "low",
+        "count": 14
+      },
+      {
+        "row": "low",
+        "col": "med",
+        "count": 3
+      },
+      {
+        "row": "low",
+        "col": "high",
+        "count": 1
+      },
+      {
+        "row": "med",
+        "col": "low",
+        "count": 5
+      },
+      {
+        "row": "med",
+        "col": "med",
+        "count": 2
+      },
+      {
+        "row": "med",
+        "col": "high",
+        "count": 1
+      },
+      {
+        "row": "high",
+        "col": "low",
+        "count": 1
+      },
+      {
+        "row": "high",
+        "col": "med",
+        "count": 0
+      },
+      {
+        "row": "high",
+        "col": "high",
+        "count": 0
+      }
+    ],
+    "missing_handling": "exclude pairs where either annotator lacks low/med/high"
+  },
+  "spans": {
+    "policy": "Both empty \u21d2 F1/IoU=1.0 (agree on no evidence). One empty vs non-empty \u21d2 F1/IoU=0. Included in means.",
+    "char_soft_f1": {
+      "mean": 0.4757576497352983,
+      "ci95_lo": 0.3951438841506459,
+      "ci95_hi": 0.5553414968819756,
+      "n": 120
+    },
+    "char_iou": {
+      "mean": 0.43738740561793177,
+      "ci95_lo": 0.35682705843205287,
+      "ci95_hi": 0.5186509655364167
+    },
+    "token_f1": {
+      "mean": 0.47184787298757885,
+      "ci95_lo": 0.39186957106074755,
+      "ci95_hi": 0.5527678925105396
+    },
+    "both_agree_lexical_span_f1": {
+      "n": 14,
+      "mean_ci": [
+        0.4226225021781288,
+        0.24783451842275372,
+        0.6145867878924145
+      ]
+    },
+    "both_agree_informational_span_f1": {
+      "n": 6,
+      "mean_ci": [
+        0.16666666666666666,
+        0.0,
+        0.5
+      ]
+    }
+  },
+  "missing_value_policy": {
+    "categorical": "complete-case pairs only (exclude empty on either side)",
+    "spans": "Both empty \u21d2 F1/IoU=1.0 (agree on no evidence). One empty vs non-empty \u21d2 F1/IoU=0. Included in means.",
+    "yes_without_spans": "included in presence/type; empty mask in span metrics; excluded from SHAP\u2013human",
+    "nonlocalizable": "documented class; not fused with annA; not treated as span gold"
+  }
+}

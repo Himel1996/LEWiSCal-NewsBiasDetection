@@ -1,0 +1,8 @@
+{
+  "model": "deberta",
+  "n": 1388,
+  "seed": 20261202,
+  "device": "mps",
+  "elapsed_seconds": 26732.64031600952,
+  "max_tokens": 183
+}

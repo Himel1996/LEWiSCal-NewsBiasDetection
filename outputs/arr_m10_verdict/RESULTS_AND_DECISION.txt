@@ -1,0 +1,86 @@
+VERDICT FOLLOW-UP: RESULTS AND DECISION NOTES — 2 DECEMBER 2026
+
+The two principal risks now have direct checks. Fresh source-preserving BASIL explanations retain lexical-evidence alignment and selective cross-model overlap. Matching original probabilities leaves FP-minus-TP intervention contrasts unresolved. A 92-case historical BABE pilot broadly preserves word rankings and attribution magnitudes, with some individual changes. AUROC, multiword evidence removal, seed-to-response variation, and held-out calibration sensitivities are also evaluated. The manuscript and original explanation files remain unchanged.
+
+1. Fresh explanation-set consistency
+
+The original 200 shared BASIL sources contain 137 gold positives: 85 lexical-only, 40 informational-only, and 12 both-type. The fresh lexical-only analysis covers 85 sentences from 53 events for every classifier. It uses exactly the same 20 length-matched random span placements for fresh and historical explanations on the same sources; positions are generated from stable source identifiers. Both versions use the same source-word representation. This separates the attribution change from random-baseline and word-definition changes.
+Fresh absolute attribution mass above the matched random-span baseline (normalized mass; 95% event-bootstrap CI):
+  BD: 0.079 [0.049, 0.108]; Holm correction across three models p=3.52e-06
+  DR: 0.121 [0.089, 0.153]; Holm correction across three models p=4.37e-09
+  Deb: 0.096 [0.061, 0.131]; Holm correction across three models p=3.52e-06
+Fresh-minus-historical excess on exactly matched lexical sources:
+  BD: 0.004 [-0.002, 0.011]; n=85
+  DR: 0.002 [-0.006, 0.010]; n=85
+  Deb: -0.014, descriptive only; n=9
+The BD/DR matched differences are small and their intervals span zero. This supports a source-preserving robustness statement on the tested subset. Historical Deb coverage is only nine matched lexical sources, so its historical-versus-fresh contrast is descriptive. Informational and both-type results are retained in alignment_results.json; they have smaller samples and are secondary. The fresh lexical alignment does not supply a new full-pool estimate for the older 475/467/200-positive populations.
+Retained generator source explicitly constructs the standard SHAP Text Masker in basil_shap_generate.py, analysis.py, and babe_shap_fn.py. This is source-code evidence, not an execution trace for every historical record. The matched fresh check directly addresses the practical concern.
+
+2. Selective overlap under the fresh configuration
+
+On the original 200 sources, top-five sets use source-word positions, lower-case punctuation-stripped types, and an exact vocabulary-conditioned random-set expectation. Median excess Jaccard with 95% event-bootstrap CI:
+  biasdetector__daroberta: 0.265 [0.196, 0.296]
+  biasdetector__deberta: 0.238 [0.193, 0.296]
+  daroberta__deberta: 0.147 [0.121, 0.168]
+BD/DR raw median Jaccard is 0.429. Its paired mean fresh-minus-old excess is -0.004 [-0.018, 0.010].
+All three mean-excess tests survive the declared Holm correction across three models correction. Raw/excess medians are descriptive estimates with their own intervals; the mean tests are not presented as median tests. Fresh word definitions differ from the original stored-word reporting units, so native historical and fresh top-k values should not be equated without this matched representation. The additional 100 TN sources are summarized separately; selective overlap remains positive for all three model pairs.
+
+3. Probability-matched false-positive versus true-positive comparison
+
+Matching uses original biased-class probabilities only: maximum-cardinality, minimal-distance, one-to-one pairing without replacement, with a 0.05 probability caliper. Matching never uses removal responses. The primary endpoint is the drop after masking the two SHAP-ranked words. Positive contrasts mean larger FP drops. Event-bootstrap intervals hold the matched source set fixed.
+Matched FP minus TP probability drop (percentage points; 95% event-bootstrap CI):
+  BD: 4.24 [-5.14, 14.17]; 60 pairs, 60 events; Holm correction across three models p=1
+  DR: -1.88 [-9.92, 6.48]; 60 pairs, 58 events; Holm correction across three models p=1
+  Deb: -1.67 [-15.60, 12.38]; 43 pairs, 52 events; Holm correction across three models p=1
+The data do not establish an FP–TP difference or equivalence. Removal effects remain substantial in both groups at comparable confidence. This is a more defensible presentation than implying that false positives have stronger influential cues. Unmatched contrasts, 0.025/0.1 caliper sensitivities, five confidence bands, and an exploratory probability-plus-word-count regression are supplied. Score balance is good after matching, but FP texts remain shorter; matching is not a general adjustment for linguistic differences. No confidence-aware prospective sample or independent replication was created.
+
+Exploratory attribution-magnitude follow-up:
+On the already fixed probability-matched pairs, an additional exploratory check compares mean absolute word attribution and total L 1 mass. BD retains a per-word difference before length adjustment, while FP texts average 4.15 fewer words and the total-L 1 contrast remains uncertain. Adding original probability and logwordcount to an exploratory event-cluster regression gives FP coefficients for mean absolute attribution: BD 0.0031 [-0.0017, 0.0078]; DR 0.0013 [-0.0024, 0.0049]; Deb 0.0004 [-0.0055, 0.0063]. These intervals include zero. This post-review exploratory extension was added after the primary matching estimates were inspected and retains the same pairs. It supports cautious interpretation of per-word magnitude profiles; it does not establish a causal role for sentence length or equal mechanisms.
+
+4. Historical BABE provenance pilot
+
+The fixed pilot samples 16 TP, 16 FP, and 16 TN records per model, using all 12 DR false positives because fewer than 16 exist. It regenerates 48 BD and 44 DR explanations from the 449 earliest records. All 92 source strings are present in the pinned BABE test release.
+  BD: n=48; label flips=0; max original-probability difference=1.13e-06; median signed word-rank correlation=0.986; mean top 5 positional Jaccard=0.860; median mean absolute attribution ratio(new/old)=1.002.
+  DR: n=44; label flips=0; max original-probability difference=5.42e-06; median signed word-rank correlation=0.975; mean top 5 positional Jaccard=0.799; median mean absolute attribution ratio(new/old)=0.999.
+These results are reassuring for a bounded robustness statement. Some individual rankings change: the minimum top-five Jaccard is 0.25 in both pilots. New versions, source-preserving masking, evaluation budgets, and seeds can all contribute; this is not a version-only causal comparison. It does not identify which old SHAP release was used or make the entire paper uniform.
+Scope correction: the requested version repair concerns only 449 December 2025 BABE records. The 92-case pilot left 357 cases: 189 BD and 168 DR. Later records already have documented SHAP 0.51.0 and do not require regeneration for this task. The earlier 2532-record inventory described a broader, unrequested configuration refresh and is superseded as a task backlog. M 11 has now completed all 357 remaining cases and refreshed the affected BABE summaries. The requested version-repair backlog is zero; see outputs/arr_m 11_dec 2025/RESULTS.txt.
+
+5. Additional feasible analyses
+
+AUROC on full evaluation populations:
+  BD: BABE 0.932 [0.918, 0.946]; BASIL 0.701 [0.682, 0.719].
+  DR: BABE 0.936 [0.921, 0.951]; BASIL 0.717 [0.697, 0.737].
+  Deb: BABE 0.928 [0.913, 0.942]; BASIL 0.672 [0.653, 0.689].
+BABE uses new pinned-model scores on all 1000 test sentences; BASIL uses all 7984 cached source-text scores. The displayed intervals resample BABE sentences and BASIL news events. A separate exact-news-link cluster sensitivity is included for BABE; neither establishes article/topic independence from training. AUROC is calculated from probabilities, not thresholded labels.
+
+Multiword evidence removal:
+All 39 eligible multiword lexical evidence spans from 35 events are tested as contiguous word blocks against 20 random contiguous blocks of equal word count, under both operators. Gold-minus-random target-probability drop (percentage points; 95% event-bootstrap CI):
+  BD: mask 14.53 [8.48, 21.48]; delete 11.98 [5.11, 19.33].
+  DR: mask 15.63 [8.84, 23.04]; delete 13.53 [6.78, 21.01].
+  Deb: mask 13.94 [7.90, 20.39]; delete 14.48 [8.25, 21.08].
+All six primary contrasts survive Holm correction across six tests correction(adjusted p<0.003). This addresses sensitivity to multiword annotated evidence. It does not estimate SHAP with phrases as atomic features or validate grammatical phrase boundaries. Interaction residuals against summed individual-word occlusion are exploratory.
+
+LIME seed-to-response check:
+The previously fixed 32 sources are re-evaluated using all three cached LIME seed rankings: 24 original cases and 8 added TNs. The LIME-minus-SHAP mean remains positive in every model/cohort/operator setting at each seed, including the weakest observed mean advantage ofabout 0.62 pp. The mean advantage varies across seeds, and individual sources can change ranking/winner. This is a descriptive check on a small fixed subset. Seeds are repeated estimates on the same sources. Larger hyperparameter, input, and population robustness remain untested. The useful statement is that word rankings vary while the subset-level removal advantage persists under these seed changes; “LIME is unstable” would overgeneralize.
+
+Calibration sensitivities:
+Using the existing five event folds, we fit a target-validation-only logit intercept and an illustrative prior-odds correction, then evaluate held-out events. ECE values for unchanged/prior-odds/intercept-only scores:
+  BD: 0.142 / 0.155 / 0.138
+  DR: 0.068 / 0.135 / 0.068
+  Deb: 0.143 / 0.167 / 0.116
+The simple prior correction worsens ECE for all three models. Intercept adjustment reduces Deb ECE, with little clear Brier improvement; DR remains the best calibrated of these configurations. These are conditional crossfitted target-adaptation diagnostics, not the original external-transfer result. The prior correction assumes the released BABE training prior applies and that prior shift is an adequate model; those assumptions are unverified. These checks do not prove absence of label shift or isolate architecture from training. Bootstrap uncertainty conditions on the fitted fold calibrators.
+
+6. Corrections to the verdict and remaining work
+
+The proposed wording “LIME and occlusion rank at least as well” is too broad: SHAP outperforms occlusion for DeBERTa at the reported percentage budgets. Prefer: “SHAP rankings pass a removal-sensitivity check; LIME yields larger removal effects, and occlusion comparisons vary by model.” All three methods use perturbations, so removal performance does not identify which explanation is semantically correct.
+The TN target is non-biased-class probability. Its starting value is high, even though biased-class probability is low. A biased-class floor is therefore not a small ceiling for the chosen TN target drop. Keep cohorts separate because their targets and selection differ; do not explain the magnitude gap by the biased-class floor alone. Target-headroom diagnostics are supplied.
+The response letter already documented removal of the catch-all word taxonomy and the union-of-recalls independence interpretation. An updated response draft is supplied. These removal narratives belong in the response letter, not the scientific argument of the paper.
+Feasible text corrections have been prepared without applying them: replace the stale visualisation cross-reference; scope the Partition/500-evaluation setup sentence to fresh analyses; mention deletion and the LIME comparison in the Conclusion; list the genuinely unverified historical fields explicitly. See TEXT_AND_CHECKLIST_TODOS.txt.
+The local ARR worksheet already marks human annotation YES and ethics approval/exemption NO, consistent with the paper. No online submission form was edited. Recruitment/consent documentation and an institutional determination cannot be reconstructed by these computations. Verify the actual records and institutional requirements before the next submission. Do not retroactively label later advice as pre-study approval.
+All 357 remaining December 2025 reruns and affected BABE summaries are complete in M 11. Atomic phrase attribution, prospective confidence-aware or external sampling, larger independent human studies, and a controlled training/backbone comparison remain outside this completed evidence pass. They require a separate study scope or new source records/participants. The version-repair backlog is zero after M 11; later known-version cases are outside the regeneration scope.
+
+Decision implication
+
+The results support a focused revision if you choose to proceed. The strongest additions are the matched fresh-alignment/overlap robustness statement, the confidence-matched FP–TP intervals, and AUROC. The multiword, seed, and calibration checks can remain supplementary. The central claims survive these checks with clearer scope; the confidence comparison should remain an uncertainty statement. These additions strengthen evidential support rather than establish a new attribution method or guarantee acceptance.
+
+No manuscript edit was made. Source IDs, protocols, raw responses, analysis scripts, verification records, and figures are included in the companion results package.

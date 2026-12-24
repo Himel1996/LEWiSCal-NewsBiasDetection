@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-02",
+  "status": "FROZEN_BEFORE_NEW_RESPONSES",
+  "seed": 20261202,
+  "cohort_design": "Original200 fixed IDs retained. Separate100-case simple random sample from eligible shared-TN source population; do not pool into a population-representative estimate.",
+  "original_cases": 200,
+  "new_shared_TN_cases": 100,
+  "new_TN_eligible_population": 5460,
+  "new_TN_events": 64,
+  "eligibility": "BASIL goldnegative and cached probability<0.5 for all3 models;5..62 whitespace words;all3 original tokenizations<=256;exclude original200 IDs. No intervention-effect filtering.",
+  "models": {
+    "biasdetector": {
+      "source": "himel7/bias-detector",
+      "revision": "ff09404d60f2f6f23fbc09a0c489e64062deb18c"
+    },
+    "daroberta": {
+      "source": "mediabiasgroup/DA-RoBERTa-BABE-FT",
+      "revision": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f"
+    },
+    "deberta": {
+      "source": "<REPO_ROOT>/deberta-base-babe-ft",
+      "revision": null
+    }
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "shap": "0.51.0",
+    "lime": "0.2.0.1"
+  },
+  "explanation": "Fresh explanations for all300 inputs/all3 models. SHAP Partition with source-preserving tokenizer Text Masker,max_evals500,batch64. LIME positional text,whitespace features,bowFalse,model mask token,500 samples,kernel_width25,cosine,feature_selection none,default weighted Ridge alpha1. Occlusion:individual word-mask p_biased drop.",
+  "word_features": "Source whitespace-delimited word positions;duplicates remain distinct;SHAP tokens summed by source offsets;all-unmasked reconstruction must equal original.",
+  "interventions": [
+    "mask_token",
+    "word_deletion"
+  ],
+  "deletion": "Remove selected source word characters, retaining all other characters including whitespace. This is a sensitivity intervention and can itself be unnatural.",
+  "rankings": [
+    "SHAP",
+    "LIME",
+    "occlusion",
+    "random",
+    "low_abs_SHAP"
+  ],
+  "random": "10 seeded nested permutations shared across models and interventions for each case;repetitions averaged within case.",
+  "targets": {
+    "original200": "Fixed biased-class probability;rank descending signed biased-class contributions,as in the earlier percentage protocol.",
+    "new_shared_TN100": "Original predicted-class probability (class0 for sharedTNs);rank by support for that class,negative of signed biased-class contributions."
+  },
+  "secondary_target": "Also record both biased-class and predicted-class targets on every case.",
+  "budgets": {
+    "fractions": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "fixed_words": [
+      1,
+      2,
+      3
+    ]
+  },
+  "primary_endpoint": "Per-case average signed target-probability drop at10/20/30percent;subtract comparator AOPC within case.",
+  "primary_families": "Within each of the two declared cohorts:3 models x2 interventions x3 SHAP comparisons(random,LIME,occlusion)=18 tests;Holm across18. Low-absolute and fixed-k results exploratory.",
+  "inference": "10000 news-event cluster percentile bootstrap draws,seed20261202;sentence-weighted paired mean;CR1 cluster t test;cohorts analyzed separately. No independent replication claim.",
+  "stability": "Fixed32-case subset:8 each from original TP,FP,FN strata and8 newTNs;three explanation seeds. Report rank overlap and variation descriptively. Never select by effect.",
+  "integrity": "Original probabilities within0.001 of frozen BASIL predictions,zero class changes;all source and perturbed inputs<=256 tokens;LIME feature positions exactly match source words;SHAP additivity residual<0.001.",
+  "babe": "Fresh,known-runtime reanalysis of all449 older BABE BD/DR records on unchanged source sentences. Preserve original caches. Current pins/source-preserving masker and new seeds define the rerun;do not attribute differences solely to SHAP version or claim recovery of the original unknown version.",
+  "paper": "No manuscript changes in this experiment pass.",
+  "protected_sha256": {
+    "overleaf_latex/robustness_checks.tex": "5265b56fa7d7c60f602caea9eacf1bedd9161001600d64de8df04b73e479be0a",
+    "overleaf_latex/context_examples.tex": "6da148bbb2c86acb359ac49eb68968c3f788839aed1d6cef07c33052b5c60594",
+    "overleaf_latex/percentage_masking_study_alt.tex": "d7e91ab69a8fb8c33e72160fd444e84d1b1da7d43f4bfe5db9fa85da5a2533eb",
+    "overleaf_latex/acl_latex_alt.tex": "f8a0db4a3ec12ee9e4f298fdd91a9f77a1fced830580ef6dd98fa47c54bdda41",
+    "overleaf_latex/reporting_voice_study.tex": "025ab62a5829e0444ee3a5fe5a1e0396d9f1df0375b671e540528598964f68fd",
+    "overleaf_latex/revision_macros.tex": "d5f625afe4cc1bcb2dfe8bf390e3dfe09e12dab0701018037fecfbb5d15b0a8b",
+    "overleaf_latex/study_details.tex": "c98a5200d5863759506c7835e3d06a18c7be2cb497c087ed4884068b10836771",
+    "overleaf_latex/acl_latex.tex": "c77c3a62a0ad629ace98337c8b8bd74f53d0a1be6c4aaeaa4c213668c86fcf8b",
+    "outputs/shap_samples.jsonl": "c9ed5172a21f9eff4a1231d396b913f1f5423294714e5f77a7d6711e10544197",
+    "outputs/shap_samples_daroberta.jsonl": "e10313b1593fabbba4595172b979722fb7db3b978707304c8d41612f336d10de",
+    "outputs/basil_shap/samples_biasdetector.jsonl": "c007c2521599b9e7aac97c88a29c3595187770b719dc150ce335ea0fe19351ef",
+    "outputs/basil_shap/samples_daroberta.jsonl": "eb5dd20ffd469b0933727488b0f99b8f15a3c18bdcf0b3deab839060d190d7eb",
+    "outputs/basil_shap/samples_deberta.jsonl": "1b868ba0d1c9bfe7c5354bd1bf233d6b65810165cf300bff12b3ae78a1b9b261"
+  },
+  "inputs_sha256": "52d9cdcca5bd3b0caa19e6843a3ed991b81158df71d93944188357c07a273e17",
+  "babe_inputs_sha256": "3e93c6710977a3003cfbfc60d9fbdaad0aaa1bc2a57d00022fdcfec970291be7",
+  "stability_ids": [
+    "basil:3db93526-a344-4ea4-8772-3734d0cfdfb1|1|9",
+    "basil:d16050b3-979f-4834-90db-b8823691b87e|2|2",
+    "basil:6f95dcb9-e960-45ac-8c0e-91b85724c909|3|23",
+    "basil:0c78e748-efbf-417c-a8c1-beeb6480147f|2|5",
+    "basil:3ae35b16-7f7f-4a5e-9f24-5ce724106a73|1|29",
+    "basil:aab91277-8d56-4844-a581-45630f873f49|1|24",
+    "basil:47a209b0-fc26-4a0a-a1fe-e4310d1d2419|3|31",
+    "basil:b5eefefb-2a33-45de-abe1-f855c94165f4|2|53",
+    "basil:ed8c136f-8d44-4c83-ad05-0dcfc3a0c54a|1|7",
+    "basil:1f99798f-2b60-4ecb-b5f4-4aa7991e8ace|3|15",
+    "basil:13792511-5142-449f-8d3e-d77d790f65ec|2|18",
+    "basil:2b95d2cf-e979-4f9c-ae27-9a5370934f23|3|17",
+    "basil:47a209b0-fc26-4a0a-a1fe-e4310d1d2419|1|16",
+    "basil:472158a1-4e39-4214-8397-904e66f2b4c5|3|19",
+    "basil:eb17fa36-89f2-4d0b-8133-7bb4682228e1|1|7",
+    "basil:1e41e98b-9ac1-441d-b2c2-19d8f730c74a|2|38",
+    "basil:eadabee7-3db9-43c4-a485-3e8b1882cd3c|2|0",
+    "basil:8abec8d9-50a2-480e-969a-157f94954f4d|3|11",
+    "basil:005a2961-0c2e-4575-8eec-770ba52a08e0|1|5",
+    "basil:70c75d68-bf65-46a6-a822-15c23d77a275|1|2",
+    "basil:1bb79cc1-5d69-4136-a23d-6dbd300cbf25|1|19",
+    "basil:2ec04201-2016-4227-baf7-ba8289058203|1|7",
+    "basil:2a3fde8a-082a-4d8f-9567-f7e8366c0200|1|10",
+    "basil:1bb79cc1-5d69-4136-a23d-6dbd300cbf25|2|0",
+    "basil:01c59743-7082-44fc-8414-3c04126f470f|1|7",
+    "basil:d16050b3-979f-4834-90db-b8823691b87e|1|24",
+    "basil:76810849-0335-4ad3-9eaf-f0d9c5baceb6|2|29",
+    "basil:b764f81f-6d08-4d7c-b1a8-8961bed0a455|1|10",
+    "basil:01c59743-7082-44fc-8414-3c04126f470f|2|9",
+    "basil:c6a0e65c-4f8b-41de-8200-cd700f683c64|2|13",
+    "basil:74708dbf-5dfc-4c66-8419-d7dbc00e4a06|3|4",
+    "basil:84b3c118-50d2-45a5-a91f-7ed95b5d0143|2|35"
+  ],
+  "stability_seeds": [
+    20261202,
+    20261203,
+    20261204
+  ]
+}

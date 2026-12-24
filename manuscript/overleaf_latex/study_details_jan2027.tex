@@ -1,0 +1,144 @@
+\section{Outcome Alignment and Calibration Details}
+\label{app:calibration_details}
+\label{app:outcome_details}
+Full-population gold-alignment contrasts (all $1{,}623$ BASIL gold positives) and BASIL calibration intervals use $2{,}000$ resamples of the $100$ BASIL event IDs; BABE calibration intervals use $2{,}000$ sentence resamples. Table~\ref{tab:outcome_alignment} reports TP-minus-FN excess $|$SHAP$|$ at both $t{=}0.5$ and validation-tuned thresholds ($0.05/0.19/0.04$), alongside the threshold-free Spearman $\rho$ against $\mathrm{logit}\,P(\text{biased})$. Comparing signed gold-span SHAP against the $20$ length-matched random spans per sentence across all lexical(+both) misses at $t{=}0.5$ ($n{=}262/282/331$ for BD/DR/Deb): $45.4\%$, $48.6\%$, and $48.6\%$ assign $\ge +0.05$ to gold spans vs.\ only $8.5\%$, $11.7\%$, and $11.5\%$ for random spans (paired event-clustered excess $+36.9$ $[+30.7,+43.0]$, $+36.9$ $[+30.8,+42.9]$, and $+37.1$ $[+32.1,+42.3]$ pp; all CR1 $p<0.001$; $>0$: $66.8/87.6/73.7\%$ vs.\ $23.5/39.5/26.8\%$), showing that nearly half of lexical misses assign positive SHAP to the gold cue, yet the score stays below $0.5$. For comparison, lexical(+both) TPs ($n{=}187/167/118$) reach $\ge +0.05$ on $87.2\%$, $91.0\%$, and $94.1\%$ vs.\ $35.0\%$, $40.7\%$, and $39.6\%$ for random spans (paired excess $+50.4$ to $+54.5$ pp, all $p<0.001$), and validation-threshold FNs ($n{=}104/161/116$) remain well above random ($19.2/27.3/24.1\%$ vs.\ $3.3/5.3/3.2\%$, all $p<0.001$).
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrlrl@{}}
+\toprule
+Mod. & Stratum & $t{=}0.5$ ($n_{\mathrm{TP}}/n_{\mathrm{FN}}$) & TP$-$FN ($t{=}0.5$) [95\% CI] & $t_{\mathrm{val}}$ ($n_{\mathrm{TP}}/n_{\mathrm{FN}}$) & TP$-$FN ($t_{\mathrm{val}}$) [95\% CI] \\
+\midrule
+BD  & Lex.\ ($405$)      & 164/241 & $+0.111$ $[+0.087,+0.136]$ & 308/97  & $+0.099$ $[+0.079,+0.120]$ \\
+BD  & Inf.\ ($1{,}174$)  & 326/848 & $+0.028$ $[+0.013,+0.043]$ & 704/470 & $+0.002$ $[-0.008,+0.012]$ \\
+DR  & Lex.\ ($405$)      & 142/263 & $+0.150$ $[+0.123,+0.176]$ & 256/149 & $+0.143$ $[+0.122,+0.164]$ \\
+DR  & Inf.\ ($1{,}174$)  & 274/900 & $+0.065$ $[+0.043,+0.087]$ & 650/524 & $+0.048$ $[+0.032,+0.063]$ \\
+Deb & Lex.\ ($405$)      & 101/304 & $+0.163$ $[+0.119,+0.208]$ & 296/109 & $+0.127$ $[+0.103,+0.153]$ \\
+Deb & Inf.\ ($1{,}174$)  & 218/956 & $+0.039$ $[+0.021,+0.057]$ & 673/501 & $-0.003$ $[-0.014,+0.009]$ \\
+\bottomrule
+\end{tabular}
+\caption{Full-population BASIL TP-minus-FN excess $|$SHAP$|$ mass at fixed $t{=}0.5$ and validation-tuned thresholds ($t_{\mathrm{val}}{=}0.05/0.19/0.04$ for BD/DR/Deb; event-clustered 95\% CIs). Threshold-free Spearman $\rho$ with $\mathrm{logit}\,P(\text{biased})$ on all $449$ lexical(+both) positives: BD $+0.516$ $[.430,.601]$, DR $+0.575$ $[.500,.639]$, Deb $+0.529$ $[.447,.610]$ (all CR1 $p<0.001$).}
+\label{tab:outcome_alignment}
+\end{table*}
+
+\input{masking_outcome_table_alt}
+
+\paragraph{In-domain (BABE), cross-corpus (BASIL), and lexical(+both) BASIL calibration.}
+Positive-class ECE \cite{guo2017calibration} places each probability $p$ into bin $\lfloor 10p\rfloor$ (with $p{=}1$ in the final bin); Brier score \cite{brier1950verification} measures mean squared probability error, and Brier Skill Score ($\mathrm{BSS}{=}1-\mathrm{Brier}/\mathrm{Brier}_{\text{const}}$) compares against always predicting corpus prevalence ($\mathrm{Brier}_{\text{const}}{=}0.2465$ on BABE; $0.1620$ on full BASIL). Tables~\ref{tab:calibration}--\ref{tab:ece_bins} summarize unmodified probabilities on both corpora. On in-domain BABE ($55.9\%$ prevalence), all three models under-predict prevalence (mean $p{=}0.495$ BD, $0.436$ DR, $0.472$ Deb); DR under-predicts most strongly, yielding higher ECE ($0.123$ vs.\ BD $0.083$, ECE DR$-$BD $+0.040$ $[+0.016,+0.054]$, and Deb $0.094$, BD$-$Deb $-0.011$ $[-0.027,+0.007]$ non-significant), whereas BSS is strong across all three ($+0.526$ BD, $+0.505$ DR, $+0.491$ Deb; DR sits between BD and Deb). On full cross-corpus BASIL ($20.3\%$ prevalence), BD and Deb output sharply polarized probabilities at \emph{both} ends: $71.0\%$ of BD predictions ($n{=}5{,}670$, mean $p{=}0.029$, observed rate $0.137$) and $78.7\%$ of Deb predictions ($n{=}6{,}282$, mean $p{=}0.035$, observed $0.158$) fall into $[0,0.1)$, accounting for $54\%$ ($0.077$) and $68\%$ ($0.097$) of their total ECE ($0.142$ and $0.143$) alongside high-bin over-confidence ($0.053$ and $0.033$ from bins $\ge 0.5$), yielding \emph{negative} skill (BSS $= -0.097, -0.102$). DR places fewer items in $[0,0.1)$ ($47.7\%$, mean $p{=}0.053$, observed $0.104$) and achieves positive skill (BSS $= +0.041$, ECE $0.068$), stable across $5/10/15/20$ bins. Five-fold Platt scaling brings all three models to positive skill (BSS $= +0.091, +0.104, +0.062$; ECE $0.011$--$0.017$).
+
+Restricting BASIL positives to the $449$ lexical(+both) sentences plus all $6{,}361$ negatives ($n{=}6{,}810$, prevalence $6.59\%$, trivial always-biased F1 $0.124$) tests calibration on the bias type BABE targets (Table~\ref{tab:lex_calibration}). All three models improve in ranking (AUROC $0.749$--$0.779$, F1 $0.250$--$0.310$), yet all three raw models have severely negative skill (BSS $= -0.657$ BD, $-0.446$ DR, $-0.412$ Deb) and raw ECE ordering reverses again (Deb $0.059 <$ BD $0.090 <$ DR $0.115$) because DR's higher mean probability over-predicts the $6.6\%$ lexical base rate. Five-fold Platt scaling again lowers all ECEs to $\le 0.006$ and restores positive skill ($+0.079, +0.087, +0.052$).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mod. & F1 & AUROC & ECE & BSS & Pl.\ ECE & Pl.\ BSS \\
+\midrule
+BD & .304 & .779 & .090 & $-0.657$ & .005 & $+0.079$ \\
+DR & .310 & .755 & .115 & $-0.446$ & .004 & $+0.087$ \\
+Deb & .250 & .749 & .059 & $-0.412$ & .006 & $+0.052$ \\
+\bottomrule
+\end{tabular}
+\caption{Lexical(+both) BASIL classification and calibration ($449$ positives $+ 6{,}361$ negatives; prevalence $6.59\%$; trivial always-biased F1 $0.124$; $5$-fold event-separated Platt scaling).}
+\label{tab:lex_calibration}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Corp. & Mod. & $\bar{p}$ & ECE [95\% CI] & Brier [95\% CI] \\
+\midrule
+BABE & BD & .495 & $.083$ $[.068,.107]$ & $.117$ $[.100,.133]$ \\
+BABE & DR & .436 & $.123$ $[.102,.144]$ & $.122$ $[.107,.137]$ \\
+BABE & Deb & .472 & $.094$ $[.077,.119]$ & $.125$ $[.109,.142]$ \\
+\midrule
+BASIL & BD & .173 & $.142$ $[.129,.155]$ & $.178$ $[.165,.190]$ \\
+BASIL & DR & .202 & $.068$ $[.058,.082]$ & $.155$ $[.145,.166]$ \\
+BASIL & Deb & .132 & $.143$ $[.130,.157]$ & $.178$ $[.165,.192]$ \\
+\bottomrule
+\end{tabular}
+\caption{Unmodified probability calibration on BABE test ($n{=}1{,}000$; prevalence $0.559$) and full BASIL ($n{=}7{,}984$; prevalence $0.203$). Lower ECE and Brier are better.}
+\label{tab:calibration}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Corpus & Pair & Metric & Difference [95\% CI] \\
+\midrule
+BABE & DR$-$BD & ECE & $+0.040$ $[+0.016,+0.054]$ \\
+BABE & DR$-$Deb & ECE & $+0.029$ $[+0.009,+0.042]$ \\
+BABE & BD$-$Deb & ECE & $-0.011$ $[-0.027,+0.007]$ \\
+\midrule
+BASIL & DR$-$BD & ECE & $-0.073$ $[-0.080,-0.065]$ \\
+BASIL & DR$-$BD & Brier & $-0.022$ $[-0.027,-0.018]$ \\
+BASIL & DR$-$Deb & ECE & $-0.075$ $[-0.083,-0.065]$ \\
+BASIL & DR$-$Deb & Brier & $-0.023$ $[-0.029,-0.018]$ \\
+BASIL & BD$-$Deb & ECE & $-0.001$ $[-0.010,+0.006]$ \\
+BASIL & BD$-$Deb & Brier & $-0.001$ $[-0.006,+0.004]$ \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap calibration contrasts on BABE and BASIL. Negative differences favor the first model.}
+\label{tab:calibration_pairs}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & 5 bins & 10 bins & 15 bins & 20 bins \\
+\midrule
+BD & 0.140 & 0.142 & 0.142 & 0.142 \\
+DR & 0.068 & 0.068 & 0.069 & 0.069 \\
+Deb & 0.143 & 0.143 & 0.143 & 0.144 \\
+\bottomrule
+\end{tabular}
+\caption{BASIL positive-class ECE under alternative equal-width bin counts.}
+\label{tab:ece_bins}
+\end{table}
+
+\paragraph{Event-separated threshold selection.}
+As a secondary target-adaptation check, we partition the $100$ BASIL events into five shuffled folds (seed~$7$). For each model and fold, the threshold maximizing positive-class F1 on the $80$ training events is selected from $\{0.01,\ldots,0.99\}$ and applied to the $20$ held-out events (Table~\ref{tab:validation_thresholds}). Within the $371$ BASIL sentences explained by both BD and DR, shared FP and FN subsets at model-specific thresholds have $n{=}113$ and $n{=}44$ and median Jaccard@$5$ excess $0.265$ and $0.185$ over the exact conditional null, showing that selective overlap persists beyond the fixed $t{=}0.5$ threshold.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Selected $t$ & Fixed F1 & Held-out F1 \\
+\midrule
+BD & 0.05 & 0.376 & 0.441 \\
+DR & 0.19 & 0.349 & 0.446 \\
+Deb & 0.04 & 0.288 & 0.410 \\
+\bottomrule
+\end{tabular}
+\caption{Threshold sensitivity with event-separated validation on BASIL (selected $t$ is identical across all five folds for each model).}
+\label{tab:validation_thresholds}
+\end{table}
+
+\paragraph{Multi-seed DeBERTa-base replication.}
+To verify that Deb's polarized cross-corpus miscalibration is not a single-seed artifact, we train two additional \texttt{microsoft/deberta-base} seeds ($123$ and $2027$) on the identical stratified $2{,}808/313$ BABE train/validation split using the exact seed-$42$ hyperparameters ($\mathrm{lr}{=}2{\times}10^{-5}$, batch size~$16$, $3$ epochs, best epoch by validation macro-F1). Table~\ref{tab:deberta_multiseed} shows consistent behavior across all three seeds: strong in-domain BABE ranking and skill (AUROC $0.928$--$0.930$, BSS $+0.478$ to $+0.508$), severe cross-corpus BASIL polarization ($78.7$--$82.5\%$ of predictions in $[0,0.1)$, raw ECE $0.143$--$0.181$, negative raw BSS $-0.102$ to $-0.202$---stronger when validation selects epoch~$3$), and reliable recovery under $5$-fold event-separated Platt scaling (ECE $0.005$--$0.015$, BSS $+0.062$ to $+0.068$).
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{BABE Test ($n{=}1{,}000$)} & \multicolumn{6}{c}{Full BASIL ($n{=}7{,}984$, prev.\ $20.3\%$)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-11}
+Seed & Ep. & Pos.\ F1 & AUROC & ECE/BSS & Pos.\ F1 & AUROC & $[0,0.1)$ & Raw ECE & Raw BSS & Platt ECE/BSS \\
+\midrule
+42 (main) & 2 & 0.836 & 0.928 & 0.094/$+0.491$ & 0.288 & 0.672 & 78.7\% & 0.143 & $-0.102$ & 0.015/$+0.062$ \\
+123       & 3 & 0.859 & 0.929 & 0.103/$+0.508$ & 0.335 & 0.659 & 79.3\% & 0.177 & $-0.201$ & 0.005/$+0.068$ \\
+2027      & 3 & 0.854 & 0.930 & 0.116/$+0.478$ & 0.330 & 0.670 & 82.5\% & 0.181 & $-0.202$ & 0.008/$+0.068$ \\
+\bottomrule
+\end{tabular}
+\caption{Multi-seed \texttt{DeBERTa-base} replication on the identical BABE train/validation split ($2{,}808/313$). All three seeds exhibit strong in-domain BABE performance, polarized cross-corpus BASIL predictions with negative raw Brier skill, and clean recovery under $5$-fold event-separated Platt scaling.}
+\label{tab:deberta_multiseed}
+\end{table*}

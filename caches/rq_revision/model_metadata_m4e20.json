@@ -1,0 +1,132 @@
+[
+  {
+    "model_id": "himel7/bias-detector",
+    "reproduction_revision": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+    "config_url": "https://huggingface.co/himel7/bias-detector/resolve/ff09404d60f2f6f23fbc09a0c489e64062deb18c/config.json",
+    "config": {
+      "_name_or_path": "./roberta-babe",
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 0,
+      "classifier_dropout": null,
+      "eos_token_id": 2,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "layer_norm_eps": 1e-05,
+      "max_position_embeddings": 514,
+      "model_type": "roberta",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 1,
+      "position_embedding_type": "absolute",
+      "problem_type": "single_label_classification",
+      "torch_dtype": "float32",
+      "transformers_version": "4.49.0",
+      "type_vocab_size": 1,
+      "use_cache": true,
+      "vocab_size": 50265
+    },
+    "hub_tensor_inventory": {
+      "parameters": {
+        "F32": 124647170
+      },
+      "total": 124647170
+    },
+    "note": "Integer tensor entries are buffers, not learned model parameters. Reproduction revision is not asserted as historical explanation-generation revision."
+  },
+  {
+    "model_id": "mediabiasgroup/DA-RoBERTa-BABE-FT",
+    "reproduction_revision": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+    "config_url": "https://huggingface.co/mediabiasgroup/DA-RoBERTa-BABE-FT/resolve/a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f/config.json",
+    "config": {
+      "_name_or_path": "roberta-base",
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 0,
+      "classifier_dropout": null,
+      "eos_token_id": 2,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "layer_norm_eps": 1e-05,
+      "max_position_embeddings": 514,
+      "model_type": "roberta",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 1,
+      "position_embedding_type": "absolute",
+      "problem_type": "single_label_classification",
+      "torch_dtype": "float32",
+      "transformers_version": "4.22.1",
+      "type_vocab_size": 1,
+      "use_cache": true,
+      "vocab_size": 50265
+    },
+    "hub_tensor_inventory": {
+      "parameters": {
+        "I64": 514,
+        "F32": 124647170
+      },
+      "total": 124647684
+    },
+    "note": "Integer tensor entries are buffers, not learned model parameters. Reproduction revision is not asserted as historical explanation-generation revision."
+  },
+  {
+    "model_id": "microsoft/deberta-base",
+    "fine_tuned_checkpoint": "deberta-base-babe-ft",
+    "checkpoint_parameter_count": 139193858,
+    "config": {
+      "architectures": [
+        "DebertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 1,
+      "dtype": "float32",
+      "eos_token_id": 2,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "id2label": {
+        "0": "Non-biased",
+        "1": "Biased"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "label2id": {
+        "Biased": 1,
+        "Non-biased": 0
+      },
+      "layer_norm_eps": 1e-07,
+      "legacy": true,
+      "max_position_embeddings": 512,
+      "max_relative_positions": -1,
+      "model_type": "deberta",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "pooler_dropout": 0.0,
+      "pooler_hidden_act": "gelu",
+      "pooler_hidden_size": 768,
+      "pos_att_type": [
+        "c2p",
+        "p2c"
+      ],
+      "position_biased_input": false,
+      "relative_attention": true,
+      "tie_word_embeddings": true,
+      "transformers_version": "5.9.0",
+      "type_vocab_size": 0,
+      "use_cache": false,
+      "vocab_size": 50265
+    }
+  }
+]

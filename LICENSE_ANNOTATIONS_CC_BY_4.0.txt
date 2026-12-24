@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+The newly collected de-identified human bias annotations (annA, annB) and
+reporting-voice rewrite stimuli produced in this study are licensed under
+the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This license covers only original human annotations and rewrite stimuli
+authored for this study. Underlying news sentences originate from BASIL
+and remain subject to their upstream source terms.

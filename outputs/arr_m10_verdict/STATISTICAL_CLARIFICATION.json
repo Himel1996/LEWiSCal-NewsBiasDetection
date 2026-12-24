@@ -1,0 +1,7 @@
+{
+  "before_followup_estimates": true,
+  "Jaccard": "Report raw and excess medians with event-bootstrap intervals. Formal Holm3 tests concern the mean per-source excess using the declared event-cluster t test;do not apply a mean test to a median estimand.",
+  "confidence_regression": "Exploratory adjusted OLS uses indicatorFP,original probability,and logsource-wordcount with event-cluster CR1 standard errors. Primary inference remains the prespecified matched-sample contrast.",
+  "calibration": "Crossfit diagnostic fits target-validation labels only,with intercept bounded[-10,10];unchanged score evaluation remains the main cross-corpus result. No causal label-shift or architecture conclusion.",
+  "no_manuscript_changes": true
+}

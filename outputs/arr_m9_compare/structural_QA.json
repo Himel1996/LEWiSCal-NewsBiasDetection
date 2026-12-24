@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "real_smoke_cases": 2,
+  "class0_support_direction_correct": true,
+  "source_position_integrity": true,
+  "no_global_word_replacement": true,
+  "occlusion_single_word_objective_verified": true,
+  "collector_readonly_test_passed": true
+}

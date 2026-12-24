@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "completed_models_verified": [
+    "biasdetector",
+    "daroberta",
+    "deberta"
+  ],
+  "full_run_complete": true,
+  "unique_source_texts": 300,
+  "source_edits_and_class_targets_verified": true,
+  "prediction_rows_per_model": 50400,
+  "original_cache_and_manuscript_hashes_unchanged": true
+}

@@ -1,0 +1,11 @@
+# Large DeBERTa checkpoint (>100 MB GitHub standard limit); see models/deberta-base-babe-ft/README.md
+models/deberta-base-babe-ft/model.safetensors
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out

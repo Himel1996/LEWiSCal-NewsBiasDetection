@@ -1,0 +1,71 @@
+{
+  "seed": 7,
+  "n_boot": 2000,
+  "n_basil_joined": 7984,
+  "auprc": {
+    "csv_auprc": 0.3914915550474646,
+    "recomputed_auprc": 0.39149170207487854,
+    "n": 7984,
+    "pos": 1623,
+    "baseline_csv": 0.2032815631262525,
+    "baseline_recomputed": 0.2032815631262525,
+    "n_csv": 7984,
+    "pos_csv": 1623,
+    "round_3dp_python": 0.391,
+    "round_3dp_half_up_manual": 0.391,
+    "main_paper_reports": 0.391,
+    "appendix_reports": 0.392,
+    "explanation": "Source CSV value 0.3914915550474646. Python round(...,3)=0.391; half-up to 3dp=0.391. Main text 0.391 matches Python round to 3 d.p. Appendix Full row 0.392 is inconsistent rounding (half-up from ~0.3915). Canonical 3 d.p. display: 0.391.",
+    "abs_diff_csv_recompute": 1.4702741396588337e-07,
+    "match_csv_recompute_1e-6": true
+  },
+  "rq4_safeguard": {
+    "paper_jac5": 0.429,
+    "paper_excess5": 0.235,
+    "median_obs": 0.42857142857142855,
+    "median_exp": 0.13099206349206333,
+    "median_excess_per_sentence": 0.235,
+    "wrong_marginal_diff": 0.2975793650793652,
+    "paper_uses_median_of_excesses": true,
+    "note": "Paper Exc@5 must equal median(obs-exp), NOT median(obs)-median(exp)."
+  },
+  "threshold_shared_at_0.5": {
+    "threshold": 0.5,
+    "shared_FP": 314,
+    "shared_FN": 1032,
+    "shared_TP": 363,
+    "shared_TN": 5619,
+    "bd_FP": 594,
+    "dr_FP": 462,
+    "bd_FN": 1110,
+    "dr_FN": 1182,
+    "pct_bd_fp_shared": 52.861952861952865,
+    "pct_dr_fp_shared": 67.96536796536796
+  },
+  "threshold_shared_at_0.3": {
+    "threshold": 0.3,
+    "shared_FP": 551,
+    "shared_FN": 850,
+    "shared_TP": 512,
+    "shared_TN": 5232,
+    "bd_FP": 813,
+    "dr_FP": 867,
+    "bd_FN": 1007,
+    "dr_FN": 954,
+    "pct_bd_fp_shared": 67.77367773677737,
+    "pct_dr_fp_shared": 63.55247981545559
+  },
+  "threshold_shared_at_0.6": {
+    "threshold": 0.6,
+    "shared_FP": 235,
+    "shared_FN": 1085,
+    "shared_TP": 307,
+    "shared_TN": 5737,
+    "bd_FP": 512,
+    "dr_FP": 347,
+    "bd_FN": 1162,
+    "dr_FN": 1239,
+    "pct_bd_fp_shared": 45.8984375,
+    "pct_dr_fp_shared": 67.72334293948127
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "device": "mps",
+  "torch": "2.8.0",
+  "n_cases": 55,
+  "n_events": 38,
+  "models": {
+    "biasdetector": {
+      "source": "himel7/bias-detector",
+      "revision": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+      "positive_label_index": 1,
+      "id2label": {
+        "0": "LABEL_0",
+        "1": "LABEL_1"
+      },
+      "original_max_difference": 1.6296005248550571e-06,
+      "original_mean_difference": 4.359141306414667e-07,
+      "original_label_flips": 0,
+      "max_untruncated_tokens": 83,
+      "n_predictions": 220
+    },
+    "daroberta": {
+      "source": "mediabiasgroup/DA-RoBERTa-BABE-FT",
+      "revision": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+      "positive_label_index": 1,
+      "id2label": {
+        "0": "LABEL_0",
+        "1": "LABEL_1"
+      },
+      "original_max_difference": 9.530944824476251e-07,
+      "original_mean_difference": 3.015402186937945e-07,
+      "original_label_flips": 0,
+      "max_untruncated_tokens": 83,
+      "n_predictions": 220
+    },
+    "deberta": {
+      "source": "<REPO_ROOT>/deberta-base-babe-ft",
+      "revision": null,
+      "positive_label_index": 1,
+      "id2label": {
+        "0": "Non-biased",
+        "1": "Biased"
+      },
+      "original_max_difference": 1.174816131599421e-06,
+      "original_mean_difference": 3.559088316855293e-07,
+      "original_label_flips": 0,
+      "max_untruncated_tokens": 83,
+      "n_predictions": 220
+    }
+  },
+  "cohort_sha256": "9f1b6f7206fbce4a789008a7eaca7e42c58282d96d28ac69eccf9e7a52328086",
+  "prediction_rows": 660,
+  "predictions_sha256": "750fe38d93225d0ae543a9a47686d5e9f7fc93aa339ea96967288ff5ae276318",
+  "status": "FULL FIXED COHORT INFERENCE COMPLETE; NO MANUSCRIPT CHANGES"
+}

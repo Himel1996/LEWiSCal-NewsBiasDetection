@@ -1,0 +1,576 @@
+{
+  "analysis3_and_5": {
+    "full_basil": {
+      "prevalence": 0.2032815631262525,
+      "no_skill_brier": 0.16195816921919992,
+      "always_biased_f1": 0.3378786301655043,
+      "BD": {
+        "raw": {
+          "ece": 0.14177275313126253,
+          "brier": 0.17768919812075637,
+          "bss": -0.0971301971206251,
+          "mean_prob": 0.1732442749248497,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "temp": {
+          "ece": 0.07018647547134658,
+          "brier": 0.15794998780391947,
+          "bss": 0.024748250950253903,
+          "mean_prob": 0.2734680385975991,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "platt": {
+          "ece": 0.011430375502501585,
+          "brier": 0.1472023195006696,
+          "bss": 0.0911090177770486,
+          "mean_prob": 0.2033244745102038,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        }
+      },
+      "DR": {
+        "raw": {
+          "ece": 0.06834710884268537,
+          "brier": 0.15527936047723634,
+          "bss": 0.041237862678752846,
+          "mean_prob": 0.20177957327154306,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "temp": {
+          "ece": 0.050633354043878046,
+          "brier": 0.15116404166158573,
+          "bss": 0.06664762641892452,
+          "mean_prob": 0.25391491717013054,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "platt": {
+          "ece": 0.017296134693164496,
+          "brier": 0.1451208569658746,
+          "bss": 0.10396087047969227,
+          "mean_prob": 0.20358545216869786,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        }
+      },
+      "Deb": {
+        "raw": {
+          "ece": 0.1430876004509018,
+          "brier": 0.1784629933913745,
+          "bss": -0.10190794482145793,
+          "mean_prob": 0.1318454614228457,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "temp": {
+          "ece": 0.04878084105854801,
+          "brier": 0.1579854630196591,
+          "bss": 0.024529211577861365,
+          "mean_prob": 0.24702333683562427,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        },
+        "platt": {
+          "ece": 0.014714717542631707,
+          "brier": 0.15189700135657644,
+          "bss": 0.06212201527794714,
+          "mean_prob": 0.20327847817859382,
+          "prev": 0.2032815631262525,
+          "brier_const": 0.16195816921919992
+        }
+      }
+    },
+    "babe": {
+      "BD": {
+        "ece": 0.08335492407158017,
+        "brier": 0.11685968637590124,
+        "bss": 0.525960731724933,
+        "mean_prob": 0.49523430455848577,
+        "prev": 0.559,
+        "brier_const": 0.246519
+      },
+      "DR": {
+        "ece": 0.12328751723840833,
+        "brier": 0.1220058052839183,
+        "bss": 0.5050855906282343,
+        "mean_prob": 0.4357124827615917,
+        "prev": 0.559,
+        "brier_const": 0.246519
+      },
+      "Deb": {
+        "ece": 0.09385749997384848,
+        "brier": 0.12544232959024854,
+        "bss": 0.49114539005006286,
+        "mean_prob": 0.47227824221365156,
+        "prev": 0.559,
+        "brier_const": 0.246519
+      }
+    },
+    "lexical_only_basil": {
+      "n": 6810,
+      "n_pos": 449,
+      "prevalence": 0.0659324522760646,
+      "always_biased_f1": 0.12370849979335995,
+      "BD": {
+        "f1": 0.3040650406504065,
+        "auprc": 0.2205591225720101,
+        "auroc": 0.779027369245146,
+        "raw": {
+          "ece": 0.08985292437591777,
+          "brier": 0.10202660204418283,
+          "bss": -0.6566696272634458,
+          "mean_prob": 0.15038571938325992,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        },
+        "platt": {
+          "ece": 0.005392569602200198,
+          "brier": 0.05672629751605925,
+          "bss": 0.0788996959707784,
+          "mean_prob": 0.065920076296564,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        }
+      },
+      "DR": {
+        "f1": 0.3098330241187384,
+        "auprc": 0.2398805488674357,
+        "auroc": 0.7552182372468084,
+        "raw": {
+          "ece": 0.11494430469897209,
+          "brier": 0.08908205208660484,
+          "bss": -0.4464808889966647,
+          "mean_prob": 0.18087675697503672,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        },
+        "platt": {
+          "ece": 0.004319687131976217,
+          "brier": 0.056237238027339556,
+          "bss": 0.08684086018338288,
+          "mean_prob": 0.0659911827882082,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        }
+      },
+      "Deb": {
+        "f1": 0.24973544973544973,
+        "auprc": 0.19591254700738966,
+        "auroc": 0.7488460618699208,
+        "raw": {
+          "ece": 0.05929879750367108,
+          "brier": 0.08692923176992996,
+          "bss": -0.41152420162167536,
+          "mean_prob": 0.11645924449339207,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        },
+        "platt": {
+          "ece": 0.0058954685695591655,
+          "brier": 0.05838819659734978,
+          "bss": 0.05191440315117868,
+          "mean_prob": 0.06582503549005006,
+          "prev": 0.0659324522760646,
+          "brier_const": 0.06158536401292907
+        }
+      }
+    },
+    "paired_basil_ranking": {
+      "DR-BD": {
+        "auprc_diff": 0.020597526493549456,
+        "auprc_ci95": [
+          0.004130099758640879,
+          0.03661468467523542
+        ],
+        "auroc_diff": 0.01584236116902693,
+        "auroc_ci95": [
+          0.005348974878857291,
+          0.0257686070973551
+        ]
+      },
+      "DR-Deb": {
+        "auprc_diff": 0.048109576556883804,
+        "auprc_ci95": [
+          0.02935982755728917,
+          0.06636004073758174
+        ],
+        "auroc_diff": 0.04557660993134083,
+        "auroc_ci95": [
+          0.03192419899331447,
+          0.05900277050723499
+        ]
+      },
+      "BD-Deb": {
+        "auprc_diff": 0.027512050063334348,
+        "auprc_ci95": [
+          0.015029663124682466,
+          0.04005772235934444
+        ],
+        "auroc_diff": 0.029734248762313897,
+        "auroc_ci95": [
+          0.01912073012168014,
+          0.03986502132497954
+        ]
+      }
+    }
+  },
+  "analysis6_probe": {
+    "adj_files": [
+      "cohort_amendment_before_new_scores.json",
+      "predictions.csv",
+      "inference_audit.json",
+      "RESULTS_AND_NEXT_STEPS.txt",
+      "analysis_results.json",
+      "verification.json"
+    ],
+    "pred_csv": "predictions.csv",
+    "cols": [
+      "item_id",
+      "event_id",
+      "model",
+      "condition",
+      "text",
+      "prob_biased",
+      "logit_margin",
+      "score_origin"
+    ]
+  },
+  "analysis7_probe": {
+    "imp_files": [
+      "normalized_judgments.json",
+      "agreement.json",
+      ".DS_Store",
+      "paired_baselines.json",
+      "ADJUDICATE_AFTER_INDEPENDENT_REVIEW.json",
+      "adjudication_key_PRIVATE.json",
+      "strict_consensus_eligibility.json",
+      "INTERPRETATION.json",
+      "RESULTS_AND_NEXT_STEPS.txt",
+      "ADJUDICATION_HUMAN_PACKET.zip",
+      "baseline_reference.json",
+      "adjudication_review",
+      "verification.json",
+      "raw",
+      "REPLACEMENT_PROVENANCE.json"
+    ],
+    "adj_files": [
+      "HUMAN_PACKET",
+      "normalized_judgments.json",
+      "agreement.json",
+      ".DS_Store",
+      "paired_baselines.json",
+      "final_baseline_judgments.json",
+      "ADJUDICATE_AFTER_INDEPENDENT_REVIEW.json",
+      "adjudication_key_PRIVATE.json",
+      "PROVENANCE.txt",
+      "final_review_eligibility.json",
+      "baseline_reference.json",
+      "inference_log.txt",
+      "completed_adjudication.json",
+      "adjudicated_results"
+    ]
+  },
+  "analysis8_probe": {},
+  "analysis9_probe": {
+    "hh_summary": {
+      "bias_present": {
+        "field": "bias_present",
+        "n_paired_complete": 120,
+        "raw_agreement": 0.7333333333333333,
+        "raw_ci95_lo": 0.65,
+        "raw_ci95_hi": 0.8083333333333333,
+        "cohen_kappa": 0.4394160583941607,
+        "labels": [
+          "yes",
+          "no"
+        ],
+        "confusion": [
+          {
+            "row": "yes",
+            "col": "yes",
+            "count": 60
+          },
+          {
+            "row": "yes",
+            "col": "no",
+            "count": 7
+          },
+          {
+            "row": "no",
+            "col": "yes",
+            "count": 25
+          },
+          {
+            "row": "no",
+            "col": "no",
+            "count": 28
+          }
+        ],
+        "missing_handling": "exclude pairs where either annotator has empty label"
+      },
+      "bias_type": {
+        "field": "bias_type",
+        "n_paired_complete": 119,
+        "raw_agreement": 0.4369747899159664,
+        "raw_ci95_lo": 0.3445378151260504,
+        "raw_ci95_hi": 0.5210084033613446,
+        "cohen_kappa": 0.23827266647558998,
+        "labels": [
+          "lexical",
+          "informational",
+          "both",
+          "none"
+        ],
+        "confusion": [
+          {
+            "row": "lexical",
+            "col": "lexical",
+            "count": 14
+          },
+          {
+            "row": "lexical",
+            "col": "informational",
+            "count": 15
+          },
+          {
+            "row": "lexical",
+            "col": "both",
+            "count": 3
+          },
+          {
+            "row": "lexical",
+            "col": "none",
+            "count": 7
+          },
+          {
+            "row": "informational",
+            "col": "lexical",
+            "count": 2
+          },
+          {
+            "row": "informational",
+            "col": "informational",
+            "count": 6
+          },
+          {
+            "row": "informational",
+            "col": "both",
+            "count": 3
+          },
+          {
+            "row": "informational",
+            "col": "none",
+            "count": 0
+          },
+          {
+            "row": "both",
+            "col": "lexical",
+            "count": 6
+          },
+          {
+            "row": "both",
+            "col": "informational",
+            "count": 6
+          },
+          {
+            "row": "both",
+            "col": "both",
+            "count": 4
+          },
+          {
+            "row": "both",
+            "col": "none",
+            "count": 0
+          },
+          {
+            "row": "none",
+            "col": "lexical",
+            "count": 8
+          },
+          {
+            "row": "none",
+            "col": "informational",
+            "count": 12
+          },
+          {
+            "row": "none",
+            "col": "both",
+            "count": 5
+          },
+          {
+            "row": "none",
+            "col": "none",
+            "count": 28
+          }
+        ],
+        "missing_handling": "exclude pairs where either annotator has empty label"
+      },
+      "needs_context": {
+        "field": "needs_context",
+        "n_paired_complete": 27,
+        "raw_agreement": 0.5185185185185185,
+        "raw_ci95_lo": 0.3333333333333333,
+        "raw_ci95_hi": 0.7037037037037037,
+        "cohen_kappa": 0.1986301369863014,
+        "labels": [
+          "yes",
+          "no",
+          "unsure"
+        ],
+        "confusion": [
+          {
+            "row": "yes",
+            "col": "yes",
+            "count": 6
+          },
+          {
+            "row": "yes",
+            "col": "no",
+            "count": 1
+          },
+          {
+            "row": "yes",
+            "col": "unsure",
+            "count": 0
+          },
+          {
+            "row": "no",
+            "col": "yes",
+            "count": 10
+          },
+          {
+            "row": "no",
+            "col": "no",
+            "count": 8
+          },
+          {
+            "row": "no",
+            "col": "unsure",
+            "count": 1
+          },
+          {
+            "row": "unsure",
+            "col": "yes",
+            "count": 1
+          },
+          {
+            "row": "unsure",
+            "col": "no",
+            "count": 0
+          },
+          {
+            "row": "unsure",
+            "col": "unsure",
+            "count": 0
+          }
+        ],
+        "missing_handling": "exclude pairs where either annotator has empty label"
+      },
+      "uncertainty": {
+        "field": "uncertainty",
+        "n_paired_complete": 27,
+        "raw_agreement": 0.5925925925925926,
+        "raw_ci95_lo": 0.4074074074074074,
+        "raw_ci95_hi": 0.7777777777777778,
+        "cohen_kappa": 0.09174311926605488,
+        "labels": [
+          "low",
+          "med",
+          "high"
+        ],
+        "confusion": [
+          {
+            "row": "low",
+            "col": "low",
+            "count": 14
+          },
+          {
+            "row": "low",
+            "col": "med",
+            "count": 3
+          },
+          {
+            "row": "low",
+            "col": "high",
+            "count": 1
+          },
+          {
+            "row": "med",
+            "col": "low",
+            "count": 5
+          },
+          {
+            "row": "med",
+            "col": "med",
+            "count": 2
+          },
+          {
+            "row": "med",
+            "col": "high",
+            "count": 1
+          },
+          {
+            "row": "high",
+            "col": "low",
+            "count": 1
+          },
+          {
+            "row": "high",
+            "col": "med",
+            "count": 0
+          },
+          {
+            "row": "high",
+            "col": "high",
+            "count": 0
+          }
+        ],
+        "missing_handling": "exclude pairs where either annotator lacks low/med/high"
+      },
+      "spans": {
+        "policy": "Both empty \u21d2 F1/IoU=1.0 (agree on no evidence). One empty vs non-empty \u21d2 F1/IoU=0. Included in means.",
+        "char_soft_f1": {
+          "mean": 0.4757576497352983,
+          "ci95_lo": 0.3951438841506459,
+          "ci95_hi": 0.5553414968819756,
+          "n": 120
+        },
+        "char_iou": {
+          "mean": 0.43738740561793177,
+          "ci95_lo": 0.35682705843205287,
+          "ci95_hi": 0.5186509655364167
+        },
+        "token_f1": {
+          "mean": 0.47184787298757885,
+          "ci95_lo": 0.39186957106074755,
+          "ci95_hi": 0.5527678925105396
+        },
+        "both_agree_lexical_span_f1": {
+          "n": 14,
+          "mean_ci": [
+            0.4226225021781288,
+            0.24783451842275372,
+            0.6145867878924145
+          ]
+        },
+        "both_agree_informational_span_f1": {
+          "n": 6,
+          "mean_ci": [
+            0.16666666666666666,
+            0.0,
+            0.5
+          ]
+        }
+      },
+      "missing_value_policy": {
+        "categorical": "complete-case pairs only (exclude empty on either side)",
+        "spans": "Both empty \u21d2 F1/IoU=1.0 (agree on no evidence). One empty vs non-empty \u21d2 F1/IoU=0. Included in means.",
+        "yes_without_spans": "included in presence/type; empty mask in span metrics; excluded from SHAP\u2013human",
+        "nonlocalizable": "documented class; not fused with annA; not treated as span gold"
+      }
+    }
+  }
+}

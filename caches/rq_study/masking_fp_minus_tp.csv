@@ -1,0 +1,3 @@
+model,contrast,difference,ci_lo,ci_hi
+biasdetector,FP minus TP signed delta P,-0.05243730644293715,-0.1420286037143186,0.03227634935024829
+daroberta,FP minus TP signed delta P,-0.030348971906099864,-0.10282319548295688,0.044211364663660255

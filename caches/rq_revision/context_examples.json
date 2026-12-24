@@ -1,0 +1,74 @@
+[
+  {
+    "title": "BABE sentence-level positive",
+    "text": "A push by Virginia Democrats to loosen restrictions on late-term abortions is erupting into a fierce partisan clash as video of a legislative hearing goes viral.",
+    "probability": 0.6058546900749207,
+    "gold_evidence": "Sentence label: biased; BABE provides no gold spans for this example.",
+    "signed_shap": [
+      [
+        "fierce",
+        0.17449628515169024
+      ],
+      [
+        "partisan",
+        0.12455712608061731
+      ],
+      [
+        "erupting",
+        0.11528189829550683
+      ],
+      [
+        "restrictions",
+        -0.14736828627064824
+      ]
+    ]
+  },
+  {
+    "title": "BASIL lexical positive",
+    "text": "GOP Rep. Paul Ryan is heading to Georgetown University for a speech Thursday morning, but not before an old-fashioned, Catholic school knuckle-rapping.",
+    "probability": 0.989981,
+    "gold_evidence": "Gold lexical span: old-fashioned, Catholic school knuckle-rapping",
+    "signed_shap": [
+      [
+        "knuckle-rapping.",
+        0.453221847419627
+      ],
+      [
+        "old-fashioned,",
+        0.09255625752266496
+      ],
+      [
+        "Catholic",
+        0.08386977907503024
+      ],
+      [
+        "Rep.",
+        -0.06964566993216673
+      ]
+    ]
+  },
+  {
+    "title": "BASIL informational positive",
+    "text": "Her mind is shot - resign!",
+    "probability": 0.98526,
+    "gold_evidence": "Gold informational span: Her mind is shot - resign! Raw mass = 1.000; excess over random = 0.000 (full-sentence coverage).",
+    "signed_shap": [
+      [
+        "resign!",
+        0.5079379016533494
+      ],
+      [
+        "mind",
+        0.1710983430966735
+      ],
+      [
+        "-",
+        0.1391484042396769
+      ],
+      [
+        "is",
+        -0.013022413477301598
+      ]
+    ]
+  }
+]

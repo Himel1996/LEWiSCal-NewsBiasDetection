@@ -1,0 +1,148 @@
+\section{Matched Attribution Controls and True-Negative Evaluation}
+\label{app:percentage_masking}
+\label{app:deberta_masking}
+\subsection{Samples, Targets, and Word Selection}
+The primary 200-input BASIL cohort spans 78 events using BD/DR sampling strata: 85 TP, 60 FP, 52 FN, and 3 TN. Deb's outcomes
+on these same inputs are 60 TP, 44 FP, 77 FN, and 19 TN. We generate
+source-preserving explanations for every model and source. These sources target
+biased-class probability, with descending signed contributions used
+for SHAP and LIME word selection.
+
+A separate simple random sample of 100 shared true negatives spans
+64 events (seed~20261202). Eligibility requires a negative BASIL label,
+probability below 0.5 for all three models, 5--62 whitespace-delimited
+words, at most 256 tokens for every tokenizer, and exclusion of the
+original 200 IDs. We sample without replacement from 5,460 eligible
+sentences. No intervention response enters sampling. Here the target
+is the original predicted non-biased class; we reverse the sign of
+biased-class contributions to select words supporting that prediction.
+The two cohorts have different targets and are analyzed separately.
+Their events can overlap, so the second true-negative cohort supplies a conditional
+true-negative check rather than independent external replication.
+
+\paragraph{Explanation configurations.}
+The Partition Explainer uses a maximum of 500 evaluations and batches
+of 64. Its Text Masker preserves source characters when tokenizer
+offsets overlap, treats empty segments as invariant, and reconstructs
+each fully unmasked input exactly. Token contributions are summed onto
+whitespace-delimited source-word positions, retaining repeated words
+as distinct positions. LIME \cite{ribeiro2016whyitrustyou} uses the
+library's Text Explainer with positional words, 500 neighborhood
+samples, the model's mask token, kernel width 25, cosine distance,
+all word features, and default weighted ridge regression ($\alpha=1$).
+Individual-word occlusion ranks the target-probability drop after
+masking each word once. Additional controls use ten seeded nested
+random permutations per source, shared across models and operators,
+and the lowest absolute SHAP values. All ties use source position.
+SHAP's tokenizer-based coalitions and LIME's word-based neighborhoods
+differ internally; the comparisons concern these declared
+configurations and do not equate computational cost.
+
+\paragraph{Interventions and endpoint.}
+Each ranking stays fixed while either replacing selected word spans
+with the model's mask token or deleting their characters, preserving
+all other source characters. Budgets are 1, 2, or 3 words and
+$\lceil fN\rceil$ words for $f\in\{0.1,0.2,0.3\}$ and source length
+$N$. Define a signed target-probability drop as
+$D=p_{\mathrm{target}}(x)-p_{\mathrm{target}}(x_{\mathrm{removed}})$.
+Our primary AOPC is the within-source mean of $D$ at the three
+percentage budgets. A negative value denotes increased target
+probability. Random repetitions are averaged within each source.
+
+\paragraph{Inference.}
+We use 10,000 news-event bootstrap resamples (seed~20261202), retaining
+all sampled sentences in each selected event and reporting
+sentence-weighted means. Paired contrasts subtract comparator AOPC
+from SHAP AOPC within source. Tests use event-cluster CR1 standard
+errors and a $t$ reference with $G-1$ degrees of freedom for $G$ events.
+Within each cohort, Holm correction covers 18 primary tests: three
+models, two operators, and three SHAP comparisons (random, LIME,
+occlusion). A conservative correction across all 36 tests retains the
+same resolved comparisons. Displayed intervals are unadjusted paired
+95\% event-bootstrap intervals. Low-absolute SHAP, fixed-word budgets,
+outcome subgroups, operator differences, and seed checks are exploratory.
+
+\input{attribution_control_tables_jan2027}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{attribution_controls_jan2027.pdf}
+\caption{Word-removal responses on the primary 200-input BASIL cohort,
+targeting biased-class probability. Columns show models; rows show
+mask replacement and word deletion. Rankings remain fixed. Random
+selection averages ten nested permutations per source. Shading gives
+pointwise 95\% event-bootstrap intervals for SHAP, LIME, and occlusion.
+The unmodified input anchors zero; AOPC averages the three nonzero
+budgets. Values are probability percentage points.}
+\label{fig:percentage_masking_alt}
+\label{fig:masking_sensitivity}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{true_negative_controls_jan2027.pdf}
+\caption{The same removal protocols on the second true-negative cohort
+(100 shared true negatives from 64 events), targeting non-biased-class probability.
+This cohort is reported separately from the biased-class target in
+Figure~\ref{fig:percentage_masking_alt}. Shading and random repetitions
+follow that figure. Selection is conditional on agreement of all
+three classifiers with BASIL's negative label and the stated length
+limits.}
+\label{fig:tn_controls}
+\end{figure*}
+
+\subsection{Results and Interpretation}
+Tables~\ref{tab:faithfulness} and~\ref{tab:tn_controls} report every
+primary contrast. SHAP exceeds random selection in all 12
+model/cohort/operator settings, with global Holm-adjusted $p<2\times
+10^{-8}$. Advantages on the 200-input cohort range from 30.34 to 38.78 pp,
+and on the second true-negative cohort from 7.91 to 24.39 pp. LIME yields larger
+mean drops in every setting: advantages over SHAP are 1.71--6.49 pp
+on the 200-input cohort and 6.74--9.71 pp on the second true-negative cohort
+(global adjusted $p\leq0.012$).
+
+Occlusion comparisons depend on the classifier. BD's SHAP--occlusion
+contrasts remain uncertain in both cohorts. DR's contrasts are also
+uncertain on the 200-input cohort, while occlusion exceeds SHAP by
+about 5.2 pp on the second true-negative cohort. Deb's SHAP rankings exceed
+occlusion by 12.27/12.92 pp under masking/deletion on the 200-input
+cohort and 6.94/7.91 pp on the second true-negative cohort. These Deb
+advantages and DR true-negative disadvantages survive global
+correction. The unresolved contrasts allow differences in either
+direction. Occlusion optimizes the one-word masking objective by
+construction; larger-budget comparisons test how those individual
+scores transfer to removing multiple words.
+
+\subsection{Input Integrity, Fit, and Seed Checks}
+\label{app:input_integrity}
+All 300 sources reconstruct exactly under the source-preserving Text
+Masker for each classifier. Original probabilities match saved BASIL
+scores within $3.40\times10^{-6}$ with zero label changes, and all
+explanation and intervention inputs remain within 256 tokens. As a
+separate diagnostic, the standard Text Masker changes reconstructed
+text on 123/300 sources for each tokenizer; maximum absolute
+probability differences are 0.231/0.175/0.317 (BD/DR/Deb). These
+checks motivate exact source reconstruction in the perturbation comparison.
+Other attribution analyses retain their documented explanation
+configurations; the perturbation evaluation uses this common
+source-preserving procedure throughout. Alignment and overlap checks
+on these explanations appear in Appendix~\ref{app:additional_controls}.
+
+Median LIME weighted neighborhood training $R^2$ is
+0.684/0.770/0.617 on the 200-input cohort and 0.392/0.690/0.468 on the
+second true-negative cohort. These describe fit to sampled perturbations.
+No cases or methods are discarded or tuned using these diagnostics.
+On a fixed 32-source subset (eight each from the TP/FP/FN
+sampling strata and eight from the second true-negative cohort), three seeds produce identical
+SHAP rankings. This limited seed check does not evaluate robustness
+to changing inputs or maskers. Mean LIME top-five absolute-score
+Jaccard across seed pairs is 0.644/0.747/0.661 on the 24 biased-target
+sources and 0.438/0.510/0.677 on the eight true-negative sources. Seed pairs are
+averaged within source before summary. The removal-response check
+for these seed-specific rankings appears in Appendix~\ref{app:additional_controls}.
+
+Persistence under deletion strengthens the influence finding beyond
+special mask tokens. Both operators can still produce unnatural text,
+and the selected population constrains generalization. The human
+annotation and reporting-voice rewrite studies provide complementary
+evidence about bias interpretation and meaningful wording changes.

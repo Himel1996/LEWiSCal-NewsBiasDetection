@@ -1,0 +1,208 @@
+{
+  "himel7/bias-detector@main": {
+    "source": "https://huggingface.co/api/models/himel7/bias-detector/revision/main?blobs=true",
+    "resolved_sha": "b79f0150e5a8b77158925f455045035a66e7a438",
+    "createdAt": "2025-05-04T12:25:37.000Z",
+    "lastModified": "2025-06-08T21:48:37.000Z",
+    "files": {
+      "config.json": {
+        "blobId": "7118e02d6e81e7b04940367bb73ff7bd07a3a083",
+        "size": 737,
+        "lfs": null
+      },
+      "merges.txt": {
+        "blobId": "226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+        "size": 456318,
+        "lfs": null
+      },
+      "model.safetensors": {
+        "blobId": "64002a29ab15f516dafe89e2ed8f580d8fe01cb4",
+        "size": 498612824,
+        "lfs": {
+          "sha256": "e7f9e0abb231e1f39c01022344e2c2a7eec158e9412630e300668ef83561a5f1",
+          "size": 498612824,
+          "pointerSize": 134
+        }
+      },
+      "special_tokens_map.json": {
+        "blobId": "d5698132694f4f1bcff08fa7d937b1701812598e",
+        "size": 280,
+        "lfs": null
+      },
+      "tokenizer.json": {
+        "blobId": "13f4dc48a9c2faba89ee034cfb9341aaaae0c31a",
+        "size": 3558643,
+        "lfs": null
+      },
+      "tokenizer_config.json": {
+        "blobId": "fb93918255e082664ec557245b1970c246f79188",
+        "size": 1246,
+        "lfs": null
+      },
+      "vocab.json": {
+        "blobId": "4ebe4bb3f3114daf2e4cc349f24873a1175a35d7",
+        "size": 798293,
+        "lfs": null
+      }
+    }
+  },
+  "himel7/bias-detector@ff09404d60f2f6f23fbc09a0c489e64062deb18c": {
+    "source": "https://huggingface.co/api/models/himel7/bias-detector/revision/ff09404d60f2f6f23fbc09a0c489e64062deb18c?blobs=true",
+    "resolved_sha": "ff09404d60f2f6f23fbc09a0c489e64062deb18c",
+    "createdAt": "2025-05-04T12:25:37.000Z",
+    "lastModified": "2025-05-04T12:26:01.000Z",
+    "files": {
+      "config.json": {
+        "blobId": "7118e02d6e81e7b04940367bb73ff7bd07a3a083",
+        "size": 737,
+        "lfs": null
+      },
+      "merges.txt": {
+        "blobId": "226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+        "size": 456318,
+        "lfs": null
+      },
+      "model.safetensors": {
+        "blobId": "64002a29ab15f516dafe89e2ed8f580d8fe01cb4",
+        "size": 498612824,
+        "lfs": {
+          "sha256": "e7f9e0abb231e1f39c01022344e2c2a7eec158e9412630e300668ef83561a5f1",
+          "size": 498612824,
+          "pointerSize": 134
+        }
+      },
+      "special_tokens_map.json": {
+        "blobId": "d5698132694f4f1bcff08fa7d937b1701812598e",
+        "size": 280,
+        "lfs": null
+      },
+      "tokenizer.json": {
+        "blobId": "13f4dc48a9c2faba89ee034cfb9341aaaae0c31a",
+        "size": 3558643,
+        "lfs": null
+      },
+      "tokenizer_config.json": {
+        "blobId": "fb93918255e082664ec557245b1970c246f79188",
+        "size": 1246,
+        "lfs": null
+      },
+      "vocab.json": {
+        "blobId": "4ebe4bb3f3114daf2e4cc349f24873a1175a35d7",
+        "size": 798293,
+        "lfs": null
+      }
+    }
+  },
+  "mediabiasgroup/DA-RoBERTa-BABE-FT@main": {
+    "source": "https://huggingface.co/api/models/mediabiasgroup/DA-RoBERTa-BABE-FT/revision/main?blobs=true",
+    "resolved_sha": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+    "createdAt": "2022-09-18T04:58:47.000Z",
+    "lastModified": "2025-08-27T03:44:01.000Z",
+    "files": {
+      "config.json": {
+        "blobId": "bf74cff3cb1b74f0e8b9ddadfcd2dd28fb371f26",
+        "size": 735,
+        "lfs": null
+      },
+      "merges.txt": {
+        "blobId": "6636bda4a1fd7a63653dffb22683b8162c8de956",
+        "size": 456356,
+        "lfs": null
+      },
+      "model.safetensors": {
+        "blobId": "33aed1103022e1c8dc35505d1d6bd58b765cec70",
+        "size": 498617024,
+        "lfs": {
+          "sha256": "5308e517a6cbc2155cba2512273c761f2f228e59cd0219ac879e40f852bbb745",
+          "size": 498617024,
+          "pointerSize": 134
+        }
+      },
+      "pytorch_model.bin": {
+        "blobId": "0de739942d97089843a21c8c310cd3738b46d421",
+        "size": 498660333,
+        "lfs": {
+          "sha256": "d8aef5eeacfcbc43a5d19e1858a6153b2d3f2185460c898f5ef5906420a8763f",
+          "size": 498660333,
+          "pointerSize": 134
+        }
+      },
+      "special_tokens_map.json": {
+        "blobId": "d5698132694f4f1bcff08fa7d937b1701812598e",
+        "size": 280,
+        "lfs": null
+      },
+      "tokenizer.json": {
+        "blobId": "8ab03d54b50ec38bd214a4a3c238cc292acdb5bf",
+        "size": 2108844,
+        "lfs": null
+      },
+      "tokenizer_config.json": {
+        "blobId": "2dafa1f1f31d5838218326dd0abe5ec002587516",
+        "size": 380,
+        "lfs": null
+      },
+      "vocab.json": {
+        "blobId": "4ebe4bb3f3114daf2e4cc349f24873a1175a35d7",
+        "size": 798293,
+        "lfs": null
+      }
+    }
+  },
+  "mediabiasgroup/DA-RoBERTa-BABE-FT@a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f": {
+    "source": "https://huggingface.co/api/models/mediabiasgroup/DA-RoBERTa-BABE-FT/revision/a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f?blobs=true",
+    "resolved_sha": "a1e1b9e2ac97f87387fb0b78e5a1914b5e25532f",
+    "createdAt": "2022-09-18T04:58:47.000Z",
+    "lastModified": "2025-08-27T03:44:01.000Z",
+    "files": {
+      "config.json": {
+        "blobId": "bf74cff3cb1b74f0e8b9ddadfcd2dd28fb371f26",
+        "size": 735,
+        "lfs": null
+      },
+      "merges.txt": {
+        "blobId": "6636bda4a1fd7a63653dffb22683b8162c8de956",
+        "size": 456356,
+        "lfs": null
+      },
+      "model.safetensors": {
+        "blobId": "33aed1103022e1c8dc35505d1d6bd58b765cec70",
+        "size": 498617024,
+        "lfs": {
+          "sha256": "5308e517a6cbc2155cba2512273c761f2f228e59cd0219ac879e40f852bbb745",
+          "size": 498617024,
+          "pointerSize": 134
+        }
+      },
+      "pytorch_model.bin": {
+        "blobId": "0de739942d97089843a21c8c310cd3738b46d421",
+        "size": 498660333,
+        "lfs": {
+          "sha256": "d8aef5eeacfcbc43a5d19e1858a6153b2d3f2185460c898f5ef5906420a8763f",
+          "size": 498660333,
+          "pointerSize": 134
+        }
+      },
+      "special_tokens_map.json": {
+        "blobId": "d5698132694f4f1bcff08fa7d937b1701812598e",
+        "size": 280,
+        "lfs": null
+      },
+      "tokenizer.json": {
+        "blobId": "8ab03d54b50ec38bd214a4a3c238cc292acdb5bf",
+        "size": 2108844,
+        "lfs": null
+      },
+      "tokenizer_config.json": {
+        "blobId": "2dafa1f1f31d5838218326dd0abe5ec002587516",
+        "size": 380,
+        "lfs": null
+      },
+      "vocab.json": {
+        "blobId": "4ebe4bb3f3114daf2e4cc349f24873a1175a35d7",
+        "size": 798293,
+        "lfs": null
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rq1_medium": {
+    "n_sentences": 200,
+    "n_clusters_triplet": 78,
+    "median_per_cluster": 2.0,
+    "max_per_cluster": 7,
+    "pct_clusters_singleton": 34.61538461538461
+  },
+  "rq2_note": "Clusters = BASIL triplet_uuid (event); outlet not separated."
+}

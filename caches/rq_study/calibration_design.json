@@ -1,0 +1,11 @@
+{
+  "n": 7984,
+  "positive": 1623,
+  "events": 100,
+  "bins": "10 equal-width probability bins; p=1 enters the final bin",
+  "bootstrap": "2000 joint event-cluster resamples, seed 7",
+  "constant_prevalence_brier": 0.16195816921919992,
+  "calibrator_fitted": false,
+  "primary_threshold_tuned": false,
+  "secondary_threshold_selection": "five event-separated validation folds"
+}

@@ -1,0 +1,157 @@
+\section{Additional Controls on Attribution, Plausibility, and Calibration}
+\label{app:additional_controls}
+
+\subsection{SHAP vs.\ LIME and Occlusion on BASIL Gold Spans}
+\label{app:lime_plausibility}
+To test whether LIME's larger word-removal drops (Appendix~\ref{app:percentage_masking}) translate into stronger alignment with human-annotated evidence, we score source-preserving SHAP, LIME, and single-word occlusion rankings against BASIL gold spans on the $137$ positive sentences in the $200$-input perturbation cohort ($85$ lexical-only from $53$ events; $40$ informational-only from $28$ events; $12$ both-type). All three methods use identical source-word boundaries and the same $20$ length-matched random spans per sentence.
+
+On lexical-only positives (Table~\ref{tab:lime_gold_span}), all three attribution methods exceed the random baseline for BD and DR, while Deb occlusion shows weak absolute excess ($+0.025$ $[-0.007,+0.060]$). Paired event-clustered contrasts on lexical absolute excess show no systematic plausibility advantage for LIME over SHAP: SHAP minus LIME is $-0.030$ $[-0.054,-0.009]$ for BD ($p{=}0.014$), $-0.000$ $[-0.026,+0.022]$ for DR ($p{=}0.992$), and $+0.004$ $[-0.012,+0.020]$ for Deb ($p{=}0.623$). On positive-class attribution mass, SHAP equals or exceeds LIME on BD ($+0.262$ vs.\ $+0.239$) and Deb ($+0.306$ vs.\ $+0.247$), and exceeds occlusion across all three models. On the same $85$ lexical-only sources, source-preserving minus cached SHAP excess is tiny ($+0.004$ $[-0.002,+0.011]$ for BD; $+0.002$ $[-0.006,+0.010]$ for DR), confirming robustness across masker configurations.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Mod. & Method & Lex.\ Abs.\ [95\% CI] & Lex.\ Pos.\ [95\% CI] & Inf.\ Abs.\ [95\% CI] & Inf.\ Pos.\ [95\% CI] \\
+\midrule
+BD & SHAP & $+.079$ $[+.049,+.108]$ & $+.262$ $[+.203,+.320]$ & $+.036$ $[+.000,+.080]$ & $+.094$ $[+.045,+.154]$ \\
+BD & LIME & $+.109$ $[+.075,+.147]$ & $+.239$ $[+.194,+.286]$ & $+.023$ $[-.007,+.059]$ & $+.070$ $[+.027,+.123]$ \\
+BD & Occl. & $+.121$ $[+.079,+.166]$ & $+.195$ $[+.146,+.246]$ & $+.048$ $[+.006,+.103]$ & $+.073$ $[+.022,+.129]$ \\
+\midrule
+DR & SHAP & $+.121$ $[+.089,+.153]$ & $+.245$ $[+.200,+.288]$ & $+.059$ $[+.025,+.099]$ & $+.100$ $[+.057,+.151]$ \\
+DR & LIME & $+.121$ $[+.081,+.162]$ & $+.272$ $[+.219,+.322]$ & $+.037$ $[+.009,+.069]$ & $+.081$ $[+.041,+.122]$ \\
+DR & Occl. & $+.146$ $[+.099,+.196]$ & $+.229$ $[+.181,+.277]$ & $+.039$ $[+.002,+.079]$ & $+.047$ $[+.001,+.093]$ \\
+\midrule
+Deb & SHAP & $+.096$ $[+.061,+.131]$ & $+.306$ $[+.244,+.364]$ & $+.026$ $[-.012,+.063]$ & $+.102$ $[+.061,+.150]$ \\
+Deb & LIME & $+.092$ $[+.064,+.119]$ & $+.247$ $[+.202,+.291]$ & $+.022$ $[-.012,+.055]$ & $+.084$ $[+.046,+.131]$ \\
+Deb & Occl. & $+.025$ $[-.007,+.060]$ & $+.213$ $[+.145,+.282]$ & $+.002$ $[-.032,+.034]$ & $+.061$ $[-.017,+.160]$ \\
+\bottomrule
+\end{tabular}
+\caption{BASIL gold-span alignment across explanation methods on the same source-preserving perturbation positives ($85$ lexical-only from $53$ events; $40$ informational-only from $28$ events; event-bootstrap 95\% CIs).}
+\label{tab:lime_gold_span}
+\label{tab:fresh_alignment}
+\end{table*}
+
+On the same source-preserving $200$-input cohort, TP-minus-FN lexical-only excess mass replicates across all three models: BD $+0.133$ $[+0.073,+0.197]$ ($n_{\mathrm{TP}}{=}35/n_{\mathrm{FN}}{=}50$), DR $+0.129$ $[+0.063,+0.194]$ ($35/50$), and Deb $+0.197$ $[+0.100,+0.294]$ ($24/61$).
+
+\subsection{Three-Model Overlap and Score-Agreement Association}
+Our primary three-model overlap analysis evaluates \emph{all} $1{,}623$ source-preserving BASIL gold positives ($100$ events, completely unstratified by model outcomes; Table~\ref{tab:rq3_summary}). Each model selects the five source-word positions with largest $|$SHAP$|$, normalized into word-type sets, and we subtract the exact hypergeometric expectation for uniform sets of those sizes drawn from the sentence's union vocabulary. All three pairs show strong positive Exc@$5$ (Holm-adjusted CR1 $p<0.001$; BD--Deb $0.214$ $[.196,.238]$ overlaps at least as much as BD--DR $0.179$ $[.175,.196]$, while DR--Deb is lowest at $0.139$ $[.129,.149]$; L1 cosine $0.802 / 0.788 / 0.711$). Table~\ref{tab:fresh_overlap} also reports the secondary $200$-input shared-stratum cohort ($78$ events; all Holm $p<0.001$; on BD--DR, mean source-preserving minus cached excess is $-0.004$ $[-0.018,+0.010]$).
+
+To test whether per-sentence cue overlap predicts per-sentence probability disagreement $|p_a - p_b|$ without outcome stratification, we compute Spearman correlations across all $1{,}623$ gold positives ($100$ events, $2{,}000$ event-clustered bootstrap resamples). For Exc@$5$ vs.\ $|p_a - p_b|$, there is no detectable association for any pair: BD--DR $\rho{=}{-0.051}$ $[-0.104,+0.004]$, BD--Deb $\rho{=}{-0.028}$ $[-0.076,+0.021]$, and DR--Deb $\rho{=}{+0.014}$ $[-0.033,+0.056]$ (all three $95\%$ CIs span zero). For L1-normalized $|$SHAP$|$ cosine vs.\ $|p_a - p_b|$, associations are weak at most ($|\rho|<0.10$): BD--DR $\rho{=}{-0.095}$ $[-0.154,-0.036]$, BD--Deb $\rho{=}{-0.098}$ $[-0.150,-0.050]$, and DR--Deb $\rho{=}{-0.023}$ $[-0.082,+0.030]$ (lexical(+both) $n{=}449$: Exc@$5$ $|\rho|\le 0.077$, all CIs span zero; cosine ${-0.140} / {-0.147} / {-0.054}$). On the secondary $200$-input cohort ($300$ pooled with shared TNs), all $|\rho|\le 0.089$ ($p\ge 0.21$). Thus, per-sentence cue overlap shows no detectable top-$5$ association and at most a weak cosine association with per-sentence probability disagreement.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pair & Jac@$5$ & Exc@$5$ [95\% CI] & Cos.\ [95\% CI] \\
+\midrule
+BD--DR & .429 & $.265$ $[.196,.296]$ & $.844$ $[.822,.855]$ \\
+BD--Deb & .429 & $.238$ $[.193,.296]$ & $.816$ $[.802,.833]$ \\
+DR--Deb & .250 & $.147$ $[.120,.168]$ & $.746$ $[.720,.775]$ \\
+\bottomrule
+\end{tabular}
+\caption{Secondary three-model paired overlap on the $200$ shared-stratum BASIL inputs ($78$ events; event-bootstrap 95\% CIs for medians). Unstratified overlap on all $1{,}623$ gold positives appears in Table~\ref{tab:rq3_summary}.}
+\label{tab:fresh_overlap}
+\end{table}
+
+\subsection{Probability-Matched Errors and Magnitude Controls}
+\label{app:matched_errors}
+Within the $200$ perturbation inputs (sampled from shared BD--DR outcome strata: $85$ TP, $60$ FP, $52$ FN, $3$ TN), we match TP and FP sentences without replacement by original biased-class probability (maximizing pairs within a $0.05$ caliper, then minimizing total distance). Because the source pool selects shared BD--DR FPs, matched FP--TP results apply primarily to that shared-FP group. The primary comparison is the FP-minus-TP difference in biased-class probability drop after masking the two highest signed-SHAP words (Table~\ref{tab:matched_errors}); event-cluster tests with Holm correction yield all adjusted $p{=}1$, though wide intervals ($\pm 8$--$14$ pp) do not exclude differences of $\sim 10$ pp. Alternative calipers yield the same null pattern---at $0.025$: BD $+4.54$ $[-5.20,+14.92]$ ($n{=}58$), DR $-1.57$ $[-10.00,+7.10]$ ($n{=}57$), Deb $-0.60$ $[-15.28,+13.78]$ ($n{=}37$); at $0.10$: BD $+4.24$ ($60$), DR $-1.88$ ($60$), Deb $-1.89$ $[-15.43,+11.77]$ ($44$)---and across all five probability bands ($[0.5,0.6)$ through $[0.9,1.0]$), FP-minus-TP drops cross zero with no consistent sign.
+
+Matching balances original scores, though FP sentences remain shorter (BD mean difference: $-4.15$ words). On this $200$-input BASIL cohort, an exploratory event-clustered regression of per-sentence mean $|$SHAP$|$ on FP status, original probability, and log word count finds no detectable FP coefficient for any model: BD $+0.0031$ $[-0.0017,+0.0078]$, DR $+0.0013$ $[-0.0024,+0.0049]$, and Deb $+0.0004$ $[-0.0055,+0.0063]$. (Descriptive unmatched mean-$|$SHAP$|$ distributions on separate $100$-per-cell BABE/BASIL samples appear in Figure~\ref{fig:attribution_distributions}.) Note also that on Deb's BASIL perturbation runs (Appendix~\ref{app:percentage_masking}, Figures~\ref{fig:percentage_masking_alt}--\ref{fig:tn_controls}), random word removal slightly \emph{raises} Deb's low baseline biased probability (negative random AOPC: $-4.4$ pp mask, $-8.1$ pp delete), which contributes to Deb's larger raw SHAP-minus-random margin.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Model & Pairs & FP $-$ TP drop (pp) [95\% CI] \\
+\midrule
+BD & 60 & $4.24$ $[-5.14,14.17]$ \\
+DR & 60 & $-1.88$ $[-9.92,6.48]$ \\
+Deb & 43 & $-1.67$ $[-15.60,12.38]$ \\
+\bottomrule
+\end{tabular}
+\caption{Probability-matched two-word SHAP masking (caliper $0.05$; $10{,}000$ event-bootstrap draws). Intervals span zero for all three models.}
+\label{tab:matched_errors}
+\end{table}
+
+\subsection{Ranking Performance (AUROC) and Gold Lexical-Span Removal}
+\label{app:auroc_intervals}
+Table~\ref{tab:auroc_intervals} reports full-population and BASIL subtype AUROC with event-clustered bootstrap CIs ($2{,}000$ sentence resamples on BABE; $10{,}000$ news-event resamples on BASIL subtype contrasts). Grouping BABE by its $805$ exact news-link identifiers yields similar intervals. Paired $10{,}000$-draw event-clustered bootstraps confirm that every model ranks lexical(+both) positives significantly higher than informational-only positives against all $6{,}361$ negatives: BD $+0.107$ $[+0.074,+0.139]$ ($p<0.001$), DR $+0.052$ $[+0.014,+0.088]$ ($p{=}0.008$, positive despite overlapping marginal CIs), and Deb $+0.107$ $[+0.076,+0.137]$ ($p<0.001$; lexical-only minus informational-only likewise stays positive for all three: $+0.099$, $+0.043$ $[+0.003,+0.081]$, $+0.100$). Between models, full-BASIL paired contrasts confirm that DR outperforms both BD (AUPRC $+0.021$ $[+0.004,+0.037]$; AUROC $+0.016$ $[+0.005,+0.026]$) and Deb (AUPRC $+0.048$ $[+0.029,+0.066]$; AUROC $+0.046$ $[+0.032,+0.059]$), and BD outperforms Deb (AUPRC $+0.028$ $[+0.015,+0.040]$; AUROC $+0.030$ $[+0.019,+0.040]$). Within bias subtypes, model ordering reverses significantly: on lexical(+both) positives BD leads DR ($+0.024$ $[+0.006,+0.041]$, $p{=}0.007$) and Deb ($+0.030$ $[+0.014,+0.046]$, $p<0.001$; DR$-$Deb $+0.006$ $[-0.016,+0.028]$), whereas on informational-only positives DR leads BD ($+0.031$ $[+0.019,+0.043]$, $p<0.001$) and Deb ($+0.061$ $[+0.045,+0.077]$, $p<0.001$; BD$-$Deb $+0.030$ $[+0.017,+0.042]$).
+
+To test behavioral reliance directly on human-annotated evidence at full-population scale (rather than through explainer rankings), we remove each of the $478$ BASIL gold lexical spans in turn across all $449$ lexical(+both) positive sentences ($91$ events: $305$ single-word spans in $290$ sentences and $173$ multiword spans in $169$ sentences) and compare against $20$ length-matched contiguous random word blocks per span (sampled uniformly across all contiguous blocks of equal length, allowing overlap with the gold span, which makes the gold-minus-random contrast conservative) under both mask replacement and word deletion (averaging repetitions within span and spans within sentence before event-clustered inference). Gold-minus-random drops are strongly positive across every model and operator (Table~\ref{tab:multiword_removal}; $+10.83$ to $+16.26$ pp; all six Holm-adjusted $p<0.001$), holding separately on single-word spans ($+9.51$--$+17.08$ pp), multiword spans ($+12.50$--$+16.47$ pp), lexical-only sentences ($n{=}405$: $+10.42$--$+16.10$ pp), lexical TPs ($+21.84$--$+32.14$ pp), lexical FNs ($+6.85$--$+8.48$ pp), and the perturbation-cohort multiword subset ($39$ spans, $35$ events: $+11.98$--$+15.63$ pp, Holm $p<0.003$). On Deb, random removal slightly raises low baseline probabilities ($-5.2$ to $-5.8$ pp drop) while gold removal lowers them ($+5.1$ to $+7.4$ pp), yielding net $+10.83$--$+12.57$ pp excess.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Corpus / Stratum & Mod. & AUROC [95\% CI] \\
+\midrule
+BABE test ($1{,}000$) & BD/DR/Deb & $.932$ / $.936$ / $.928$ \\
+\midrule
+BASIL full ($7{,}984$) & BD  & $0.701$ $[0.682,0.719]$ \\
+BASIL full ($7{,}984$) & DR  & $0.717$ $[0.697,0.737]$ \\
+BASIL full ($7{,}984$) & Deb & $0.672$ $[0.653,0.689]$ \\
+\midrule
+BASIL lex.+b.\ ($6{,}810$) & BD  & $0.779$ $[0.754,0.804]$ \\
+BASIL lex.+b.\ ($6{,}810$) & DR  & $0.755$ $[0.724,0.784]$ \\
+BASIL lex.+b.\ ($6{,}810$) & Deb & $0.749$ $[0.721,0.776]$ \\
+\midrule
+BASIL inf.\ ($7{,}535$) & BD  & $0.672$ $[0.648,0.694]$ \\
+BASIL inf.\ ($7{,}535$) & DR  & $0.703$ $[0.678,0.727]$ \\
+BASIL inf.\ ($7{,}535$) & Deb & $0.642$ $[0.620,0.663]$ \\
+\bottomrule
+\end{tabular}
+\caption{Full-population and subtype AUROC with 95\% bootstrap CIs (BABE CIs: BD $[.918,.946]$, DR $[.921,.951]$, Deb $[.913,.942]$; BASIL subtype rows pair stratum positives with all $6{,}361$ negatives).}
+\label{tab:auroc_intervals}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Cohort & Model & Mask excess (pp) [95\% CI] & Delete excess (pp) [95\% CI] \\
+\midrule
+All lex.+both ($449$ sent., $478$ spans, $91$ ev.) & BD  & $+16.14$ $[+14.13,+18.25]$ & $+16.05$ $[+13.86,+18.38]$ \\
+All lex.+both ($449$ sent., $478$ spans, $91$ ev.) & DR  & $+16.26$ $[+14.19,+18.44]$ & $+15.70$ $[+13.58,+17.92]$ \\
+All lex.+both ($449$ sent., $478$ spans, $91$ ev.) & Deb & $+10.83$ $[+8.64,+13.10]$  & $+12.57$ $[+10.31,+14.96]$ \\
+\midrule
+Single-word spans ($k{=}1$; $290$ sent., $305$ spans) & BD / DR / Deb & $+15.58 / +17.08 / +9.51$ & $+15.67 / +16.89 / +11.41$ \\
+Multiword spans ($k{\ge}2$; $169$ sent., $173$ spans) & BD / DR / Deb & $+16.47 / +14.41 / +12.50$ & $+15.93 / +13.04 / +14.02$ \\
+\midrule
+Perturbation-cohort multiword ($39$ spans, $35$ ev.) & BD  & $+14.53$ $[+8.48,+21.48]$ & $+11.98$ $[+5.11,+19.33]$ \\
+Perturbation-cohort multiword ($39$ spans, $35$ ev.) & DR  & $+15.63$ $[+8.84,+23.04]$ & $+13.53$ $[+6.78,+21.01]$ \\
+Perturbation-cohort multiword ($39$ spans, $35$ ev.) & Deb & $+13.94$ $[+7.90,+20.39]$ & $+14.48$ $[+8.25,+21.08]$ \\
+\bottomrule
+\end{tabular}
+\caption{Gold-minus-random probability drops (pp) when removing human-annotated BASIL lexical spans vs.\ $20$ length-matched random blocks ($10{,}000$ event-bootstrap draws; all primary full-$449$ and $39$-span tests survive Holm-6 correction, $p<0.001$ and $p<0.003$).}
+\label{tab:multiword_removal}
+\end{table*}
+
+\subsection{Seed Stability and Held-Out Calibration Adaptation}
+\label{app:calibration_adaptation}
+On the fixed $32$-source seed subset ($24$ original inputs + $8$ TNs), repeating removal with each of three LIME seeds retains a positive mean LIME-minus-SHAP drop across every model, cohort, and operator (smallest mean: $0.62$ pp), even though individual LIME top-$5$ rankings vary substantially across seeds (Jaccard $0.438$--$0.747$; Appendix~\ref{app:input_integrity}), whereas Partition SHAP rankings are deterministic across seeds.
+
+For cross-corpus calibration diagnostics on BASIL, we use five event-separated folds ($80$ training / $20$ held-out events, rotated across all $100$ events) to evaluate four post-hoc adjustments on logits $z$: (i) \emph{prior-odds shift} adding $\mathrm{logit}(\pi_{\mathrm{val}})-\mathrm{logit}(1740/3121)$, (ii) \emph{intercept-only} ($z+b$), (iii) \emph{temperature scaling} ($z/T$, $T>0$; \citealp{guo2017calibration}), and (iv) \emph{Platt scaling} ($az+b$; \citealp{platt1999probabilistic}), each minimizing validation log loss on the $80$ training events. Table~\ref{tab:adaptation_ece} reports held-out ECE and Brier scores. Prior-odds correction worsens ECE for all models, and intercept-only adjustment leaves BD ($0.138$) and Deb ($0.116$) poorly calibrated. By contrast, temperature scaling ($T\approx 2.26$ BD, $1.44$ DR, $2.18$ Deb) reduces BD and Deb ECE by more than half, and two-parameter Platt scaling lowers all three models' held-out ECE to $0.011$--$0.017$ (Brier $0.145$--$0.152$). Thus, the cross-corpus reliability gap primarily reflects over-confident logit scaling in BD and Deb relative to DR, and is largely recoverable with lightweight target-domain recalibration.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Unchanged} & \multicolumn{2}{c}{Prior odds} & \multicolumn{2}{c}{Intercept} & \multicolumn{2}{c}{Temp.\ scaling} & \multicolumn{2}{c}{Platt scaling} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & ECE & Brier & ECE & Brier & ECE & Brier & ECE & Brier & ECE & Brier \\
+\midrule
+BD & 0.142 & 0.178 & 0.155 & 0.181 & 0.138 & 0.177 & 0.070 & 0.158 & 0.011 & 0.147 \\
+DR & 0.068 & 0.155 & 0.135 & 0.171 & 0.068 & 0.155 & 0.051 & 0.151 & 0.017 & 0.145 \\
+Deb & 0.143 & 0.178 & 0.167 & 0.188 & 0.116 & 0.174 & 0.049 & 0.158 & 0.015 & 0.152 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out BASIL 10-bin ECE and Brier scores across five event-separated folds ($80/20$ event split). Mean fitted temperatures: BD $T{=}2.26$, DR $T{=}1.44$, Deb $T{=}2.18$. Unchanged scores reflect zero-shot transfer; recalibrated columns use BASIL validation labels.}
+\label{tab:adaptation_ece}
+\end{table*}

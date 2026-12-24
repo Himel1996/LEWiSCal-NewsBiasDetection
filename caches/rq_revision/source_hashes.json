@@ -1,0 +1,13 @@
+{
+  "outputs/model_performance_comparison.csv": "ad9f2d5bb734ef3e60ba139d35000ebc71fe97ce5d36ac0aeb148feda1584279",
+  "outputs/arr_m3r/hh_span_by_item.csv": "0c9da80b18494f769ba5ccf2cd2e4578551269f9b82bc7e35b79d5ec2cf9d635",
+  "outputs/arr_m2c/gold_span_alignment.csv": "a9838a286a2fa37ac4f234006e39920706fc7f5707dbf0f4d598203b338e2019",
+  "outputs/arr_m2d/robustness_summary.csv": "e7c2b4ca72ef120938fb305024240b4f15e4ae290b17ac994d948e5425ede336",
+  "outputs/arr_m4e9a/paired_similarity_validation/basil_sentence_topk_null_detail.csv": "3c9d41e48c28216e53961944ebbc9ea9af90ccd1dd18be8fc7156f7de88993a9",
+  "outputs/arr_m4e9a/paired_similarity_validation/basil_topk_sensitivity_null.csv": "8a95af4c7d7a88cf86a81e9753788c240e425f312c6e296ee4a7a3ec84d5ab1b",
+  "outputs/arr_m2d/qualitative_examples.csv": "d875897032cd5afdc0bf870bbf2b0095a3cf6773d1e962a5245af7c563fac692",
+  "outputs/shap_samples.jsonl": "c9ed5172a21f9eff4a1231d396b913f1f5423294714e5f77a7d6711e10544197",
+  "outputs/basil/predictions_biasdetector.csv": "8ba6de8603cdd459414cad80f90f478801a758c62242e25d6c531d4310a5084f",
+  "outputs/basil/predictions_daroberta.csv": "e0b1dae675c108810f59149217c67aa6b135a6d90d2568e9cbe948082378f667",
+  "outputs/arr_m4e9a/paired_similarity_validation/basil_bd_dr_sentence_diagnostics.csv": "66512fb771317d92d05c838e8c098252d20cc4891feb201fa6a3682e69f58d15"
+}

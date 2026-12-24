@@ -1,0 +1,30 @@
+{
+  "scope": "Requested SHAP-version repair only:December2025 BABE cases. The previous2532 count concerned an unrequested full configuration refresh,not missing-version cases.",
+  "target_records": 449,
+  "pilot_completed": 92,
+  "remaining_after_pilot": 357,
+  "legacy_records_total": 449,
+  "already_recomputed_exact_source_records": 449,
+  "remaining_legacy_records": 0,
+  "per_model": {
+    "biasdetector": {
+      "target": 237,
+      "pilot_completed": 48,
+      "remaining": 0,
+      "newly_generated_after_pilot": 189,
+      "completed": 237
+    },
+    "daroberta": {
+      "target": 212,
+      "pilot_completed": 44,
+      "remaining": 0,
+      "newly_generated_after_pilot": 168,
+      "completed": 212
+    }
+  },
+  "later_records": "Already documented SHAP0.51.0;no regeneration required for this request",
+  "completion_followup": "outputs/arr_m11_dec2025",
+  "status": "COMPLETE",
+  "newly_generated_after_pilot": 357,
+  "remaining_requested_cases": 0
+}

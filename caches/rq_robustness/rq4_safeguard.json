@@ -1,0 +1,10 @@
+{
+  "paper_jac5": 0.429,
+  "paper_excess5": 0.235,
+  "median_obs": 0.42857142857142855,
+  "median_exp": 0.13099206349206333,
+  "median_excess_per_sentence": 0.235,
+  "wrong_marginal_diff": 0.2975793650793652,
+  "paper_uses_median_of_excesses": true,
+  "note": "Paper Exc@5 must equal median(obs-exp), NOT median(obs)-median(exp)."
+}

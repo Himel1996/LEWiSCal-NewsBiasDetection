@@ -1,0 +1,23 @@
+{
+  "status": "COMPLETE",
+  "date": "2026-12-02",
+  "manuscript_changed": false,
+  "current_manuscript": "M4E28 ALT",
+  "report": "outputs/arr_m10_verdict/RESULTS_AND_DECISION.txt",
+  "package": "docs/Verdict_Followup_Results_20261202.zip",
+  "new_BABE_pilot": 92,
+  "new_BABE_test_predictions": 3000,
+  "new_multiword_intervention_predictions": 4914,
+  "new_seed_response_predictions": 2304,
+  "fresh_BASIL_alignment_positive_sources": 137,
+  "fresh_lexical_only_sources": 85,
+  "remaining_tasks": "TEXT_AND_CHECKLIST_TODOS.txt",
+  "standalone_reproduction": "PASS",
+  "next_step": "Review M11 results before deciding on a manuscript revision; no further later-record regeneration required",
+  "scope_correction": "Only December 2025 version gaps: 449 completed (92 reused and 357 new); later records untouched",
+  "requested_December_regeneration_remaining_records": 0,
+  "requested_December_regeneration_completed": 449,
+  "new_December_explanations_after_pilot": 357,
+  "version_repair_report": "outputs/arr_m11_dec2025/RESULTS.txt",
+  "version_repair_package": "docs/December2025_SHAP_Repair_20261202.zip"
+}

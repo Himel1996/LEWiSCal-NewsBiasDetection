@@ -1,0 +1,23 @@
+{
+  "release_revision": "749f72c1b90f9ed6a9fb9dc7169db18f82dd8754",
+  "note": "Current release audit, not a recovered historical training-manifest audit. Normalization: NFKC, casefold, whitespace collapse. Article/topic overlap remains unverified.",
+  "sha256": {
+    "train": "23f0ea01e06ede570bb6db93a477d4be4585a9a2a62a5284e0d85f5bb002448f",
+    "test": "00962b11dd4bee573c5207735fdef0ab988d70428561491974ae746bc7a6fd36"
+  },
+  "split_sizes": {
+    "train": 3121,
+    "test": 1000
+  },
+  "test_positives": 559,
+  "exact": {
+    "train_test_shared_types": 0,
+    "train_BASIL_shared_types": 0,
+    "test_BASIL_shared_types": 0
+  },
+  "normalized": {
+    "train_test_shared_types": 0,
+    "train_BASIL_shared_types": 0,
+    "test_BASIL_shared_types": 0
+  }
+}

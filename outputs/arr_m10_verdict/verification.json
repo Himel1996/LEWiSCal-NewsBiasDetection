@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "protected_files_checked": 32,
+  "manuscript_check_skipped": false,
+  "source_word_edits_independently_verified": 7218,
+  "matching_maximum_cardinality_checked": true,
+  "independent_rank_sum_auroc_checked": true,
+  "seed0_predictions_max_difference": 1.430511474609375e-06,
+  "historical_pilot_exact_BABE_test_membership": {
+    "biasdetector": 48,
+    "daroberta": 44
+  }
+}

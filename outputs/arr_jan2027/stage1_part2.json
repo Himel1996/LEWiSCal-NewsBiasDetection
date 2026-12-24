@@ -1,0 +1,279 @@
+{
+  "analysis6": {
+    "BD": {
+      "n": 52,
+      "signed_para_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": 4.705819999799132,
+        "cluster_se": 3.1510119627359896,
+        "p_cluster_t": 0.1445472202525336,
+        "ci95_lo": -1.314893404278177,
+        "ci95_hi": 10.964232309969757,
+        "equal_event_weighted_mean": 5.098521104082465,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "signed_ctrl_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": -1.1870399833871768,
+        "cluster_se": 0.7336897153270612,
+        "p_cluster_t": 0.1149243937818108,
+        "ci95_lo": -2.582572931924369,
+        "ci95_hi": 0.24069658638909394,
+        "equal_event_weighted_mean": -1.2563890844051326,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "ols_abs_dp_on_abs_shap": {
+        "slope": 21.47004361260549,
+        "intercept": 9.643523889345191,
+        "se": 18.516547138844068,
+        "t": 1.1595057896925918,
+        "p": 0.25432844912192065,
+        "ci95": [
+          -16.160107641833076,
+          59.10019486704405
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_pos_shap": {
+        "slope": 25.32208411291554,
+        "intercept": 3.9214324099683693,
+        "se": 13.114113586197677,
+        "t": 1.9309032170932614,
+        "p": 0.06186791209718959,
+        "ci95": [
+          -1.329001217203583,
+          51.973169443034664
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_abs_exc": {
+        "slope": 17.05342922391126,
+        "intercept": 12.853482279352894,
+        "se": 22.419598615911866,
+        "t": 0.7606482843902443,
+        "p": 0.4521103396669248,
+        "ci95": [
+          -28.508676964382758,
+          62.615535412205276
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "spearman_abs_shap": {
+        "rho": 0.027149321266968326,
+        "p": 0.8484844224330681
+      },
+      "spearman_pos_shap": {
+        "rho": 0.22566598442912947,
+        "p": 0.10771078246386719
+      },
+      "spearman_abs_exc": {
+        "rho": -0.011354904806625118,
+        "p": 0.9363219964276533
+      }
+    },
+    "DR": {
+      "n": 52,
+      "signed_para_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": 1.7512667852525527,
+        "cluster_se": 3.2123818197615366,
+        "p_cluster_t": 0.5892011197617103,
+        "ci95_lo": -4.507604111089474,
+        "ci95_hi": 7.710137901882202,
+        "equal_event_weighted_mean": 0.37975359708070755,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "signed_ctrl_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": -0.145003880159213,
+        "cluster_se": 0.389666922951725,
+        "p_cluster_t": 0.7121109539718833,
+        "ci95_lo": -0.8686997415268509,
+        "ci95_hi": 0.5902275828845506,
+        "equal_event_weighted_mean": -0.09352084426652818,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "ols_abs_dp_on_abs_shap": {
+        "slope": 20.471143372925106,
+        "intercept": 9.296733592517736,
+        "se": 15.642961127711336,
+        "t": 1.3086488680624986,
+        "p": 0.19943050888217928,
+        "ci95": [
+          -11.319178488336764,
+          52.26146523418697
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_pos_shap": {
+        "slope": 17.774495317596315,
+        "intercept": 8.288095637277094,
+        "se": 11.60007530477673,
+        "t": 1.5322741318995623,
+        "p": 0.1347078056354791,
+        "ci95": [
+          -5.799694028208258,
+          41.34868466340089
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_abs_exc": {
+        "slope": 19.972883933673085,
+        "intercept": 11.826225792014117,
+        "se": 16.83360770620583,
+        "t": 1.1864886174286895,
+        "p": 0.24365424796074842,
+        "ci95": [
+          -14.237122899272148,
+          54.182890766618314
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "spearman_abs_shap": {
+        "rho": 0.09083923845300095,
+        "p": 0.5218777245100918
+      },
+      "spearman_pos_shap": {
+        "rho": 0.16964057030649704,
+        "p": 0.2292488866557584
+      },
+      "spearman_abs_exc": {
+        "rho": 0.13847861350636045,
+        "p": 0.3275620464393476
+      }
+    },
+    "Deb": {
+      "n": 52,
+      "signed_para_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": 4.967571121568863,
+        "cluster_se": 3.4388639547551962,
+        "p_cluster_t": 0.15774087797730887,
+        "ci95_lo": -1.9686174200614914,
+        "ci95_hi": 11.512271953505953,
+        "equal_event_weighted_mean": 4.360050339074362,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "signed_ctrl_pp": {
+        "n": 52,
+        "events": 35,
+        "mean": -0.7406947023880023,
+        "cluster_se": 0.5582207041118131,
+        "p_cluster_t": 0.19338957191112177,
+        "ci95_lo": -1.831018424612315,
+        "ci95_hi": 0.35013648282204296,
+        "equal_event_weighted_mean": -0.8834221790589037,
+        "small_cluster_flag": false,
+        "max_cluster_size": 4
+      },
+      "ols_abs_dp_on_abs_shap": {
+        "slope": 20.90705653060385,
+        "intercept": 9.210500163546945,
+        "se": 15.611040631061133,
+        "t": 1.3392481016931879,
+        "p": 0.18937468124936938,
+        "ci95": [
+          -10.818395076605952,
+          52.63250813781365
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_pos_shap": {
+        "slope": 11.449724900039268,
+        "intercept": 9.564393313605676,
+        "se": 10.28020391084983,
+        "t": 1.1137643765952068,
+        "p": 0.2731922605024015,
+        "ci95": [
+          -9.442163052451836,
+          32.341612852530375
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "ols_abs_dp_on_abs_exc": {
+        "slope": 15.82060752180304,
+        "intercept": 12.635884643744092,
+        "se": 16.43297803939341,
+        "t": 0.9627352683048449,
+        "p": 0.3424779672705297,
+        "ci95": [
+          -17.575221870492868,
+          49.21643691409895
+        ],
+        "n": 52,
+        "G": 35
+      },
+      "spearman_abs_shap": {
+        "rho": 0.199948774865534,
+        "p": 0.15525910826122513
+      },
+      "spearman_pos_shap": {
+        "rho": 0.24427937247511897,
+        "p": 0.08094134649613288
+      },
+      "spearman_abs_exc": {
+        "rho": 0.1757875864424144,
+        "p": 0.21256571387368509
+      }
+    }
+  },
+  "analysis7": {
+    "status": "probed"
+  },
+  "analysis8": {
+    "source": {
+      "url": "https://huggingface.co/datasets/mediabiasgroup/BABE/resolve/749f72c1b90f9ed6a9fb9dc7169db18f82dd8754/data/test-00000-of-00001.parquet",
+      "revision": "749f72c1b90f9ed6a9fb9dc7169db18f82dd8754",
+      "sha256": "00962b11dd4bee573c5207735fdef0ab988d70428561491974ae746bc7a6fd36",
+      "rows": 1000,
+      "pyarrow": "24.0.0",
+      "dependency_scope": "Parquet reading only,isolated target;core model environment unchanged"
+    },
+    "n_test": 1000,
+    "outlets": {
+      "Fox News": 66,
+      "Reuters": 210,
+      "The Daily Beast": 23,
+      "USA Today": 59,
+      "Federalist": 69,
+      "Alternet": 202,
+      "Breitbart": 234,
+      "The Guardian": 12,
+      "New York Times": 1,
+      "MSNBC": 64,
+      "HuffPost": 34,
+      "The Federalist": 9,
+      "Huffpost": 2,
+      "New York Post": 5,
+      "Daily Beast": 3,
+      "TheBlaze": 6,
+      "UCSD Guardian": 1
+    }
+  },
+  "analysis9": {
+    "soft_f1_all120": 0.4757576497352983,
+    "n_both_empty": 38,
+    "soft_f1_at_least_one": 0.23281607278336341,
+    "n_at_least_one": 82,
+    "soft_f1_both_have": 0.4338844992780864,
+    "n_both_have": 44
+  }
+}

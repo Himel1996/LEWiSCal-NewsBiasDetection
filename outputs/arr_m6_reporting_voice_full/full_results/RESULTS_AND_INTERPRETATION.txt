@@ -1,0 +1,54 @@
+FULL REPORTING-VOICE STUDY: RESULTS AND INTERPRETATION
+Completed 22 November 2026. Manuscript unchanged.
+
+COHORT AND REVIEW
+192 fresh eligible source sentences from 66 events were screened. Baseline judgments: 90 biased, 75 non-biased, 27 uncertain. The 90 biased cases received three frozen rewrites each. All 270 blinded pair reviews were returned and complete. Strict passes: 75 neutralizations, 70 bias-preserving paraphrases, 82 controls. Requiring all three conditions to pass leaves 55 cases from 38 events; the other 35 triples remain excluded. Eight cases had a baseline concern in at least one review.
+The planning target of 120 valid cases and 50 events was not met. The analysis uses the actual 55 cases, with event-cluster uncertainty; no achieved-power claim or optional sample extension is made. Sources: 17 NYT, 15 Fox, 23 Huffington Post. Twelve cases contain protected quotations.
+Gemini Hydrogen (user-reported designation) generated the judgments; the user confirms human validation by the journalist co-author. This is human-reviewed model annotation. Independent blind human labels and inter-rater agreement were not collected. See human_review_provenance.json to reconcile the raw importer human-only count with this attestation.
+All protected quotations are held verbatim. The target is reporter/narrator bias outside quotations. Eligibility focuses on BASIL lexical-bias cases; it does not represent the full range of informational news bias. Pilots are excluded; reporting-voice pilot events are excluded. Cases are disjoint from the earlier 60-case development set, although some news events overlap that earlier set.
+
+METHOD
+Same 55 originals and 165 accepted rewrites per model: 660 classifier predictions overall. Frozen model versions, threshold 0.5, no fine-tuning or threshold calibration on this study. Original scores reproduce the earlier evaluation within 0.000002, with zero label changes. All rewrite inputs fit within 256 tokens.
+Prospectively frozen primary endpoint: mean[abs(P(biased paraphrase)-P(original)) - abs(P(control)-P(original))]. The three two-sided primary tests use CR1 event-cluster standard errors, t reference with 37 degrees of freedom, and Holm familywise adjustment. Intervals use 10,000 event-cluster percentile bootstrap draws, shared across models. Confidence intervals are model-specific, not simultaneous. The bootstrap CI and cluster-t test are different procedures and can disagree near a boundary.
+This full-study primary endpoint was fixed before new classifier inference; the development-pilot neutralization/paraphrase contrast remains secondary. Selection was fixed from review outcomes before new model effects.
+
+PRIMARY RESULTS (PROBABILITY PERCENTAGE POINTS)
+Model | excess absolute change | 95% event-bootstrap CI | Holm-adjusted p
+bias-detector | 12.10 | [5.74, 19.29] | 0.00138656
+DA-RoBERTa | 12.96 | [8.96, 17.59] | 2.590461e-06
+DeBERTa | 13.52 | [8.53, 19.02] | 2.318082e-05
+
+REWRITE RESPONSE
+Model | mean signed neutralization change | mean absolute paraphrase change | mean absolute control change | flips: neutral/paraphrase/control (out of 55)
+bias-detector | -55.42 pp | 15.26 pp | 3.16 pp | 33/11/3
+DA-RoBERTa | -45.27 pp | 14.92 pp | 1.97 pp | 35/11/0
+DeBERTa | -43.75 pp | 15.64 pp | 2.12 pp | 27/10/1
+Neutralization decreases beyond controls average 53.95, 45.07, and 43.14 pp, respectively. These are secondary outcomes. Original positives are 39, 36, and 29 of 55; neutralization changes 33, 35, and 27 positives to negatives, respectively, with no negative-to-positive flips. Paraphrase flips occur in both directions. Thus a near-zero average signed paraphrase change conceals sizable per-case instability.
+
+SENSITIVITY CHECKS
+Paraphrases change an average of 3.87 words; controls 3.07; neutralizations 6.40. Edit extent is not exactly controlled by the full primary comparison. The preplanned closely matched subset (paraphrase/control changed-word difference <=1) contains 27 cases across 23 events. It is a smaller secondary subset, not a replacement primary population.
+Model | matched-subset excess absolute change | 95% bootstrap CI | unadjusted secondary cluster-t p
+bias-detector | 7.90 pp | [0.88, 16.61] | 0.0667034
+DA-RoBERTa | 12.69 pp | [8.28, 18.19] | 5.88017e-05
+DeBERTa | 5.58 pp | [1.74, 10.71] | 0.0269599
+The matched-subset p values are descriptive secondary tests. Applying Holm to these three as a separate sensitivity family gives approximately 0.0667, 0.000176, and 0.0539. Evidence is strongest for DA-RoBERTa. The smaller subset does not support an equally strong all-model claim independent of edit extent.
+Equal-event-weighted primary differences remain positive: 12.08, 13.88, and 14.13 pp. Removing any one event leaves means in 10.16–12.83, 11.58–13.35, and 12.13–14.16 pp. Logit-margin effects are also positive, so probability saturation alone does not explain the pattern. These are robustness analyses, not extra confirmatory primary tests.
+All source-specific descriptive primary means are positive. The 12-case quotation subgroup is imprecise; no claim about quotation moderation is supported. No paired between-model or architecture effect is established by differences in significance.
+
+INTERPRETATION AND CONTRIBUTION
+The classifiers respond strongly when reviewers judge reporter bias to have been removed, while alternative wording judged similarly biased also produces substantially greater score changes than ordinary edits. This supports a focused result: these detectors track changes in reporter framing but have incomplete stability to alternative expressions of similar bias. The strongest edit-extent-controlled evidence is for DA-RoBERTa.
+This adds an intervention-based behavioral test to the original observational SHAP analyses and directly addresses the professor’s question about separating particular words from similar semantic evidence. Holding the source sentence/facts and quoted speech fixed reduces several alternative explanations. The experiment partly addresses that question: human review supports the intended semantic relation, but semantic equivalence cannot be guaranteed perfectly and edit extent remains a limitation.
+The intervention study does not recompute SHAP on the rewrites or establish that the original top-SHAP tokens cause these particular effects. The existing masking experiment addresses attribution faithfulness. This new result complements it by testing behavior under meaningful text changes. It does not establish shared internal mechanisms or isolate architecture from model training.
+The result merits consideration as a compact addition to the original paper once the user authorizes manuscript integration. It strengthens the evidence for the original research questions without requiring a replacement set of research questions. A focused primary table plus a short explanation can carry the core result; the detailed protocol and sensitivity analyses can accompany the artifacts/appendix. Publication decisions cannot be guaranteed.
+
+FILES
+predictions.csv: all 660 scores and texts.
+case_effects.csv: paired case-level endpoints.
+analysis_results.json: all model results and sensitivity outputs.
+primary_results.csv: main table.
+full_study_results.png / .svg: scientific visualization.
+cohort_freeze.json: pre-inference cohort, endpoint and provenance.
+inference_audit.json / verification.json: prediction parity, hashes and numeric checks.
+human_review_provenance.json: separate attestation; raw ratings unchanged.
+Reproduce analysis: /tmp/newsbias-counterfactual-env/bin/python scripts/arr_m6_reporting_voice_full/analyze_full_study.py
+Main manuscript, bibliography, component TeX files and M4E21 PDF match the protected pre-experiment hashes. Existing unrelated working-tree changes were left intact.

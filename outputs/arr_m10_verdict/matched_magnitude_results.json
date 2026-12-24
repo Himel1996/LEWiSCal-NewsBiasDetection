@@ -1,0 +1,245 @@
+{
+  "results": {
+    "biasdetector": {
+      "mean_abs": {
+        "n": 120,
+        "events": 60,
+        "difference": 0.014835164417972134,
+        "cluster_se": 0.005370363978312488,
+        "p_cluster_t": 0.007638566118577261,
+        "cluster_t_ci95": [
+          0.004089090918717125,
+          0.02558123791722714
+        ],
+        "ci95_lo": 0.004765084870563431,
+        "ci95_hi": 0.025464956982667205,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 0.04697100561999326,
+        "fp_mean": 0.061806170037965416
+      },
+      "l1": {
+        "n": 120,
+        "events": 60,
+        "difference": 0.05899342465991486,
+        "cluster_se": 0.0484575325725479,
+        "p_cluster_t": 0.22828938823125047,
+        "cluster_t_ci95": [
+          -0.03796987405131516,
+          0.15595672337114488
+        ],
+        "ci95_lo": -0.0344935175224176,
+        "ci95_hi": 0.15673133201414946,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 1.0497593262061669,
+        "fp_mean": 1.108752750866082
+      },
+      "word_count": {
+        "n": 120,
+        "events": 60,
+        "difference": -4.149999999999995,
+        "cluster_se": 1.987936063342911,
+        "p_cluster_t": 0.04116205376638963,
+        "cluster_t_ci95": [
+          -8.127850874684146,
+          -0.17214912531584492
+        ],
+        "ci95_lo": -8.002088922006955,
+        "ci95_hi": -0.2336441289941648,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 27.383333333333333,
+        "fp_mean": 23.233333333333334
+      },
+      "exploratory_score_length_regression": {
+        "mean_abs": {
+          "n": 120,
+          "events": 60,
+          "difference": 0.0030527997070338778,
+          "cluster_se": 0.002380769693755422,
+          "p_cluster_t": 0.20476189624225125,
+          "cluster_t_ci95": [
+            -0.0017111094464633417,
+            0.007816708860531096
+          ]
+        },
+        "l1": {
+          "n": 120,
+          "events": 60,
+          "difference": 0.06985929971596994,
+          "cluster_se": 0.045614152814462815,
+          "p_cluster_t": 0.13098399299156605,
+          "cluster_t_ci95": [
+            -0.021414409241182097,
+            0.16113300867312197
+          ]
+        }
+      }
+    },
+    "daroberta": {
+      "mean_abs": {
+        "n": 120,
+        "events": 58,
+        "difference": 0.008347777428047355,
+        "cluster_se": 0.005655995423843805,
+        "p_cluster_t": 0.14546950421793448,
+        "cluster_t_ci95": [
+          -0.002978158046107864,
+          0.019673712902202573
+        ],
+        "ci95_lo": -0.0025416308696923078,
+        "ci95_hi": 0.019613677536800576,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 0.04345421560884553,
+        "fp_mean": 0.05180199303689288
+      },
+      "l1": {
+        "n": 120,
+        "events": 58,
+        "difference": 0.02140193845097893,
+        "cluster_se": 0.02997345305287608,
+        "p_cluster_t": 0.4781225662544498,
+        "cluster_t_ci95": [
+          -0.038618865983086004,
+          0.08142274288504386
+        ],
+        "ci95_lo": -0.03551419845497426,
+        "ci95_hi": 0.08161748893163856,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 0.8704258736532116,
+        "fp_mean": 0.8918278121041904
+      },
+      "word_count": {
+        "n": 120,
+        "events": 58,
+        "difference": -2.816666666666663,
+        "cluster_se": 2.098048608912175,
+        "p_cluster_t": 0.1847507723233834,
+        "cluster_t_ci95": [
+          -7.017936537926839,
+          1.384603204593513
+        ],
+        "ci95_lo": -6.888851063152531,
+        "ci95_hi": 1.3047544832257505,
+        "n_tp": 60,
+        "n_fp": 60,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 26.05,
+        "fp_mean": 23.233333333333334
+      },
+      "exploratory_score_length_regression": {
+        "mean_abs": {
+          "n": 120,
+          "events": 58,
+          "difference": 0.0012553678696049647,
+          "cluster_se": 0.0018218005364630428,
+          "p_cluster_t": 0.4935679327090353,
+          "cluster_t_ci95": [
+            -0.002392724778380105,
+            0.004903460517590034
+          ]
+        },
+        "l1": {
+          "n": 120,
+          "events": 58,
+          "difference": 0.02109660715137973,
+          "cluster_se": 0.031049948968542025,
+          "p_cluster_t": 0.49960845450819424,
+          "cluster_t_ci95": [
+            -0.041079843170874104,
+            0.08327305747363356
+          ]
+        }
+      }
+    },
+    "deberta": {
+      "mean_abs": {
+        "n": 86,
+        "events": 52,
+        "difference": 0.00925311289558732,
+        "cluster_se": 0.006571604176716913,
+        "p_cluster_t": 0.16518457996193628,
+        "cluster_t_ci95": [
+          -0.0039399329945293115,
+          0.022446158785703954
+        ],
+        "ci95_lo": -0.003124126081682544,
+        "ci95_hi": 0.022571973126859154,
+        "n_tp": 43,
+        "n_fp": 43,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 0.054002591439304554,
+        "fp_mean": 0.06325570433489187
+      },
+      "l1": {
+        "n": 86,
+        "events": 52,
+        "difference": -0.03210543096301399,
+        "cluster_se": 0.06448713263217663,
+        "p_cluster_t": 0.6207242135283519,
+        "cluster_t_ci95": [
+          -0.1615687518295765,
+          0.09735788990354852
+        ],
+        "ci95_lo": -0.1555024533361091,
+        "ci95_hi": 0.09520537517387821,
+        "n_tp": 43,
+        "n_fp": 43,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 1.111606098301383,
+        "fp_mean": 1.0795006673383691
+      },
+      "word_count": {
+        "n": 86,
+        "events": 52,
+        "difference": -2.790697674418606,
+        "cluster_se": 2.3486587029004187,
+        "p_cluster_t": 0.24025496798986404,
+        "cluster_t_ci95": [
+          -7.505826768372528,
+          1.924431419535316
+        ],
+        "ci95_lo": -7.55926948051948,
+        "ci95_hi": 1.681819333149122,
+        "n_tp": 43,
+        "n_fp": 43,
+        "invalid_bootstrap_draws": 0,
+        "tp_mean": 25.0,
+        "fp_mean": 22.209302325581394
+      },
+      "exploratory_score_length_regression": {
+        "mean_abs": {
+          "n": 86,
+          "events": 52,
+          "difference": 0.00040358174775002864,
+          "cluster_se": 0.002958766207961609,
+          "p_cluster_t": 0.8920404819809312,
+          "cluster_t_ci95": [
+            -0.005536389271512626,
+            0.006343552767012683
+          ]
+        },
+        "l1": {
+          "n": 86,
+          "events": 52,
+          "difference": -0.008186618011691849,
+          "cluster_se": 0.04825644507035471,
+          "p_cluster_t": 0.8659579799851638,
+          "cluster_t_ci95": [
+            -0.10506547394807357,
+            0.08869223792468987
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Exploratory follow-up on previously fixed probability-matched pairs. Words per sentence remain imbalanced. Mean absolute word attribution and total L1 are different endpoints;neither is mechanistic correctness. No additional primary claim or multiplicity-adjusted test."
+}

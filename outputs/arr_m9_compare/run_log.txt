@@ -1,0 +1,280 @@
+Starting 300 sources; ['biasdetector', 'daroberta', 'deberta'] on mps
+biasdetector explained 5 / 300 elapsed 24
+biasdetector explained 10 / 300 elapsed 44
+biasdetector explained 15 / 300 elapsed 69
+biasdetector explained 20 / 300 elapsed 86
+biasdetector explained 25 / 300 elapsed 109
+biasdetector explained 30 / 300 elapsed 124
+biasdetector explained 35 / 300 elapsed 148
+biasdetector explained 40 / 300 elapsed 168
+biasdetector explained 45 / 300 elapsed 186
+biasdetector explained 50 / 300 elapsed 216
+biasdetector explained 55 / 300 elapsed 250
+biasdetector explained 60 / 300 elapsed 274
+biasdetector explained 65 / 300 elapsed 298
+biasdetector explained 70 / 300 elapsed 319
+biasdetector explained 75 / 300 elapsed 348
+biasdetector explained 80 / 300 elapsed 374
+biasdetector explained 85 / 300 elapsed 403
+biasdetector explained 90 / 300 elapsed 425
+biasdetector explained 95 / 300 elapsed 453
+biasdetector explained 100 / 300 elapsed 477
+biasdetector explained 105 / 300 elapsed 501
+biasdetector explained 110 / 300 elapsed 515
+biasdetector explained 115 / 300 elapsed 540
+biasdetector explained 120 / 300 elapsed 562
+biasdetector explained 125 / 300 elapsed 633
+biasdetector explained 130 / 300 elapsed 658
+biasdetector explained 135 / 300 elapsed 697
+biasdetector explained 140 / 300 elapsed 731
+biasdetector explained 145 / 300 elapsed 766
+biasdetector explained 150 / 300 elapsed 806
+biasdetector explained 155 / 300 elapsed 863
+biasdetector explained 160 / 300 elapsed 921
+biasdetector explained 165 / 300 elapsed 955
+biasdetector explained 170 / 300 elapsed 984
+biasdetector explained 175 / 300 elapsed 1039
+biasdetector explained 180 / 300 elapsed 1078
+biasdetector explained 185 / 300 elapsed 1103
+biasdetector explained 190 / 300 elapsed 1149
+biasdetector explained 195 / 300 elapsed 1178
+biasdetector explained 200 / 300 elapsed 1222
+biasdetector explained 205 / 300 elapsed 1275
+biasdetector explained 210 / 300 elapsed 1306
+biasdetector explained 215 / 300 elapsed 1326
+biasdetector explained 220 / 300 elapsed 1355
+biasdetector explained 225 / 300 elapsed 1384
+biasdetector explained 230 / 300 elapsed 1405
+biasdetector explained 235 / 300 elapsed 1429
+biasdetector explained 240 / 300 elapsed 1451
+biasdetector explained 245 / 300 elapsed 1470
+biasdetector explained 250 / 300 elapsed 1495
+biasdetector explained 255 / 300 elapsed 1520
+biasdetector explained 260 / 300 elapsed 1540
+biasdetector explained 265 / 300 elapsed 1553
+biasdetector explained 270 / 300 elapsed 1572
+biasdetector explained 275 / 300 elapsed 1601
+biasdetector explained 280 / 300 elapsed 1623
+biasdetector explained 285 / 300 elapsed 1641
+biasdetector explained 290 / 300 elapsed 1656
+biasdetector explained 295 / 300 elapsed 1671
+biasdetector explained 300 / 300 elapsed 1707
+biasdetector COMPLETE 50400 intervention rows;seconds 1941
+daroberta explained 5 / 300 elapsed 28
+daroberta explained 10 / 300 elapsed 52
+daroberta explained 15 / 300 elapsed 84
+daroberta explained 20 / 300 elapsed 105
+daroberta explained 25 / 300 elapsed 138
+daroberta explained 30 / 300 elapsed 168
+daroberta explained 35 / 300 elapsed 210
+daroberta explained 40 / 300 elapsed 241
+daroberta explained 45 / 300 elapsed 264
+daroberta explained 50 / 300 elapsed 299
+daroberta explained 55 / 300 elapsed 334
+daroberta explained 60 / 300 elapsed 357
+daroberta explained 65 / 300 elapsed 382
+daroberta explained 70 / 300 elapsed 404
+daroberta explained 75 / 300 elapsed 444
+daroberta explained 80 / 300 elapsed 474
+daroberta explained 85 / 300 elapsed 507
+daroberta explained 90 / 300 elapsed 533
+daroberta explained 95 / 300 elapsed 563
+daroberta explained 100 / 300 elapsed 585
+daroberta explained 105 / 300 elapsed 607
+daroberta explained 110 / 300 elapsed 620
+daroberta explained 115 / 300 elapsed 643
+daroberta explained 120 / 300 elapsed 662
+daroberta explained 125 / 300 elapsed 701
+daroberta explained 130 / 300 elapsed 716
+daroberta explained 135 / 300 elapsed 740
+daroberta explained 140 / 300 elapsed 761
+daroberta explained 145 / 300 elapsed 789
+daroberta explained 150 / 300 elapsed 818
+daroberta explained 155 / 300 elapsed 864
+daroberta explained 160 / 300 elapsed 906
+daroberta explained 165 / 300 elapsed 934
+daroberta explained 170 / 300 elapsed 953
+daroberta explained 175 / 300 elapsed 991
+daroberta explained 180 / 300 elapsed 1019
+daroberta explained 185 / 300 elapsed 1040
+daroberta explained 190 / 300 elapsed 1074
+daroberta explained 195 / 300 elapsed 1091
+daroberta explained 200 / 300 elapsed 1123
+daroberta explained 205 / 300 elapsed 1157
+daroberta explained 210 / 300 elapsed 1188
+daroberta explained 215 / 300 elapsed 1210
+daroberta explained 220 / 300 elapsed 1238
+daroberta explained 225 / 300 elapsed 1266
+daroberta explained 230 / 300 elapsed 1284
+daroberta explained 235 / 300 elapsed 1307
+daroberta explained 240 / 300 elapsed 1329
+daroberta explained 245 / 300 elapsed 1345
+daroberta explained 250 / 300 elapsed 1369
+daroberta explained 255 / 300 elapsed 1394
+daroberta explained 260 / 300 elapsed 1420
+daroberta explained 265 / 300 elapsed 1437
+daroberta explained 270 / 300 elapsed 1460
+daroberta explained 275 / 300 elapsed 1492
+daroberta explained 280 / 300 elapsed 1514
+daroberta explained 285 / 300 elapsed 1539
+daroberta explained 290 / 300 elapsed 1556
+daroberta explained 295 / 300 elapsed 1572
+daroberta explained 300 / 300 elapsed 1607
+daroberta COMPLETE 50400 intervention rows;seconds 1850
+deberta explained 5 / 300 elapsed 91
+deberta explained 10 / 300 elapsed 167
+deberta explained 15 / 300 elapsed 262
+deberta explained 20 / 300 elapsed 330
+deberta explained 25 / 300 elapsed 428
+deberta explained 30 / 300 elapsed 483
+deberta explained 35 / 300 elapsed 568
+deberta explained 40 / 300 elapsed 646
+deberta explained 45 / 300 elapsed 705
+deberta explained 50 / 300 elapsed 809
+deberta explained 55 / 300 elapsed 898
+deberta explained 60 / 300 elapsed 961
+deberta explained 65 / 300 elapsed 1021
+deberta explained 70 / 300 elapsed 1075
+Traceback (most recent call last):
+  File "<REPO_ROOT>/scripts/arr_m9_compare/run.py", line 213, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<REPO_ROOT>/scripts/arr_m9_compare/run.py", line 148, in main
+    versions=[explain(row,fn,tok,explainer,standard,20261202)]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO_ROOT>/scripts/arr_m9_compare/run.py", line 79, in explain
+    exp=shap_explainer([text],max_evals=500,batch_size=64,silent=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/explainers/_partition.py", line 189, in __call__
+    return super().__call__(
+           ^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/explainers/_explainer.py", line 377, in __call__
+    row_result = self.explain_row(
+                 ^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/explainers/_partition.py", line 255, in explain_row
+    self.owen(fm, self._curr_base_value, f11, max_evals - 2, outputs, fixed_context, batch_size, silent)  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/explainers/_partition.py", line 375, in owen
+    fout = fm(batch_masks)
+           ^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/utils/_masked_model.py", line 67, in __call__
+    return self._full_masking_call(masks, batch_size=batch_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/utils/_masked_model.py", line 142, in _full_masking_call
+    outputs = self.model(*joined_masked_inputs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/shap/models/_model.py", line 26, in __call__
+    out = self.inner_model(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO_ROOT>/scripts/arr_m9_compare/run.py", line 54, in __call__
+    with torch.inference_mode():values=self.model(**enc).logits.float().softmax(-1).cpu().numpy()
+                                       ^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 999, in forward
+    outputs = self.deberta(
+              ^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 707, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 583, in forward
+    hidden_states, att_m = layer_module(
+                           ^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 511, in forward
+    attention_output, att_matrix = self.attention(
+                                   ^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 446, in forward
+    self_output, att_matrix = self.self(
+                              ^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 266, in forward
+    rel_att = self.disentangled_att_bias(query_layer, key_layer, relative_pos, rel_embeddings, scale_factor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/newsbias-perturbation-env/lib/python3.12/site-packages/transformers/models/deberta/modeling_deberta.py", line 338, in disentangled_att_bias
+    p2c_att = torch.matmul(key_layer, pos_query_layer.transpose(-1, -2).to(dtype=key_layer.dtype))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 3.02 GiB, other allocations: 17.03 GiB, max allowed: 20.13 GiB). Tried to allocate 82.54 MiB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+Starting 300 sources; ['deberta'] on mps
+deberta explained 75 / 300 elapsed 54
+deberta explained 80 / 300 elapsed 112
+deberta explained 85 / 300 elapsed 283
+deberta explained 90 / 300 elapsed 360
+deberta explained 95 / 300 elapsed 453
+deberta explained 100 / 300 elapsed 524
+deberta explained 105 / 300 elapsed 596
+deberta explained 110 / 300 elapsed 643
+deberta explained 115 / 300 elapsed 712
+deberta explained 120 / 300 elapsed 769
+deberta explained 125 / 300 elapsed 914
+deberta explained 130 / 300 elapsed 962
+deberta explained 135 / 300 elapsed 1046
+deberta explained 140 / 300 elapsed 1129
+deberta explained 145 / 300 elapsed 1240
+deberta explained 150 / 300 elapsed 1363
+deberta explained 155 / 300 elapsed 1570
+deberta explained 160 / 300 elapsed 1753
+deberta explained 165 / 300 elapsed 1871
+deberta explained 170 / 300 elapsed 1945
+deberta explained 175 / 300 elapsed 2062
+deberta explained 180 / 300 elapsed 2161
+deberta explained 185 / 300 elapsed 2237
+deberta explained 190 / 300 elapsed 2379
+deberta explained 195 / 300 elapsed 2485
+deberta explained 200 / 300 elapsed 2629
+deberta explained 205 / 300 elapsed 2754
+deberta explained 210 / 300 elapsed 2890
+deberta explained 215 / 300 elapsed 2965
+deberta explained 220 / 300 elapsed 3070
+deberta explained 225 / 300 elapsed 3217
+deberta explained 230 / 300 elapsed 3301
+deberta explained 235 / 300 elapsed 3407
+deberta explained 240 / 300 elapsed 3479
+deberta explained 245 / 300 elapsed 3531
+deberta explained 250 / 300 elapsed 3639
+deberta explained 255 / 300 elapsed 3783
+deberta explained 260 / 300 elapsed 3860
+deberta explained 265 / 300 elapsed 3892
+deberta explained 270 / 300 elapsed 3948
+deberta explained 275 / 300 elapsed 4047
+deberta explained 280 / 300 elapsed 4110
+deberta explained 285 / 300 elapsed 4172
+deberta explained 290 / 300 elapsed 4222
+deberta explained 295 / 300 elapsed 4270
+deberta explained 300 / 300 elapsed 4406
+deberta COMPLETE 50400 intervention rows;seconds 4980

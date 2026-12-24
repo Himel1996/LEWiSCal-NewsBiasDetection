@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "status": "COMPLETE",
+  "tool_exec_session": null,
+  "log": "outputs/arr_m9_compare/run_log.txt",
+  "protocol": "outputs/arr_m9_compare/protocol.json",
+  "coauthor_original_environment_available": false,
+  "provenance_packet": "docs/Historical_Provenance_Request_20261202.zip",
+  "babe449_reruns": "Not conducted;optional new reanalysis,not historical version recovery",
+  "next_steps": [
+    "Retain explicit historical-version limitations when integrating the fresh results into the manuscript"
+  ],
+  "no_subagents": true,
+  "completed_models": [
+    "biasdetector",
+    "daroberta",
+    "deberta"
+  ],
+  "currently_running_model": null,
+  "first_model_integrity_verified": true,
+  "public_model_asset_identity_verified": true,
+  "public_history_scope": "Current reproduction assets verified;exact historical Hub revisions are unavailable from retained evidence",
+  "completed_model_integrity_verified": true,
+  "runtime_recovery": "MPS unused allocations cleared between inference batches;71 saved DeBERTa records preserved",
+  "provenance_status": "Recovery closed:environmentB documented;exact environmentA SHAP version and historical Hub revisions remain unavailable",
+  "result_report": "outputs/arr_m9_compare/SCIENTIFIC_REPORT.txt",
+  "results_archive": "docs/Attribution_Comparison_Results_20261202_ProvenanceReviewed.zip",
+  "standalone_reproduction": "PASS",
+  "available_provenance_evidence": "Historical-Provenance/received_20261202",
+  "provenance_assessment": "docs/ARR_M9_PROVENANCE_ASSESSMENT_20261202.txt",
+  "manuscript_integration": "M4E28 ALT,8 main pages/26 total;fresh controls integrated;historical reruns deferred",
+  "current_manuscript_release": "docs/ExplainingBiasSHAPRelease_M4E28_ALT.zip"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "case_endpoints_independently_recomputed": 9000,
+  "primary_contrasts_checked": 36,
+  "max_endpoint_rounding_difference": 5.551115123125783e-17,
+  "all_primary_means_equal_component_differences": true,
+  "holm_bounds_and_global_sensitivity_checked": true
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "extracted_into_clean_temporary_directory": true,
+  "summary_and_figure_scripts": [
+    "analyze_alignment.py",
+    "analyze_confidence.py",
+    "analyze_new_runs.py",
+    "analyze_seed_response.py",
+    "analyze_scores.py",
+    "auroc_link_sensitivity.py",
+    "plot_results.py",
+    "verify.py",
+    "write_report.py"
+  ],
+  "all_statistical_results_match": true,
+  "comparison_tolerance": 1e-10,
+  "no_original_checkout_or_model_weights_required_for_summary_reproduction": true,
+  "additional_exploratory_magnitude_summary_reproduced": true,
+  "updated_report_script_reproduced": true,
+  "archive_file_manifest_verified": true
+}

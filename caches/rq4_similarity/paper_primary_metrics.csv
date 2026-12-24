@@ -1,0 +1,4 @@
+subset,n,median_jac5,median_excess5,median_exp5,median_jac10,median_excess10,median_jac20,median_excess20,median_cosine,pct_both_sat_k20,pct_n_type_le_20,median_n_type_bd
+shared_FP,112,0.429,0.264,0.147,0.538,0.142,0.818,0.0,0.855,46.4,48.2,21.0
+shared_FN,104,0.429,0.235,0.125,0.5,0.158,0.727,0.041,0.781,29.8,35.6,24.0
+bd∩dr_all,371,0.429,0.235,0.131,0.538,0.149,0.762,0.0,0.82,37.7,41.8,23.0

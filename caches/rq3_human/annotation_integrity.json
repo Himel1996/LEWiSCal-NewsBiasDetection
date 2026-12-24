@@ -1,0 +1,307 @@
+{
+  "milestone": "M3R",
+  "created_utc": "2026-11-17T13:07:17.153844+00:00",
+  "offset_convention": "Python/Unicode code-point indices. Study texts contain 0 non-BMP characters; JS UTF-16 \u2261 Python when 0.",
+  "n_sample": 120,
+  "n_non_bmp_chars_in_sample_sentences": 0,
+  "hashes": {
+    "annA": "0e96e535b4db661b26eb6826e4706c1fc02505b07f89081536cc783a3cce3d5b",
+    "annB_current": "5d845836cb0d98ef4333a68510b74de068a4aaa0a4fa2cb800dcf4c2c0889619",
+    "annB_pre_m3r": "d55a758fc858c095323aefbbdbabb59f047935ff1d8ae8a4870b36e08db52a1c",
+    "annA_matches_git_e6b72b4": true,
+    "annB_pre_matches_clarification_source": true
+  },
+  "annA": {
+    "who": "annA",
+    "n_raw": 120,
+    "n_indexed": 120,
+    "n_issues": 0,
+    "issue_counts": {},
+    "present_counts": {
+      "no": 53,
+      "yes": 67
+    },
+    "type_counts": {
+      "none": 53,
+      "informational": 11,
+      "lexical": 39,
+      "both": 16,
+      "": 1
+    },
+    "context_counts": {
+      "yes": 7,
+      "no": 19,
+      "unsure": 1,
+      "": 93
+    }
+  },
+  "annB": {
+    "who": "annB",
+    "n_raw": 120,
+    "n_indexed": 120,
+    "n_issues": 26,
+    "issue_counts": {
+      "yes_without_spans": 26
+    },
+    "present_counts": {
+      "yes": 85,
+      "no": 35
+    },
+    "type_counts": {
+      "both": 16,
+      "lexical": 30,
+      "informational": 39,
+      "none": 35
+    },
+    "context_counts": {
+      "yes": 88,
+      "no": 20,
+      "unsure": 12
+    }
+  },
+  "annB_pre": {
+    "who": "annB_pre",
+    "n_raw": 120,
+    "n_indexed": 120,
+    "n_issues": 32,
+    "issue_counts": {
+      "yes_without_spans": 31,
+      "type_without_present": 1
+    },
+    "present_counts": {
+      "yes": 75,
+      "no": 21,
+      "": 24
+    },
+    "type_counts": {
+      "both": 17,
+      "lexical": 28,
+      "informational": 30,
+      "none": 22,
+      "": 23
+    },
+    "context_counts": {
+      "yes": 78,
+      "no": 16,
+      "": 17,
+      "unsure": 9
+    }
+  },
+  "extras_annA": {
+    "who": "annA",
+    "n": 120,
+    "n_bias_present_complete": 120,
+    "n_empty_bias_present": 0,
+    "empty_bias_present_ids": [],
+    "n_yes": 67,
+    "n_yes_with_spans": 67,
+    "n_yes_without_spans": 0,
+    "yes_without_spans_ids": [],
+    "yes_without_spans_classes": {},
+    "n_no": 53,
+    "present_counts": {
+      "no": 53,
+      "yes": 67
+    },
+    "type_counts": {
+      "none": 53,
+      "informational": 11,
+      "lexical": 39,
+      "both": 16,
+      "": 1
+    },
+    "context_counts": {
+      "yes": 7,
+      "no": 19,
+      "unsure": 1,
+      "": 93
+    },
+    "uncertainty_counts": {
+      "med": 8,
+      "low": 18,
+      "": 93,
+      "high": 1
+    },
+    "policy": {
+      "empty_bias_present": "incomplete; excluded from \u03ba denominators",
+      "yes_without_spans": "kept for presence/type agreement; excluded from span soft-F1 contribution as non-overlap when paired against non-empty; excluded from SHAP\u2013human mass analyses. Classified as nonlocalizable candidates when informational/both + needs_context or explicit comment \u2014 not auto-invalidated."
+    }
+  },
+  "extras_annB": {
+    "who": "annB",
+    "n": 120,
+    "n_bias_present_complete": 120,
+    "n_empty_bias_present": 0,
+    "empty_bias_present_ids": [],
+    "n_yes": 85,
+    "n_yes_with_spans": 59,
+    "n_yes_without_spans": 26,
+    "yes_without_spans_ids": [
+      "H003",
+      "H006",
+      "H007",
+      "H010",
+      "H013",
+      "H015",
+      "H026",
+      "H029",
+      "H032",
+      "H051",
+      "H054",
+      "H055",
+      "H059",
+      "H062",
+      "H064",
+      "H070",
+      "H071",
+      "H075",
+      "H076",
+      "H089",
+      "H097",
+      "H103",
+      "H105",
+      "H107",
+      "H112",
+      "H114"
+    ],
+    "yes_without_spans_classes": {
+      "informational_yes_without_spans": 5,
+      "informational_or_both_needs_context_no_local_span": 19,
+      "lexical_yes_without_spans_incomplete": 2
+    },
+    "n_no": 35,
+    "present_counts": {
+      "yes": 85,
+      "no": 35
+    },
+    "type_counts": {
+      "both": 16,
+      "lexical": 30,
+      "informational": 39,
+      "none": 35
+    },
+    "context_counts": {
+      "yes": 88,
+      "no": 20,
+      "unsure": 12
+    },
+    "uncertainty_counts": {
+      "low": 62,
+      "med": 40,
+      "high": 18
+    },
+    "policy": {
+      "empty_bias_present": "incomplete; excluded from \u03ba denominators",
+      "yes_without_spans": "kept for presence/type agreement; excluded from span soft-F1 contribution as non-overlap when paired against non-empty; excluded from SHAP\u2013human mass analyses. Classified as nonlocalizable candidates when informational/both + needs_context or explicit comment \u2014 not auto-invalidated."
+    }
+  },
+  "extras_annB_pre": {
+    "who": "annB_pre",
+    "n": 120,
+    "n_bias_present_complete": 96,
+    "n_empty_bias_present": 24,
+    "empty_bias_present_ids": [
+      "H013",
+      "H026",
+      "H029",
+      "H034",
+      "H036",
+      "H042",
+      "H045",
+      "H049",
+      "H051",
+      "H059",
+      "H064",
+      "H068",
+      "H069",
+      "H070",
+      "H072",
+      "H076",
+      "H079",
+      "H080",
+      "H086",
+      "H100",
+      "H102",
+      "H104",
+      "H106",
+      "H113"
+    ],
+    "n_yes": 75,
+    "n_yes_with_spans": 44,
+    "n_yes_without_spans": 31,
+    "yes_without_spans_ids": [
+      "H004",
+      "H007",
+      "H010",
+      "H020",
+      "H030",
+      "H032",
+      "H054",
+      "H055",
+      "H062",
+      "H063",
+      "H066",
+      "H071",
+      "H075",
+      "H077",
+      "H089",
+      "H090",
+      "H096",
+      "H097",
+      "H101",
+      "H103",
+      "H105",
+      "H107",
+      "H108",
+      "H109",
+      "H112",
+      "H114",
+      "H115",
+      "H116",
+      "H117",
+      "H118",
+      "H119"
+    ],
+    "yes_without_spans_classes": {
+      "informational_or_both_needs_context_no_local_span": 23,
+      "lexical_yes_without_spans_incomplete": 3,
+      "informational_yes_without_spans": 5
+    },
+    "n_no": 21,
+    "present_counts": {
+      "yes": 75,
+      "no": 21,
+      "": 24
+    },
+    "type_counts": {
+      "both": 17,
+      "lexical": 28,
+      "informational": 30,
+      "none": 22,
+      "": 23
+    },
+    "context_counts": {
+      "yes": 78,
+      "no": 16,
+      "": 17,
+      "unsure": 9
+    },
+    "uncertainty_counts": {
+      "": 92,
+      "low": 7,
+      "high": 11,
+      "med": 10
+    },
+    "policy": {
+      "empty_bias_present": "incomplete; excluded from \u03ba denominators",
+      "yes_without_spans": "kept for presence/type agreement; excluded from span soft-F1 contribution as non-overlap when paired against non-empty; excluded from SHAP\u2013human mass analyses. Classified as nonlocalizable candidates when informational/both + needs_context or explicit comment \u2014 not auto-invalidated."
+    }
+  },
+  "shared_ids": 120,
+  "source_files_unmodified_by_this_script": true,
+  "authoritative_inputs": {
+    "annA": "outputs/arr_m2d/human_raw/basil_blind_annotations_annA.json",
+    "annB": "outputs/arr_m2d/human_raw/basil_blind_annotations_annB.json"
+  },
+  "archive": "outputs/arr_m3_archive_pre_m3r"
+}

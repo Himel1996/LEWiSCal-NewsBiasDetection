@@ -1,0 +1,29 @@
+START biasdetector on mps
+biasdetector BABE pilot 4 / 48 elapsed 22
+biasdetector BABE pilot 8 / 48 elapsed 33
+biasdetector BABE pilot 12 / 48 elapsed 46
+biasdetector BABE pilot 16 / 48 elapsed 53
+biasdetector BABE pilot 20 / 48 elapsed 62
+biasdetector BABE pilot 24 / 48 elapsed 70
+biasdetector BABE pilot 28 / 48 elapsed 79
+biasdetector BABE pilot 32 / 48 elapsed 85
+biasdetector BABE pilot 36 / 48 elapsed 93
+biasdetector BABE pilot 40 / 48 elapsed 101
+biasdetector BABE pilot 44 / 48 elapsed 110
+biasdetector BABE pilot 48 / 48 elapsed 120
+COMPLETE biasdetector 128 seconds
+START daroberta on mps
+daroberta BABE pilot 4 / 44 elapsed 19
+daroberta BABE pilot 8 / 44 elapsed 30
+daroberta BABE pilot 12 / 44 elapsed 39
+daroberta BABE pilot 16 / 44 elapsed 51
+daroberta BABE pilot 20 / 44 elapsed 61
+daroberta BABE pilot 24 / 44 elapsed 69
+daroberta BABE pilot 28 / 44 elapsed 79
+daroberta BABE pilot 32 / 44 elapsed 87
+daroberta BABE pilot 36 / 44 elapsed 96
+daroberta BABE pilot 40 / 44 elapsed 102
+daroberta BABE pilot 44 / 44 elapsed 112
+COMPLETE daroberta 118 seconds
+START deberta on mps
+COMPLETE deberta 39 seconds

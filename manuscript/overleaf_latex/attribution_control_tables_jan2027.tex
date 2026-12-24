@@ -1,0 +1,37 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Removal & SHAP AOPC & SHAP $-$ random & SHAP $-$ LIME & SHAP $-$ occlusion \\
+\midrule
+BD & Mask & 46.43 & $37.61$ $[33.97,41.08]$ & $-5.71$ $[-7.17,-4.27]$ & $-1.52$ $[-3.11,0.10]$ \\
+BD & Delete & 43.25 & $38.78$ $[35.18,42.10]$ & $-6.49$ $[-8.40,-4.68]$ & $-0.32$ $[-2.59,1.85]$ \\
+DR & Mask & 38.68 & $30.34$ $[27.56,32.94]$ & $-5.16$ $[-6.36,-4.03]$ & $-1.15$ $[-2.51,0.26]$ \\
+DR & Delete & 39.20 & $31.17$ $[28.43,33.74]$ & $-4.50$ $[-5.64,-3.34]$ & $-0.17$ $[-1.51,1.19]$ \\
+Deb & Mask & 32.18 & $36.57$ $[33.36,39.71]$ & $-1.71$ $[-2.76,-0.74]$ & $12.27$ $[9.58,14.99]$ \\
+Deb & Delete & 29.55 & $37.65$ $[34.45,40.63]$ & $-2.16$ $[-3.38,-0.96]$ & $12.92$ $[10.17,15.64]$ \\
+\bottomrule
+\end{tabular}
+\caption{Primary 200-input cohort (78 events), biased-class target. Values are probability percentage points. AOPC averages signed drops at 10/20/30\% word budgets. Contrasts pair methods within each source; brackets give unadjusted 95\% event-bootstrap intervals. Every SHAP--random and SHAP--LIME comparison survives Holm correction across all 36 primary tests. Occlusion differences are resolved for Deb in both cohorts and DR in the second true-negative cohort; the other differences remain uncertain.}
+\label{tab:faithfulness}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Removal & SHAP AOPC & SHAP $-$ random & SHAP $-$ LIME & SHAP $-$ occlusion \\
+\midrule
+BD & Mask & 14.96 & $13.65$ $[10.24,17.60]$ & $-9.00$ $[-11.42,-6.76]$ & $-2.71$ $[-5.57,0.36]$ \\
+BD & Delete & 20.66 & $17.35$ $[13.40,21.79]$ & $-7.30$ $[-9.86,-4.87]$ & $-0.92$ $[-3.63,2.12]$ \\
+DR & Mask & 9.13 & $7.91$ $[6.17,9.88]$ & $-8.94$ $[-10.65,-7.28]$ & $-5.26$ $[-6.77,-3.65]$ \\
+DR & Delete & 10.86 & $9.52$ $[7.36,11.95]$ & $-9.71$ $[-11.51,-7.86]$ & $-5.18$ $[-7.12,-3.20]$ \\
+Deb & Mask & 26.90 & $21.71$ $[17.09,26.58]$ & $-6.74$ $[-8.66,-4.94]$ & $6.94$ $[4.24,10.21]$ \\
+Deb & Delete & 33.37 & $24.39$ $[20.46,28.58]$ & $-7.60$ $[-10.10,-5.20]$ & $7.91$ $[4.81,11.42]$ \\
+\bottomrule
+\end{tabular}
+\caption{Second true-negative cohort (100 shared true negatives, 64 events), non-biased-class target. Values are probability percentage points. AOPC averages signed drops at 10/20/30\% word budgets. Contrasts pair methods within each source; brackets give unadjusted 95\% event-bootstrap intervals. Every SHAP--random and SHAP--LIME comparison survives Holm correction across all 36 primary tests. Occlusion differences are resolved for Deb in both cohorts and DR in the second true-negative cohort; the other differences remain uncertain.}
+\label{tab:tn_controls}
+\end{table*}

@@ -1,0 +1,5 @@
+{
+ "timing":"Additional exploratory diagnostic after the primary confidence-matched removal results were inspected.",
+ "reason":"The manuscript also contains descriptive FP/TP mean-absolute-attribution profiles;check those endpoints on the already frozen matched pairs.",
+ "rule":"Keep the exact0.05-caliper matching,no re-selection. Compare mean absolute word SHAP and total L1 word mass,with event-bootstrap intervals. FP texts remain shorter,so these are not length-controlled causal contrasts. Report every metric/model,no new primary significance claim."
+}
